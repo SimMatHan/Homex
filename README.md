@@ -11,7 +11,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 0 – environment and "Hello TV"
 - [x] Phase 1 – Plex login and server connection
 - [x] Phase 2 – home and detail screens
-- [x] Phase 3 – hand-off to the Plex app (pending your strategy test)
+- [x] Phase 3 – hand-off to the Plex app (verified on the TV: all strategies behave as documented)
 - [ ] Phase 4 – internal player
 - [ ] Phase 5 – recommendations
 - [ ] Phase 6 – Google TV Watch Next (experimental)
