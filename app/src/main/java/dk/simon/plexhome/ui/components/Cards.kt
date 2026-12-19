@@ -34,14 +34,13 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.Glow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import dk.simon.plexhome.domain.MediaItem
 
-val PosterWidth = 116.dp
-val LandscapeWidth = 200.dp
+val PosterWidth = 100.dp
+val LandscapeWidth = 172.dp
 private val CardShape = RoundedCornerShape(10.dp)
 
 /**
@@ -85,11 +84,10 @@ private fun MediaCard(
             .onFocusChanged { if (it.isFocused) onFocused() }
             .focusOnHover(),
         shape = CardDefaults.shape(CardShape),
-        scale = CardDefaults.scale(focusedScale = 1.08f),
+        scale = CardDefaults.scale(focusedScale = 1.1f),
         border = CardDefaults.border(
             focusedBorder = Border(BorderStroke(3.dp, MaterialTheme.colorScheme.primary), shape = CardShape),
         ),
-        glow = CardDefaults.glow(focusedGlow = Glow(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), 14.dp)),
         colors = CardDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Box(Modifier.fillMaxSize()) {
@@ -163,7 +161,7 @@ fun LandscapeCard(
                 }
             },
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         val sub = item.episodeLabel?.let { label -> listOfNotNull(label, item.episodeTitle).joinToString("  ") }
             ?: item.year?.toString()

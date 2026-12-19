@@ -20,7 +20,12 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 makes Compose dramatically faster on the Chromecast's weak CPU.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Personal sideloaded app: sign release builds with the local debug key.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

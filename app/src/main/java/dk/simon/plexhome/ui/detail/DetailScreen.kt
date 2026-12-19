@@ -27,11 +27,13 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -52,9 +54,11 @@ import dk.simon.plexhome.data.pms.ImageUrls
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.domain.Season
+import dk.simon.plexhome.ui.components.ArtworkBackdrop
 import dk.simon.plexhome.ui.components.ProgressBar
 import dk.simon.plexhome.ui.components.focusOnHover
 import dk.simon.plexhome.ui.components.tryRequestFocus
+import kotlinx.coroutines.launch
 import dk.simon.plexhome.ui.components.formatDuration
 import dk.simon.plexhome.ui.components.formatRemaining
 import dk.simon.plexhome.ui.components.metaLine
@@ -92,36 +96,10 @@ fun DetailScreen(
             state.loading -> CenterText("Henter …")
             item == null -> DetailError(state.error ?: "Ukendt fejl", viewModel::retry, onBack)
             else -> Box(Modifier.fillMaxSize()) {
-                Backdrop(imageUrls.backdrop(item.backdropPath))
+                ArtworkBackdrop(imageUrls.backdrop(item.backdropPath), widthFraction = 0.75f, heightFraction = 0.85f)
                 DetailContent(state, item, imageUrls, onPlay, viewModel::selectSeason)
             }
         }
-    }
-}
-
-@Composable
-private fun Backdrop(url: String?) {
-    val bg = MaterialTheme.colorScheme.background
-    Box(Modifier.fillMaxSize()) {
-        if (url != null) {
-            AsyncImage(
-                model = url,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.TopEnd,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.horizontalGradient(0f to bg, 0.5f to bg.copy(alpha = 0.85f), 1f to bg.copy(alpha = 0.2f))),
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to bg)),
-        )
     }
 }
 
@@ -137,6 +115,7 @@ private fun DetailContent(
     LaunchedEffect(item.ratingKey) { playFocus.tryRequestFocus() }
 
     val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
     CompositionLocalProvider(LocalBringIntoViewSpec provides MinimalScrollSpec) {
         LazyColumn(
             state = listState,
@@ -144,7 +123,19 @@ private fun DetailContent(
             contentPadding = PaddingValues(top = 48.dp, bottom = 64.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "header") { Header(item, state.nextEpisode, playFocus, onPlay) }
+            item(key = "header") {
+            Header(
+                item = item,
+                nextEpisode = state.nextEpisode,
+                playFocus = playFocus,
+                onPlay = onPlay,
+                // The header text is not focusable, so moving up only reaches the buttons.
+                // Scroll all the way up whenever focus enters the header so the title shows again.
+                modifier = Modifier.onFocusChanged {
+                    if (it.hasFocus) scope.launch { listState.animateScrollToItem(0) }
+                },
+            )
+        }
 
             if (item.type == MediaType.SHOW && state.seasons.isNotEmpty()) {
                 item(key = "seasons") {
@@ -174,15 +165,16 @@ private fun Header(
     nextEpisode: MediaItem?,
     playFocus: FocusRequester,
     onPlay: (MediaItem, Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        Modifier
+        modifier
             .fillMaxWidth(0.6f)
             .padding(horizontal = Padding),
     ) {
-        Text(item.title, style = MaterialTheme.typography.displaySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(item.title, style = MaterialTheme.typography.headlineLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
         item.tagline?.let {
-            Text(it, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(12.dp))
         Text(metaLine(item), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -263,7 +255,7 @@ private fun EpisodeRow(
         onClick = onClick,
         modifier = Modifier
             .padding(horizontal = Padding)
-            .fillMaxWidth(0.8f)
+            .fillMaxWidth(0.72f)
             .focusOnHover(),
         shape = ClickableSurfaceDefaults.shape(shape),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
@@ -276,10 +268,10 @@ private fun EpisodeRow(
             focusedBorder = Border(BorderStroke(3.dp, MaterialTheme.colorScheme.primary), shape = shape),
         ),
     ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
-                    .width(240.dp)
+                    .width(176.dp)
                     .aspectRatio(16f / 9f)
                     .clip(RoundedCornerShape(8.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
@@ -294,7 +286,7 @@ private fun EpisodeRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         "${episode.episodeNumber ?: "?"}. ${episode.episodeTitle ?: ""}",
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),

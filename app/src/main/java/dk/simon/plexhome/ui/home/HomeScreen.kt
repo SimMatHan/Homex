@@ -1,7 +1,14 @@
 package dk.simon.plexhome.ui.home
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Button
@@ -45,6 +53,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import dk.simon.plexhome.data.pms.ImageUrls
 import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.ui.components.ArtworkBackdrop
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
 import dk.simon.plexhome.ui.components.SkeletonCard
@@ -69,7 +78,13 @@ fun HomeScreen(
 
     // The hero follows focus, but only after focus rests briefly, so fast scrolling stays smooth.
     var focused by remember { mutableStateOf<MediaItem?>(null) }
+    var focusedRowId by remember { mutableStateOf(viewModel.lastFocused?.rowId) }
     var hero by remember { mutableStateOf<MediaItem?>(null) }
+
+    // Full hero only while focus is in the first row; further down it shrinks to title + facts
+    // so the rows get (almost) the whole screen.
+    val firstRowId = state.rows.firstOrNull { (it.content as? RowContent.Loaded)?.items?.isNotEmpty() == true }?.id
+    val heroExpanded = focusedRowId == null || focusedRowId == firstRowId
     LaunchedEffect(focused) {
         delay(180)
         if (focused != null) hero = focused
@@ -82,10 +97,10 @@ fun HomeScreen(
             return@Surface
         }
         Box(Modifier.fillMaxSize()) {
-            HeroBackdrop(imageUrls.backdrop(hero?.backdropPath))
+            ArtworkBackdrop(imageUrls.backdrop(hero?.backdropPath))
             Column(Modifier.fillMaxSize()) {
                 TopBar(serverName, onOpenDebug, onLogout)
-                HeroInfo(hero)
+                HeroInfo(hero, expanded = heroExpanded)
                 HomeRows(
                     rows = state.rows,
                     imageUrls = imageUrls,
@@ -93,6 +108,7 @@ fun HomeScreen(
                     onOpenItem = onOpenItem,
                     onFocusItem = { rowId, item ->
                         focused = item
+                        focusedRowId = rowId
                         viewModel.lastFocused = FocusTarget(rowId, item.ratingKey)
                     },
                     modifier = Modifier.weight(1f),
@@ -103,42 +119,11 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HeroBackdrop(url: String?) {
-    Box(Modifier.fillMaxSize()) {
-        Crossfade(targetState = url, label = "hero") { target ->
-            if (target != null) {
-                AsyncImage(
-                    model = target,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.TopEnd,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.75f),
-                )
-            }
-        }
-        val bg = MaterialTheme.colorScheme.background
-        // Scrims keep text readable on any artwork.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.horizontalGradient(0f to bg, 0.45f to bg.copy(alpha = 0.85f), 1f to Color.Transparent)),
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to bg.copy(alpha = 0.6f), 0.7f to bg)),
-        )
-    }
-}
-
-@Composable
 private fun TopBar(serverName: String, onOpenDebug: () -> Unit, onLogout: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = ScreenPadding, vertical = 20.dp),
+            .padding(horizontal = ScreenPadding, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("Plex Home", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
@@ -163,38 +148,49 @@ private fun TopBar(serverName: String, onOpenDebug: () -> Unit, onLogout: () -> 
 }
 
 @Composable
-private fun HeroInfo(item: MediaItem?) {
+private fun HeroInfo(item: MediaItem?, expanded: Boolean) {
+    val height by animateDpAsState(if (expanded) 168.dp else 64.dp, tween(200), label = "hero-height")
     // Fixed height and clipped, so long titles/summaries can never spill into the rows below.
     Box(
         Modifier
             .fillMaxWidth(0.55f)
-            .height(190.dp)
+            .height(height)
             .clipToBounds()
             .padding(horizontal = ScreenPadding),
         contentAlignment = Alignment.BottomStart,
     ) {
-        if (item != null) HeroText(item)
+        if (item != null) HeroText(item, expanded)
     }
 }
 
 @Composable
-private fun HeroText(item: MediaItem) {
+private fun HeroText(item: MediaItem, expanded: Boolean) {
     Column {
         Text(
             item.title,
-            style = MaterialTheme.typography.displaySmall,
+            style = MaterialTheme.typography.headlineLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        item.episodeTitle?.let {
-            Text(it, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (expanded) {
+            item.episodeTitle?.let {
+                Text(it, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         val meta = listOfNotNull(metaLine(item).takeIf { it.isNotBlank() }, formatRemaining(item)).joinToString("  ·  ")
-        Text(meta, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        item.summary?.let {
-            Spacer(Modifier.height(8.dp))
-            Text(it, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            meta,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (expanded) {
+            item.summary?.let {
+                Spacer(Modifier.height(6.dp))
+                Text(it, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 }
@@ -226,26 +222,34 @@ private fun HomeRows(
         }
     }
 
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(bottom = 48.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        items(rows, key = { it.id }) { row ->
-            Column {
-                Text(
-                    row.title,
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(start = ScreenPadding, top = 4.dp),
-                )
-                RowBody(
-                    row = row,
-                    imageUrls = imageUrls,
-                    onOpenItem = onOpenItem,
-                    onFocusItem = { onFocusItem(row.id, it) },
-                    focusKey = target?.takeIf { it.rowId == row.id }?.ratingKey,
-                    requester = requester,
-                )
+    val defaultSpec = LocalBringIntoViewSpec.current
+    val rowTitlePx = with(LocalDensity.current) { RowTitleHeight.toPx() }
+    val focusedRowOnTop = remember(rowTitlePx) { focusedRowOnTop(rowTitlePx) }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides focusedRowOnTop) {
+        LazyColumn(
+            modifier = modifier,
+            contentPadding = PaddingValues(top = 4.dp, bottom = 48.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            items(rows, key = { it.id }) { row ->
+                Column {
+                    Text(
+                        row.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(start = ScreenPadding, top = 4.dp),
+                    )
+                    // Horizontal rows keep the platform's default scrolling.
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides defaultSpec) {
+                        RowBody(
+                            row = row,
+                            imageUrls = imageUrls,
+                            onOpenItem = onOpenItem,
+                            onFocusItem = { onFocusItem(row.id, it) },
+                            focusKey = target?.takeIf { it.rowId == row.id }?.ratingKey,
+                            requester = requester,
+                        )
+                    }
+                }
             }
         }
     }
@@ -261,11 +265,11 @@ private fun RowBody(
     requester: FocusRequester,
 ) {
     val landscape = row.kind == RowKind.CONTINUE_WATCHING
-    val rowPadding = PaddingValues(horizontal = ScreenPadding, vertical = 14.dp)
+    val rowPadding = PaddingValues(horizontal = ScreenPadding, vertical = 12.dp)
     when (val content = row.content) {
         RowContent.Loading -> LazyRow(
             contentPadding = rowPadding,
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             userScrollEnabled = false,
         ) {
             items(8) { SkeletonCard(landscape) }
@@ -283,7 +287,7 @@ private fun RowBody(
                 // Moving back into a row puts focus on the card you left, not the first one.
                 modifier = Modifier.focusRestorer(),
                 contentPadding = rowPadding,
-                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 items(content.items, key = { it.ratingKey }) { item ->
                     val cardModifier = if (item.ratingKey == focusKey) Modifier.focusRequester(requester) else Modifier
@@ -308,6 +312,20 @@ private fun RowBody(
             }
         }
     }
+}
+
+/** Row title + padding above the cards. */
+private val RowTitleHeight = 40.dp
+
+/**
+ * Vertical scrolling that always puts the focused row (its title, just above the focused card)
+ * at the top of the list area, so a half-visible row never hangs under the hero.
+ * Compose's TV default instead pivots the focused card to ~30 % of the height.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+private fun focusedRowOnTop(rowTitlePx: Float) = object : BringIntoViewSpec {
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float =
+        offset - rowTitlePx
 }
 
 @Composable

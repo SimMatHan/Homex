@@ -29,12 +29,12 @@ class ImageUrls(private val serverUri: String) {
     fun backdrop(path: String?) = transcode(path, BACKDROP_WIDTH, BACKDROP_HEIGHT)
 
     companion object {
-        // Pixel sizes for a 1080p screen at 2.0 density (cards are 116 dp / 200 dp wide).
-        const val POSTER_WIDTH = 232
-        const val POSTER_HEIGHT = 348
-        const val LANDSCAPE_WIDTH = 400
-        const val LANDSCAPE_HEIGHT = 225
-        const val BACKDROP_WIDTH = 1280
-        const val BACKDROP_HEIGHT = 720
+        // Pixel sizes for a 1080p screen at 2.0 density (cards are 100 dp / 172 dp wide).
+        const val POSTER_WIDTH = 200
+        const val POSTER_HEIGHT = 300
+        const val LANDSCAPE_WIDTH = 344
+        const val LANDSCAPE_HEIGHT = 194
+        const val BACKDROP_WIDTH = 960
+        const val BACKDROP_HEIGHT = 540
     }
 }

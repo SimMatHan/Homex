@@ -15,8 +15,8 @@ class ImageUrlsTest {
         val url = urls.poster("/library/metadata/250741/thumb/1796076168")!!.toHttpUrl()
 
         assertEquals("/photo/:/transcode", url.encodedPath)
-        assertEquals("232", url.queryParameter("width"))
-        assertEquals("348", url.queryParameter("height"))
+        assertEquals("200", url.queryParameter("width"))
+        assertEquals("300", url.queryParameter("height"))
         assertEquals("1", url.queryParameter("minSize"))
         assertEquals("1", url.queryParameter("upscale"))
         assertEquals("/library/metadata/250741/thumb/1796076168", url.queryParameter("url"))

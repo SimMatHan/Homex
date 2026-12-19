@@ -5,7 +5,8 @@
 #
 #   tools/tv.sh connect           # find the TV via mDNS and adb connect
 #   tools/tv.sh pair <code>       # pair (TV: Wireless debugging → Pair device with pairing code)
-#   tools/tv.sh install           # build debug APK, install and launch
+#   tools/tv.sh install           # build optimized (R8) APK, install and launch
+#   tools/tv.sh install-debug     # same with the debug build (much slower UI on the TV)
 #   tools/tv.sh logs              # adb logcat -s PlexHome
 set -euo pipefail
 
@@ -36,18 +37,20 @@ case "${1:-}" in
   connect)
     "$ADB" connect "$(serial)"
     ;;
-  install)
+  install|install-debug)
+    variant=release; task=assembleRelease
+    [[ "$1" == install-debug ]] && { variant=debug; task=assembleDebug; }
     s="$(serial)"
-    "$ADB" connect "$s" >/dev/null
-    ./gradlew assembleDebug --console=plain -q
-    "$ADB" -s "$s" install -r app/build/outputs/apk/debug/app-debug.apk
+    "$ADB" connect "$s" >/dev/null 2>&1 || true
+    ./gradlew "$task" --console=plain -q
+    "$ADB" -s "$s" install -r "app/build/outputs/apk/$variant/app-$variant.apk"
     "$ADB" -s "$s" shell am start -n "$APP_ID/.MainActivity"
     ;;
   logs)
     "$ADB" -s "$(serial)" logcat -s PlexHome
     ;;
   *)
-    sed -n '2,10p' "$0"
+    sed -n '2,11p' "$0"
     exit 1
     ;;
 esac

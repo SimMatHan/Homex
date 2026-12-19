@@ -64,7 +64,8 @@ One-time setup:
 Day to day (the connect port changes after a reboot; the script finds it via mDNS):
 
 ```bash
-tools/tv.sh install   # build, install and launch
+tools/tv.sh install   # build optimized release (R8), install and launch
+tools/tv.sh install-debug  # debug build – noticeably laggier on the Chromecast
 tools/tv.sh logs      # adb logcat -s PlexHome
 ```
 
@@ -87,3 +88,17 @@ API code is written against recorded responses in `app/src/test/resources/fixtur
 before commit (no tokens, IPs, machine ids, names or e-mails). For recording, a dev login token lives in
 `.dev/token` (git-ignored). Create one by POSTing to `https://plex.tv/api/v2/pins`, linking the code on
 plex.tv/link and polling `GET /api/v2/pins/{id}` until `authToken` is set.
+
+## Performance on the Chromecast
+
+Measured with `tools/jank.sh` (scripted D-pad navigation, `dumpsys gfxinfo`):
+
+| Change | Janky frames | Median frame |
+|---|---|---|
+| Debug build | 96 % | 350 ms |
+| Release build with R8 | 76 % | 85 ms |
+| Backdrop drawn into an offscreen layer, smaller artwork | 12 % | 40 ms |
+| Smaller cards (more on screen) + focused row pinned to top | 17 % | 42 ms |
+
+Lessons: always test release builds on the TV; avoid full-screen overdraw (stacked full-screen
+gradients over artwork) and offscreen masks over scrolling lists.
