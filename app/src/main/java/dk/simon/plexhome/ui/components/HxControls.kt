@@ -84,7 +84,7 @@ fun HxBadge(text: String, modifier: Modifier = Modifier, highlight: Boolean = fa
             )
             .padding(horizontal = 7.dp, vertical = 3.dp),
     ) {
-        Text(text, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, letterSpacing = 0.4.sp)
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, letterSpacing = 0.4.sp)
     }
 }
 

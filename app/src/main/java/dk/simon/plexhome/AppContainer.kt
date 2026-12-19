@@ -5,6 +5,12 @@ import android.os.Build
 import dk.simon.plexhome.data.PlexClientInfo
 import dk.simon.plexhome.data.PlexHeadersInterceptor
 import dk.simon.plexhome.data.PlexTokenProvider
+import dk.simon.plexhome.data.sessionTokenFor
+import dk.simon.plexhome.data.AccountCheck
+import dk.simon.plexhome.data.ServerHealth
+import dk.simon.plexhome.data.ServerHealthInterceptor
+import dk.simon.plexhome.data.plextv.CandidateConnection
+import kotlinx.coroutines.flow.first
 import dk.simon.plexhome.data.plextv.PinLogin
 import dk.simon.plexhome.data.plextv.PlexAccountRepository
 import dk.simon.plexhome.data.plextv.PlexTvApi
@@ -27,7 +33,11 @@ import dk.simon.plexhome.integration.WatchNextEntry
 import dk.simon.plexhome.integration.WatchNextPublisher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import dk.simon.plexhome.data.settings.ForYouMode
 import dk.simon.plexhome.data.settings.SettingsStore
+import dk.simon.plexhome.recommend.Recommender
+import coil3.SingletonImageLoader
+import kotlinx.coroutines.withContext
 import dk.simon.plexhome.playback.AndroidIntentStarter
 import dk.simon.plexhome.playback.InternalPlayerLauncher
 import dk.simon.plexhome.playback.MetadataProviderApi
@@ -97,16 +107,10 @@ class AppContainer(context: Context) {
         )
     }
 
-    private val tokenProvider = PlexTokenProvider { url ->
-        val current = session.value ?: return@PlexTokenProvider null
-        if (url.host == "plex.tv" || url.host.endsWith(".plex.tv")) {
-            current.accountToken
-        } else {
-            current.server?.accessToken
-        }
-    }
+    private val tokenProvider = PlexTokenProvider { url -> sessionTokenFor(url, session.value) }
 
-    val okHttp: OkHttpClient = OkHttpClient.Builder()
+    /** Headers and tokens only; used for probing addresses (must not feed [serverHealth] itself). */
+    private val baseOkHttp: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .addInterceptor(PlexHeadersInterceptor({ clientInfo }, tokenProvider))
@@ -124,6 +128,11 @@ class AppContainer(context: Context) {
         }
         .build()
 
+    /** The app's client: [baseOkHttp] plus failure reporting to [serverHealth]. */
+    val okHttp: OkHttpClient = baseOkHttp.newBuilder()
+        .addInterceptor(ServerHealthInterceptor { serverHealth })
+        .build()
+
     val plexTvApi: PlexTvApi = Retrofit.Builder()
         .baseUrl(PlexTvApi.BASE_URL)
         .client(okHttp)
@@ -139,12 +148,48 @@ class AppContainer(context: Context) {
         .create(MetadataProviderApi::class.java)
 
     val accountRepository = PlexAccountRepository(plexTvApi)
-    val pmsProbe = PmsProbe(okHttp, json)
+    val pmsProbe = PmsProbe(baseOkHttp, json)
     val connectionSelector = ServerConnectionSelector(pmsProbe)
     private val pmsApiProvider = PmsApiProvider(okHttp, json)
 
     fun newPinLogin() = PinLogin(plexTvApi)
 
+
+    /** Shown on the login screen after an automatic logout (expired token, revoked share). */
+    val loginMessage = MutableStateFlow<String?>(null)
+
+    val serverHealth: ServerHealth by lazy {
+        ServerHealth(
+            scope = appScope,
+            session = { session.value },
+            probe = { server ->
+                val id = pmsProbe.probe(CandidateConnection(server.uri, server.connectionKind), server.accessToken).machineIdentifier
+                id != null && (server.machineIdentifier.isBlank() || id == server.machineIdentifier)
+            },
+            checkAccount = { token ->
+                try {
+                    accountRepository.validateToken(token)
+                    AccountCheck.VALID
+                } catch (e: retrofit2.HttpException) {
+                    if (e.code() == 401) AccountCheck.EXPIRED else AccountCheck.UNKNOWN
+                } catch (e: java.io.IOException) {
+                    AccountCheck.UNKNOWN
+                }
+            },
+            servers = accountRepository::servers,
+            select = connectionSelector::select,
+            saveServer = { server ->
+                sessionStore.saveServer(server)
+                session.first { it?.server == server } // screens reload with the new address
+            },
+            logout = { message ->
+                PlexLog.w("Automatic logout: $message")
+                loginMessage.value = message
+                resetRecommendations()
+                sessionStore.clear()
+            },
+        )
+    }
 
     private val intentStarter = AndroidIntentStarter(context.applicationContext)
     private val watchLinkResolver = WatchLinkResolver(metadataProviderApi)
@@ -187,6 +232,8 @@ class AppContainer(context: Context) {
             .create(TmdbApi::class.java)
     }
 
+    private val matchCacheFile = context.filesDir.resolve("library_matches.json")
+    private val matchCache = FileMatchCache(matchCacheFile, json)
     private val recommendationSource = PlexRecommendationSource(::libraryRepository)
     private val tasteRecommender = RuleBasedRecommender(recommendationSource)
     private val cacheDir = context.cacheDir
@@ -224,11 +271,36 @@ class AppContainer(context: Context) {
         matcher = LibraryMatcher(
             provider = metadataProviderApi,
             pms = ::pmsApi,
-            cache = FileMatchCache(context.filesDir.resolve("library_matches.json"), json),
+            cache = matchCache,
         ),
         history = recommendationSource,
         fallback = tasteRecommender,
     )
+
+    fun recommenderFor(mode: ForYouMode): Recommender? = when (mode) {
+        ForYouMode.POPULAR -> recommender
+        ForYouMode.TASTE -> tasteRecommender
+        ForYouMode.OFF -> null
+    }
+
+    private val appContext = context.applicationContext
+
+    /** Bytes used by artwork and the recommendation caches ("Ryd cache" in settings). */
+    suspend fun cacheSizeBytes(): Long = withContext(Dispatchers.IO) {
+        cacheDir.walkTopDown().filter { it.isFile }.sumOf { it.length() } + matchCacheFile.length()
+    }
+
+    /** Empties the artwork cache and all recommendation caches; they are rebuilt on demand. */
+    suspend fun clearCaches() = withContext(Dispatchers.IO) {
+        SingletonImageLoader.get(appContext).let { loader ->
+            loader.memoryCache?.clear()
+            loader.diskCache?.clear()
+        }
+        cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+        matchCache.clear()
+        resetRecommendations()
+        PlexLog.i("Caches cleared")
+    }
 
     fun resetRecommendations() {
         recommender.invalidate()

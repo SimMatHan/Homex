@@ -60,6 +60,7 @@ import dk.simon.plexhome.ui.components.HxButton
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.rememberImagePrefetcher
 import dk.simon.plexhome.ui.components.RecommendationCard
 import dk.simon.plexhome.ui.components.SkeletonCard
 import dk.simon.plexhome.ui.components.Top10Card
@@ -281,6 +282,22 @@ fun RowsList(
         }
     }
 
+    // Artwork for the next two rows, and the hero images of the neighbouring cards.
+    val prefetcher = rememberImagePrefetcher()
+    fun prefetchAround(rows: List<HomeRow>, rowId: String, item: MediaItem) {
+        val index = rows.indexOfFirst { it.id == rowId }
+        if (index < 0) return
+        rows.drop(index + 1).take(2).forEach { prefetcher.prefetch(it.cardImageUrls(imageUrls).take(10)) }
+        val items = rows[index].items()
+        val at = items.indexOfFirst { it.ratingKey == item.ratingKey }
+        if (at >= 0) {
+            items.subList(at, (at + 3).coerceAtMost(items.size)).forEach {
+                prefetcher.prefetch(listOf(imageUrls.backdrop(it.backdropPath), imageUrls.logo(it.logoPath)))
+            }
+        }
+        prefetcher.prefetch(rows[index].cardImageUrls(imageUrls).drop(at.coerceAtLeast(0)).take(12))
+    }
+
     val defaultSpec = LocalBringIntoViewSpec.current
     val rowTitlePx = with(LocalDensity.current) { RowTitleHeight.toPx() }
     val spec = remember(rowTitlePx) { focusedRowOnTop(rowTitlePx) }
@@ -298,7 +315,10 @@ fun RowsList(
                             row = row,
                             imageUrls = imageUrls,
                             onOpenItem = onOpenItem,
-                            onFocusItem = { onFocusItem(row.id, it) },
+                            onFocusItem = {
+                                onFocusItem(row.id, it)
+                                prefetchAround(rows, row.id, it)
+                            },
                             focusKey = restoreTarget?.takeIf { it.rowId == row.id }?.ratingKey,
                             requester = requester,
                         )
@@ -406,3 +426,16 @@ private fun HomeError(message: String, onRetry: () -> Unit, onOpenSettings: () -
         }
     }
 }
+
+/** The items of a row, whatever kind of content it holds. */
+internal fun HomeRow.items(): List<MediaItem> = when (val c = content) {
+    is RowContent.Loaded -> c.items
+    is RowContent.Recommended -> c.recommendations.map { it.item }
+    is RowContent.Ranked -> c.entries.map { it.second }
+    else -> emptyList()
+}
+
+/** The card artwork URLs of a row, in order (same URLs the cards request). */
+internal fun HomeRow.cardImageUrls(imageUrls: ImageUrls): List<String?> =
+    if (kind == RowKind.CONTINUE_WATCHING) items().map { imageUrls.landscape(it.landscapePath) }
+    else items().map { imageUrls.poster(it.posterPath) }

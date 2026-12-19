@@ -18,7 +18,7 @@ object Homex {
     val Outline = Color(0xFF34343F)
     val TextPrimary = Color(0xFFF5F5F7)
     val TextSecondary = Color(0xFFA9A9B6)
-    val TextTertiary = Color(0xFF75757F)
+    val TextTertiary = Color(0xFF8E8E9A) // ≥ 4.5:1 on Background
     val Violet = Color(0xFF8B5CF6)
     val Pink = Color(0xFFEC4899)
     val Focus = Color(0xFFFFFFFF)
@@ -44,9 +44,18 @@ private val colorScheme = darkColorScheme(
     border = Homex.Outline,
 )
 
-/** Slightly bolder headings than tv-material's defaults; body text stays ≥16 sp for 3 m viewing. */
+/**
+ * Slightly bolder headings than tv-material's defaults, and bigger small text for 3 m viewing:
+ * descriptions (bodyLarge) 18 sp, nothing below 12 sp.
+ */
 private val typography = Typography().run {
     copy(
+        bodyLarge = bodyLarge.copy(fontSize = 18.sp, lineHeight = 26.sp),
+        bodyMedium = bodyMedium.copy(fontSize = 16.sp, lineHeight = 22.sp),
+        bodySmall = bodySmall.copy(fontSize = 14.sp, lineHeight = 20.sp),
+        titleSmall = titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp),
+        labelMedium = labelMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
+        labelSmall = labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
         displayMedium = displayMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
         displaySmall = displaySmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
         headlineLarge = headlineLarge.copy(fontWeight = FontWeight.Bold),

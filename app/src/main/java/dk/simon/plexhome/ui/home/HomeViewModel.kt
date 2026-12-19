@@ -83,6 +83,9 @@ class HomeViewModel(
     /** Survives navigation to a detail page and back (the ViewModel outlives the composable). */
     var lastFocused: FocusTarget? = null
 
+    /** ServerHealth generation this ViewModel last loaded for (-1 = not seen yet). */
+    var seenGeneration = -1
+
     init {
         load()
     }

@@ -69,6 +69,7 @@ import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.PosterCard
 import dk.simon.plexhome.ui.components.SkeletonCard
 import dk.simon.plexhome.ui.components.focusOnHover
+import dk.simon.plexhome.ui.components.rememberImagePrefetcher
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import dk.simon.plexhome.ui.home.ContentStart
 import dk.simon.plexhome.ui.theme.Homex
@@ -348,12 +349,17 @@ private fun ResultsGrid(
         }
     }
 
+    val prefetcher = rememberImagePrefetcher()
     // Load the next page when the user is within ~3 rows of the end.
     LaunchedEffect(gridState, state.items.size) {
         snapshotFlow { gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
             .filterNotNull()
             .distinctUntilChanged()
-            .collect { last -> if (state.items.isNotEmpty() && last >= state.items.size - 24) viewModel.loadMore() }
+            .collect { last ->
+                if (state.items.isNotEmpty() && last >= state.items.size - 24) viewModel.loadMore()
+                // Posters for the next three rows.
+                prefetcher.prefetch(state.items.drop(last + 1).take(GridColumns * 3).map { imageUrls.poster(it.posterPath) })
+            }
     }
 
     // Back from a detail page: focus the poster that was opened.

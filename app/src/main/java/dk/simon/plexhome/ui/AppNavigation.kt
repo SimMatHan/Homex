@@ -34,7 +34,10 @@ import dk.simon.plexhome.ui.debug.DebugScreen
 import dk.simon.plexhome.ui.debug.DebugViewModel
 import dk.simon.plexhome.ui.debug.HandoffTestScreen
 import dk.simon.plexhome.ui.debug.HandoffTestViewModel
+import dk.simon.plexhome.ui.settings.SettingsActions
 import dk.simon.plexhome.ui.settings.SettingsScreen
+import dk.simon.plexhome.ui.shell.OfflineScreen
+import dk.simon.plexhome.data.ServerStatus
 import dk.simon.plexhome.ui.shell.MainScaffold
 import dk.simon.plexhome.ui.shell.MainTab
 import dk.simon.plexhome.data.pms.BrowseRepository
@@ -58,7 +61,6 @@ private object Routes {
     const val MANUAL_SETUP = "manual-setup"
     const val HOME = "home"
     const val DEBUG = "debug"
-    const val SETTINGS = "settings"
     const val HANDOFF_TEST = "handoff-test"
     const val PLAYER = "player/{ratingKey}?start={start}"
     fun player(ratingKey: String, startMillis: Long) = "player/$ratingKey?start=$startMillis"
@@ -76,7 +78,7 @@ fun AppNavigation(container: AppContainer) {
         // DataStore not read yet – usually a few milliseconds.
         Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Plex Home", style = MaterialTheme.typography.displaySmall)
+                Text("Homex", style = MaterialTheme.typography.displaySmall)
             }
         }
         return
@@ -106,6 +108,7 @@ fun AppNavigation(container: AppContainer) {
 
     // React to login/logout regardless of which screen triggered it.
     LaunchedEffect(loggedIn) {
+        if (loggedIn) container.loginMessage.value = null
         val route = nav.currentDestination?.route ?: return@LaunchedEffect
         if (loggedIn && route in Routes.loggedOutRoutes) nav.resetTo(Routes.HOME)
         if (!loggedIn && route !in Routes.loggedOutRoutes) nav.resetTo(Routes.LOGIN)
@@ -125,7 +128,8 @@ fun AppNavigation(container: AppContainer) {
                     }
                 },
             )
-            LoginScreen(vm, onManualSetup = { nav.navigate(Routes.MANUAL_SETUP) })
+            val notice by container.loginMessage.collectAsStateWithLifecycle()
+            LoginScreen(vm, onManualSetup = { nav.navigate(Routes.MANUAL_SETUP) }, notice = notice)
         }
         composable(Routes.MANUAL_SETUP) {
             val vm: ManualSetupViewModel = viewModel(
@@ -137,56 +141,78 @@ fun AppNavigation(container: AppContainer) {
         }
         composable(Routes.HOME) {
             val server = session?.server
+            val forYouMode by container.settingsStore.forYouMode.collectAsStateWithLifecycle(initialValue = null)
+            val health = container.serverHealth
+            val status by health.status.collectAsStateWithLifecycle()
+            val checking by health.checking.collectAsStateWithLifecycle()
+            val generation by health.generation.collectAsStateWithLifecycle()
             if (server != null) {
                 val imageUrls = remember(server.uri) { container.imageUrls() }
                 val openItem: (MediaItem) -> Unit = { item -> nav.navigate(detailRouteFor(item)) }
                 val play: (MediaItem) -> Unit = { item -> playback.play(item, fromStart = false) }
                 MainScaffold { tab, selectTab ->
-                    when (tab) {
-                        MainTab.HOME -> {
-                            val vm: HomeViewModel = viewModel(
-                                key = "home",
-                                factory = viewModelFactory {
-                                    initializer {
-                                        HomeViewModel(
-                                            container.libraryRepository(),
-                                            container.recommender,
-                                            onContinueWatching = container::publishContinueWatching,
-                                        )
-                                    }
+                    if (status == ServerStatus.UNREACHABLE && tab != MainTab.SETTINGS) {
+                        OfflineScreen(server.name, checking, onRetry = health::retryNow, onOpenSettings = { selectTab(MainTab.SETTINGS) })
+                    } else {
+                        when (tab) {
+                            MainTab.HOME -> {
+                                val mode = forYouMode
+                                if (mode != null) {
+                                    // Keyed by address (Retrofit is bound to it) and by the "Til dig" setting.
+                                    val vm: HomeViewModel = viewModel(
+                                        key = "home-${server.uri}-$mode",
+                                        factory = viewModelFactory {
+                                            initializer {
+                                                HomeViewModel(
+                                                    container.libraryRepository(),
+                                                    container.recommenderFor(mode),
+                                                    onContinueWatching = container::publishContinueWatching,
+                                                )
+                                            }
+                                        },
+                                    )
+                                    ReloadOnReconnect(generation, vm.seenGeneration, { vm.seenGeneration = it }, vm::retry)
+                                    HomeScreen(vm, imageUrls, openItem, play, onOpenSettings = { selectTab(MainTab.SETTINGS) })
+                                }
+                            }
+                            MainTab.MOVIES, MainTab.SHOWS -> {
+                                val type = if (tab == MainTab.MOVIES) LibraryType.MOVIE else LibraryType.SHOW
+                                val vm: BrowseViewModel = viewModel(
+                                    key = "browse-$type-${server.uri}",
+                                    factory = viewModelFactory {
+                                        initializer { BrowseViewModel(container.libraryRepository(), BrowseRepository(container.pmsApi()), type) }
+                                    },
+                                )
+                                ReloadOnReconnect(generation, vm.seenGeneration, { vm.seenGeneration = it }, vm::retry)
+                                BrowseScreen(vm, imageUrls, openItem)
+                            }
+                            MainTab.SEARCH -> {
+                                val vm: SearchViewModel = viewModel(
+                                    key = "search",
+                                    factory = viewModelFactory { initializer { SearchViewModel(container::pmsApi) } },
+                                )
+                                SearchScreen(vm, imageUrls, openItem)
+                            }
+                            MainTab.SETTINGS -> SettingsScreen(
+                                settings = container.settingsStore,
+                                server = server,
+                                status = status,
+                                checking = checking,
+                                actions = remember(container) {
+                                    SettingsActions(
+                                        reconnect = health::retryNow,
+                                        cacheSizeBytes = container::cacheSizeBytes,
+                                        clearCaches = container::clearCaches,
+                                        openHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) },
+                                        openDebug = { nav.navigate(Routes.DEBUG) },
+                                        logout = {
+                                            container.resetRecommendations()
+                                            container.appScope.launch { container.sessionStore.clear() }
+                                        },
+                                    )
                                 },
                             )
-                            HomeScreen(vm, imageUrls, openItem, play, onOpenSettings = { selectTab(MainTab.SETTINGS) })
                         }
-                        MainTab.MOVIES, MainTab.SHOWS -> {
-                            val type = if (tab == MainTab.MOVIES) LibraryType.MOVIE else LibraryType.SHOW
-                            val vm: BrowseViewModel = viewModel(
-                                key = "browse-$type",
-                                factory = viewModelFactory {
-                                    initializer { BrowseViewModel(container.libraryRepository(), BrowseRepository(container.pmsApi()), type) }
-                                },
-                            )
-                            BrowseScreen(vm, imageUrls, openItem)
-                        }
-                        MainTab.SEARCH -> {
-                            val vm: SearchViewModel = viewModel(
-                                key = "search",
-                                factory = viewModelFactory { initializer { SearchViewModel(container::pmsApi) } },
-                            )
-                            SearchScreen(vm, imageUrls, openItem)
-                        }
-                        MainTab.SETTINGS -> SettingsScreen(
-                            settings = container.settingsStore,
-                            onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) },
-                            onBack = null,
-                            serverName = server.name,
-                            onOpenDebug = { nav.navigate(Routes.DEBUG) },
-                            onLogout = {
-                                container.resetRecommendations()
-                                container.appScope.launch { container.sessionStore.clear() }
-                            },
-                            autoFocus = false,
-                        )
                     }
                 }
             }
@@ -260,13 +286,6 @@ fun AppNavigation(container: AppContainer) {
                 PlayerScreen(vm, onExit = { nav.popBackStack() })
             }
         }
-        composable(Routes.SETTINGS) {
-            SettingsScreen(
-                settings = container.settingsStore,
-                onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) },
-                onBack = { nav.popBackStack() },
-            )
-        }
         composable(Routes.HANDOFF_TEST) {
             if (session?.server != null) {
                 val vm: HandoffTestViewModel = viewModel(
@@ -291,5 +310,14 @@ private fun NavHostController.resetTo(route: String) {
     navigate(route) {
         popUpTo(graph.id) { inclusive = true }
         launchSingleTop = true
+    }
+}
+
+/** After the server came back or moved to a new address: reload the tab once. */
+@Composable
+private fun ReloadOnReconnect(generation: Int, seen: Int, setSeen: (Int) -> Unit, reload: () -> Unit) {
+    LaunchedEffect(generation) {
+        if (seen >= 0 && seen != generation) reload()
+        setSeen(generation)
     }
 }

@@ -2,9 +2,6 @@ package dk.simon.plexhome.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,14 +15,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequesterModifierNode
+import androidx.compose.ui.focus.requestFocus
+import androidx.compose.ui.input.pointer.PointerEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -61,14 +66,32 @@ fun FocusRequester.tryRequestFocus(): Boolean =
 /**
  * Requests focus when a pointer (mouse / LG Magic Remote style pointer) hovers the element,
  * so hover and D-pad focus behave the same.
+ *
+ * A plain Modifier.Node: no remembered state and no coroutines per card. The previous
+ * hoverable()+LaunchedEffect version started two coroutines for every card that was composed,
+ * which showed up when whole rows were composed during fast D-pad scrolling.
  */
-@Composable
-fun Modifier.focusOnHover(): Modifier {
-    val interaction = remember { MutableInteractionSource() }
-    val requester = remember { FocusRequester() }
-    val hovered by interaction.collectIsHoveredAsState()
-    LaunchedEffect(hovered) { if (hovered) requester.tryRequestFocus() }
-    return this.focusRequester(requester).hoverable(interaction)
+fun Modifier.focusOnHover(): Modifier = this then FocusOnHoverElement
+
+private object FocusOnHoverElement : ModifierNodeElement<FocusOnHoverNode>() {
+    override fun create() = FocusOnHoverNode()
+    override fun update(node: FocusOnHoverNode) = Unit
+    override fun hashCode() = 0
+    override fun equals(other: Any?) = other === this
+}
+
+private class FocusOnHoverNode : Modifier.Node(), PointerInputModifierNode, FocusRequesterModifierNode {
+    override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
+        if (pass == PointerEventPass.Main && pointerEvent.type == PointerEventType.Enter) {
+            try {
+                requestFocus()
+            } catch (_: IllegalStateException) {
+                // Not attached/laid out yet.
+            }
+        }
+    }
+
+    override fun onCancelPointerInput() = Unit
 }
 
 /** Artwork card: white outline and a slight zoom on focus (no glow – too heavy for the Chromecast). */
@@ -98,20 +121,25 @@ private fun MediaCard(
         colors = CardDefaults.colors(containerColor = Homex.SurfaceRaised),
     ) {
         Box(Modifier.fillMaxSize()) {
-            // Title behind the image: visible while loading or if there is no artwork.
-            Text(
-                placeholderTitle,
-                style = MaterialTheme.typography.labelLarge,
-                color = Homex.TextSecondary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.align(Alignment.Center).padding(8.dp),
-            )
+            // The title is only laid out when there is no artwork (text layout per card is
+            // expensive on the Chromecast when a whole row is composed at once).
+            var failed by remember(imageUrl) { mutableStateOf(imageUrl == null) }
+            if (failed) {
+                Text(
+                    placeholderTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Homex.TextSecondary,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.Center).padding(8.dp),
+                )
+            }
             if (imageUrl != null) {
                 AsyncImage(
                     model = imageUrl,
                     contentDescription = placeholderTitle,
                     contentScale = ContentScale.Crop,
+                    onError = { failed = true },
                     modifier = Modifier.fillMaxSize(),
                 )
             }

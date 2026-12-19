@@ -39,11 +39,21 @@ import androidx.tv.material3.Text
 fun LoginScreen(
     viewModel: LoginViewModel,
     onManualSetup: () -> Unit,
+    /** Why the user was logged out automatically (expired token, revoked share), if so. */
+    notice: String? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Surface(modifier = Modifier.fillMaxSize(), shape = RectangleShape) {
         Box(Modifier.fillMaxSize().padding(64.dp), contentAlignment = Alignment.Center) {
+            notice?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = dk.simon.plexhome.ui.theme.Homex.Pink,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            }
             when (val s = state) {
                 LoginUiState.Starting -> Message("Henter kode fra plex.tv …")
                 is LoginUiState.ShowCode -> CodeContent(s.code, onManualSetup)

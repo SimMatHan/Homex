@@ -11,7 +11,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -45,13 +48,26 @@ fun MainScaffold(
         focusRail++
     }
 
+    // The page is one focus group that remembers its last focused element, so Right from the
+    // menu returns to where you were (or the page's first element) instead of relying on
+    // geometric focus search under the overlaying menu.
+    val contentRequester = remember { FocusRequester() }
     Box(Modifier.fillMaxSize()) {
-        content(tab) { tab = it }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .focusRequester(contentRequester)
+                .focusRestorer()
+                .focusGroup(),
+        ) {
+            content(tab) { tab = it }
+        }
         NavRail(
             selected = tab,
             onSelect = { tab = it },
             selectedRequester = railRequester,
             onFocusedChange = { railFocused = it },
+            contentRequester = contentRequester,
         )
     }
 }

@@ -19,7 +19,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 6 – Google TV Watch Next (experimental: published, but not shown for a sideloaded app)
 - [x] UI overhaul: Homex brand, side menu, billboard, Top 10 row, new detail page, search
 - [x] Film/Serier: search, filters and sorting over the whole library (paged grid)
-- [ ] Phase 7 – polish
+- [x] Phase 7 – polish: settings, robustness (offline server, expired token), prefetch, readability
 
 ## Toolchain (macOS, no Android Studio)
 
@@ -73,6 +73,28 @@ tools/tv.sh install-debug  # debug build – noticeably laggier on the Chromecas
 tools/tv.sh logs      # adb logcat -s PlexHome
 ```
 
+## Updating the app
+
+Pull the latest code and run `tools/tv.sh install` again. `adb install -r` keeps the app's data,
+so you stay logged in and keep your settings. Nothing needs to be uninstalled first.
+
+If you ever install a build signed with a different key, Android refuses the update
+(`INSTALL_FAILED_UPDATE_INCOMPATIBLE`); then `adb uninstall dk.simon.plexhome` and install again
+(you will have to log in again).
+
+## Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| `tools/tv.sh`: "TV not found" | TV asleep or wireless debugging off. Wake the TV, check *Developer options → Wireless debugging*, then `tools/tv.sh connect`. After a TV reboot the port changes; the script finds it via mDNS. |
+| `adb devices` shows `unauthorized` / pairing lost | Pair again: *Wireless debugging → Pair device with pairing code*, then `tools/tv.sh pair <code>`. |
+| "Kan ikke få forbindelse til …" in the app | The server does not answer. Homex already retried and asked plex.tv for a new address; it keeps retrying every 30 s. Check that the server is on, or use *Indstillinger → Find forbindelse igen*. |
+| Back on the login screen with "Din Plex-login er udløbet" | plex.tv rejected the token (signed out on plex.tv, password change). Log in again with a new code. |
+| "… er ikke længere delt med din Plex-konto" | The server owner removed the share. Ask them to share it again, then log in. |
+| Posters missing / stale recommendations | *Indstillinger → Ryd cache* (artwork and recommendation caches are rebuilt on demand). |
+| UI feels laggy | Make sure the release build is installed (`tools/tv.sh install`, not `install-debug`). |
+| Playback hands off to the Plex app unexpectedly | The internal player failed and the next strategy was used; see `tools/tv.sh logs` and *Indstillinger → Afspilning*. |
+
 ## Logs
 
 All app logging uses the tag `PlexHome`:
@@ -107,6 +129,18 @@ Measured with `tools/jank.sh` (scripted D-pad navigation, `dumpsys gfxinfo`):
 | … filled instead of stroked Top 10 numbers | 32 % | 53 ms |
 | … smaller backdrop, no hero cross-fade while scrolling | 22 % | 44 ms |
 | Film tab: scrolling 14 rows down the poster grid (incl. loading page 2) | 9 % | 31 ms |
+
+Fast D-pad (phase 7, keys sent in one burst like a held button, 8 rows down and up):
+
+| Change | Janky frames | Median frame |
+|---|---|---|
+| Before | 55 % | 77 ms |
+| Hover-to-focus as a `Modifier.Node` (no coroutines per card), placeholder title only without artwork | 38–49 % | 53–61 ms |
+
+Holding Down still drops frames: every new row has to be composed when it scrolls in, which is
+the Chromecast's CPU limit. Scrolling sideways and normal-speed navigation stay around 20 %.
+Artwork for the next two rows and the neighbouring cards' hero images is prefetched
+(`ImagePrefetcher`), so posters are already there when focus arrives.
 
 Lessons: always test release builds on the TV; avoid full-screen overdraw (stacked full-screen
 gradients over artwork) and offscreen masks over scrolling lists.
@@ -216,3 +250,23 @@ button while you move around with the D-pad; OK turns it into a text field.
 **Back** works like in the streaming apps: it first undoes the page's own state (search text,
 filters, an open choice panel), then moves focus to the side menu, then goes to "Hjem"; only Back
 on the "Hjem" menu item leaves the app.
+
+## Settings, robustness and accessibility (phase 7)
+
+**Indstillinger**: server (name, connection, "Find forbindelse igen"), preferred playback with its
+fallback order, "Til dig på Hjem" (popular + taste / taste only / off), "Ryd cache" with the size
+used, hand-off test and connection debug, two-step logout, app version and build.
+
+**ServerHealth** (`data/ServerHealth.kt`) watches all traffic to the server:
+
+- A network failure triggers a probe of the current address. If it is dead, plex.tv is asked for
+  the server's connections again and Homex switches to one that answers (the friend's IP can change).
+  If none answers, the tabs show "Kan ikke få forbindelse til …" and Homex retries every 30 s.
+- A 401 checks the account token with plex.tv: expired → back to login with an explanation; still
+  valid → the server's own token is refreshed; a second 401 right after → login.
+- Tokens are only sent where they belong: the account token to `*.plex.tv`, the server token to the
+  server's own address (scheme, host and port), nothing to anyone else (e.g. netflix.com).
+
+**Readability at 3 m**: descriptions 18 sp, secondary text 16 sp, nothing below 12 sp; secondary
+grey raised to 6:1 contrast; white focus outline/fill on everything focusable. The side menu has
+fixed Up/Down order, and Right from the menu returns to the last focused element on the page.

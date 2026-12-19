@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -69,6 +70,8 @@ fun NavRail(
     modifier: Modifier = Modifier,
     selectedRequester: FocusRequester = remember { FocusRequester() },
     onFocusedChange: (Boolean) -> Unit = {},
+    /** Right from the menu goes here (the page, which restores its last focused element). */
+    contentRequester: FocusRequester? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val width by animateDpAsState(if (expanded) RailExpandedWidth else RailCollapsedWidth, tween(180), label = "rail")
@@ -99,14 +102,26 @@ fun NavRail(
         ) {
             Wordmark(expanded)
             Spacer(Modifier.height(40.dp))
-            MainTab.entries.forEach { tab ->
+            // Up/Down are wired explicitly: the expanded menu overlays the content, so plain focus
+            // search would jump from "Serier" into a card instead of down to "Indstillinger".
+            val tabs = MainTab.entries
+            val itemRequesters = remember { tabs.associateWith { FocusRequester() } }
+            tabs.forEachIndexed { index, tab ->
                 if (tab == MainTab.SETTINGS) Spacer(Modifier.weight(1f))
                 RailItem(
                     tab = tab,
                     selected = tab == selected,
                     expanded = expanded,
                     onClick = { onSelect(tab) },
-                    modifier = if (tab == selected) Modifier.focusRequester(selectedRequester) else Modifier,
+                    modifier = Modifier
+                        .focusRequester(itemRequesters.getValue(tab))
+                        .then(if (tab == selected) Modifier.focusRequester(selectedRequester) else Modifier)
+                        .focusProperties {
+                            up = tabs.getOrNull(index - 1)?.let(itemRequesters::getValue) ?: FocusRequester.Cancel
+                            down = tabs.getOrNull(index + 1)?.let(itemRequesters::getValue) ?: FocusRequester.Cancel
+                            left = FocusRequester.Cancel
+                            contentRequester?.let { right = it }
+                        },
                 )
             }
         }

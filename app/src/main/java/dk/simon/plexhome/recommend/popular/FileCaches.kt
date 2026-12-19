@@ -24,6 +24,13 @@ class FileMatchCache(private val file: File, private val json: Json) : MatchCach
         entries[key] = match
     }
 
+    /** "Ryd cache": forget all matches, in memory and on disk. */
+    @Synchronized
+    fun clear() {
+        entries.clear()
+        file.delete()
+    }
+
     @Synchronized
     override fun save() {
         runCatching { file.writeText(json.encodeToString(serializer, entries)) }

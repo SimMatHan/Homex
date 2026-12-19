@@ -1,6 +1,7 @@
 package dk.simon.plexhome.data
 
 import okhttp3.HttpUrl
+import dk.simon.plexhome.data.session.Session
 import okhttp3.Interceptor
 import okhttp3.Response
 
@@ -48,5 +49,18 @@ class PlexHeadersInterceptor(
 
     companion object {
         const val TOKEN_HEADER = "X-Plex-Token"
+    }
+}
+
+/**
+ * The account token only goes to plex.tv, the server token only to the selected server.
+ * Everything else (netflix.com, …) gets no token at all.
+ */
+fun sessionTokenFor(url: HttpUrl, session: Session?): String? {
+    val current = session ?: return null
+    return when {
+        url.host == "plex.tv" || url.host.endsWith(".plex.tv") -> current.accountToken
+        isSameOrigin(url, current.server?.uri) -> current.server?.accessToken
+        else -> null
     }
 }

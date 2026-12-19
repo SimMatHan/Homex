@@ -50,6 +50,9 @@ class BrowseViewModel(
 
     /** Survives the trip to a detail page and back (the tab's composition is disposed meanwhile). */
     var lastFocusedKey: String? = null
+
+    /** ServerHealth generation this ViewModel last loaded for (-1 = not seen yet). */
+    var seenGeneration = -1
     var scrollIndex = 0
     var scrollOffset = 0
 
