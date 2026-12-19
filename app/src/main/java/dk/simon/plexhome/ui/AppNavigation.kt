@@ -122,7 +122,7 @@ fun AppNavigation(container: AppContainer) {
             val server = session?.server
             if (server != null) {
                 val vm: HomeViewModel = viewModel(
-                    factory = viewModelFactory { initializer { HomeViewModel(container.libraryRepository()) } },
+                    factory = viewModelFactory { initializer { HomeViewModel(container.libraryRepository(), container.recommender) } },
                 )
                 HomeScreen(
                     viewModel = vm,
@@ -131,7 +131,10 @@ fun AppNavigation(container: AppContainer) {
                     onOpenItem = { item -> nav.navigate(detailRouteFor(item)) },
                     onOpenDebug = { nav.navigate(Routes.DEBUG) },
                     onOpenSettings = { nav.navigate(Routes.SETTINGS) },
-                    onLogout = { container.appScope.launch { container.sessionStore.clear() } },
+                    onLogout = {
+                        container.recommender.invalidate()
+                        container.appScope.launch { container.sessionStore.clear() }
+                    },
                 )
             }
         }

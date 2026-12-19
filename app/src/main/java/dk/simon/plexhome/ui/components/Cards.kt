@@ -137,6 +137,29 @@ fun PosterCard(
     )
 }
 
+/** Poster with the recommendation reason underneath ("Fordi du så …"). */
+@Composable
+fun RecommendationCard(
+    item: MediaItem,
+    reason: String,
+    imageUrl: String?,
+    onClick: () -> Unit,
+    onFocused: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(Modifier.width(PosterWidth)) {
+        PosterCard(item, imageUrl, onClick, onFocused, modifier)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            reason,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
 /** 16:9 card with title underneath, used for "Fortsæt med at se". */
 @Composable
 fun LandscapeCard(

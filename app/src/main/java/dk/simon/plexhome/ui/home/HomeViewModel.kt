@@ -6,6 +6,8 @@ import dk.simon.plexhome.PlexLog
 import dk.simon.plexhome.data.pms.LibraryRepository
 import dk.simon.plexhome.domain.Library
 import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.recommend.Recommendation
+import dk.simon.plexhome.recommend.Recommender
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -22,8 +24,9 @@ sealed interface RowContent {
     data object Loading : RowContent
     data class Loaded(val items: List<MediaItem>) : RowContent
     data object Failed : RowContent
-    /** Row reserved for a later phase. */
+    /** A message instead of cards (e.g. not enough history yet). */
     data class Placeholder(val message: String) : RowContent
+    data class Recommended(val recommendations: List<Recommendation>) : RowContent
 }
 
 data class HomeRow(
@@ -48,6 +51,7 @@ data class HomeUiState(
  */
 class HomeViewModel(
     private val repository: LibraryRepository,
+    private val recommender: Recommender? = null,
     private val clock: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
 
@@ -114,15 +118,36 @@ class HomeViewModel(
                     async { loadRow(libraryRowId(library)) { repository.libraryItems(library.id).items } }
                 }.forEach { it.await() }
                 PlexLog.i("Home fully loaded in ${clock() - started} ms (${libs.orEmpty().size} libraries)")
+
+                // Recommendations need ~20 extra requests; start them once the visible rows are in.
+                loadRecommendations()
             }
         }
     }
 
     private fun initialRows() = listOf(
         HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loading),
-        HomeRow(FOR_YOU_ID, "Til dig", RowKind.FOR_YOU, RowContent.Placeholder("Personlige anbefalinger kommer i Fase 5.")),
+        HomeRow(
+            FOR_YOU_ID,
+            "Til dig",
+            RowKind.FOR_YOU,
+            if (recommender != null) RowContent.Loading else RowContent.Placeholder("Anbefalinger er slået fra."),
+        ),
         HomeRow(RECENT_ID, "Nyligt tilføjet", RowKind.RECENTLY_ADDED, RowContent.Loading),
     )
+
+    private suspend fun loadRecommendations() {
+        val recommender = recommender ?: return
+        val recs = runCatchingNonCancel { recommender.recommend(RECOMMENDATIONS) }
+        val content = when {
+            recs == null -> RowContent.Failed
+            recs.isEmpty() -> RowContent.Placeholder("Se lidt mere, så dukker der anbefalinger op her.")
+            else -> RowContent.Recommended(recs)
+        }
+        _state.update { state ->
+            state.copy(rows = state.rows.map { if (it.id == FOR_YOU_ID) it.copy(content = content) else it })
+        }
+    }
 
     private fun addLibraryRows(libraries: List<Library>) = _state.update { state ->
         state.copy(
@@ -160,6 +185,7 @@ class HomeViewModel(
         const val CONTINUE_ID = "continue"
         const val FOR_YOU_ID = "for-you"
         const val RECENT_ID = "recent"
+        const val RECOMMENDATIONS = 20
         fun libraryRowId(library: Library) = "library-${library.id}"
     }
 }

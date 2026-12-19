@@ -13,7 +13,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 2 – home and detail screens
 - [x] Phase 3 – hand-off to the Plex app (verified on the TV: all strategies behave as documented)
 - [x] Phase 4 – internal player (default playback)
-- [ ] Phase 5 – recommendations
+- [x] Phase 5 – recommendations (5a rule-based; 5b Claude API postponed)
 - [ ] Phase 6 – Google TV Watch Next (experimental)
 - [ ] Phase 7 – polish
 
@@ -132,3 +132,19 @@ Media3 ExoPlayer inside Plex Home, so playback never leaves the app:
 - **Next episode**: offered at the final credits marker (or 15 s before the end) with a 10 s
   countdown; it starts automatically unless cancelled.
 - All verified on the Chromecast; test plays were reset on the server afterwards.
+
+## Recommendations – "Til dig" (phase 5a)
+
+Rule-based, from the user's own history, no external services (`recommend/`):
+
+- **History**: per library `viewCount>>=1` (movies) / `viewedLeafCount>>=1` (shows), sorted by
+  `lastViewedAt`, plus continue-watching items. These filters are per user on a shared server.
+  `/status/sessions/history` is deliberately not used: it can expose other users' history.
+- **Taste profile**: genres (Danish/English tags normalised), directors, top-3 actors, decade.
+  Each watched title is weighted by recency (half-life 60 days) × completion.
+- **Candidates**: per library the 80 best-rated and 40 newest unwatched titles.
+- **Score**: 0.45 genre + 0.15 director + 0.15 actor + 0.10 decade + 0.15 audience rating.
+  Max 3 in a row with the same main genre. Each card says why ("Fordi du så …"); a title used as
+  a reason counts less next time, so the reasons vary.
+- Cached in memory for 6 hours; on the Chromecast: ~80 watched titles, ~940 candidates, ~2.5 s.
+- 5b (Claude API) is not implemented; the `Recommender` interface is ready for it.

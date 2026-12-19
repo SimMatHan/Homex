@@ -1,0 +1,570 @@
+{
+ "MediaContainer": {
+  "size": 12,
+  "totalSize": 73,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "thumb": "/:/resources/show.png",
+  "title1": "Serier",
+  "title2": "All Shows",
+  "viewGroup": "show",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "42229",
+    "key": "/library/metadata/42229/children",
+    "guid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "slug": "sex-and-the-city",
+    "studio": "Darren Star Productions",
+    "type": "show",
+    "title": "Sex & the City",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 16,
+    "index": 1,
+    "audienceRating": 7.3,
+    "viewCount": 26,
+    "skipCount": 1,
+    "lastViewedAt": 1797679229,
+    "year": 1998,
+    "tagline": "The next best thing to being there.",
+    "thumb": "/library/metadata/42229/thumb/1790929019",
+    "art": "/library/metadata/42229/art/1790929019",
+    "theme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1800000,
+    "originallyAvailableAt": "1998-05-06",
+    "leafCount": 94,
+    "viewedLeafCount": 22,
+    "childCount": 6,
+    "addedAt": 1458736790,
+    "updatedAt": 1790929019,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/75488",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sarah Jessica Parker"
+     },
+     {
+      "tag": "Kim Cattrall"
+     },
+     {
+      "tag": "Cynthia Nixon"
+     }
+    ]
+   },
+   {
+    "ratingKey": "11687",
+    "key": "/library/metadata/11687/children",
+    "guid": "plex://show/5d9c0835ffd9ef001e98f97b",
+    "slug": "silicon-valley",
+    "studio": "HBO",
+    "type": "show",
+    "title": "Silicon Valley",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 16,
+    "index": 1,
+    "audienceRating": 8.1,
+    "viewCount": 33,
+    "skipCount": 2,
+    "lastViewedAt": 1797678142,
+    "year": 2014,
+    "tagline": "Where everyone wants to be an icon",
+    "thumb": "/library/metadata/11687/thumb/1791360389",
+    "art": "/library/metadata/11687/art/1791360389",
+    "theme": "/library/metadata/11687/theme/1791360389",
+    "duration": 1680000,
+    "originallyAvailableAt": "2014-04-06",
+    "leafCount": 53,
+    "viewedLeafCount": 32,
+    "childCount": 6,
+    "addedAt": 1431393641,
+    "updatedAt": 1791360389,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Thomas Middleditch"
+     },
+     {
+      "tag": "Zach Woods"
+     },
+     {
+      "tag": "Kumail Nanjiani"
+     }
+    ]
+   },
+   {
+    "ratingKey": "92148",
+    "key": "/library/metadata/92148/children",
+    "guid": "plex://show/6568d380278883796070a317",
+    "slug": "linde-pa-langeland-i-julehumor-1",
+    "type": "show",
+    "title": "Linde på Langeland - i julehumør",
+    "titleSort": "Linde pa Langeland - i julehum0r",
+    "index": 1,
+    "audienceRating": 8.3,
+    "viewCount": 2,
+    "lastViewedAt": 1797614955,
+    "year": 2023,
+    "thumb": "/library/metadata/92148/thumb/1795838163",
+    "art": "/library/metadata/92148/art/1795838163",
+    "originallyAvailableAt": "2023-11-29",
+    "leafCount": 7,
+    "viewedLeafCount": 2,
+    "childCount": 3,
+    "addedAt": 1701428357,
+    "updatedAt": 1795838163,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sofie Linde"
+     },
+     {
+      "tag": "Joakim Ingversen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "51758",
+    "key": "/library/metadata/51758/children",
+    "guid": "plex://show/5d9c086c02391c001f5891bb",
+    "slug": "greys-anatomy",
+    "studio": "The Mark Gordon Company",
+    "type": "show",
+    "title": "Grey's Hvide Verden",
+    "originalTitle": "Grey's Anatomy",
+    "contentRating": "TV-14",
+    "contentRatingAge": 14,
+    "index": 1,
+    "audienceRating": 8.2,
+    "viewCount": 517,
+    "skipCount": 8,
+    "lastViewedAt": 1797427969,
+    "year": 2005,
+    "tagline": "Operations. Relations. Complications.",
+    "thumb": "/library/metadata/51758/thumb/1795578483",
+    "art": "/library/metadata/51758/art/1795578483",
+    "theme": "/library/metadata/51758/theme/1795578483",
+    "duration": 2700000,
+    "originallyAvailableAt": "2005-03-27",
+    "leafCount": 472,
+    "viewedLeafCount": 471,
+    "childCount": 23,
+    "addedAt": 1523936915,
+    "updatedAt": 1795578483,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/70423",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Romantik"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Ellen Pompeo"
+     },
+     {
+      "tag": "Chandra Wilson"
+     },
+     {
+      "tag": "James Pickens Jr."
+     }
+    ]
+   },
+   {
+    "ratingKey": "217067",
+    "key": "/library/metadata/217067/children",
+    "guid": "plex://show/6a8843c7c28de847b62c382d",
+    "slug": "bukserne-de-flyver-1",
+    "studio": "Metronome Productions",
+    "type": "show",
+    "title": "Bukserne de flyver",
+    "index": 1,
+    "viewCount": 2,
+    "lastViewedAt": 1796675805,
+    "year": 2026,
+    "thumb": "/library/metadata/217067/thumb/1792027790",
+    "art": "/library/metadata/217067/art/1792027790",
+    "duration": 2460000,
+    "originallyAvailableAt": "2026-08-29",
+    "leafCount": 8,
+    "viewedLeafCount": 2,
+    "childCount": 1,
+    "addedAt": 1788167746,
+    "updatedAt": 1792027790,
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Talk"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Casper Christensen"
+     },
+     {
+      "tag": "Heino Hansen"
+     },
+     {
+      "tag": "Mikael Bertelsen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "150053",
+    "key": "/library/metadata/150053/children",
+    "guid": "plex://show/65e04d051f43644ac5a79a99",
+    "slug": "mobland",
+    "studio": "MTV Entertainment Studios",
+    "type": "show",
+    "title": "MobLand",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 15,
+    "index": 1,
+    "audienceRating": 8.7,
+    "viewCount": 20,
+    "lastViewedAt": 1795856242,
+    "year": 2025,
+    "tagline": "Chaos reigns.",
+    "thumb": "/library/metadata/150053/thumb/1795664882",
+    "art": "/library/metadata/150053/art/1795664882",
+    "duration": 3000000,
+    "originallyAvailableAt": "2025-03-30",
+    "leafCount": 20,
+    "viewedLeafCount": 20,
+    "childCount": 2,
+    "addedAt": 1744011666,
+    "updatedAt": 1795664882,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/150057",
+    "Genre": [
+     {
+      "tag": "Kriminalitet"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Tom Hardy"
+     },
+     {
+      "tag": "Pierce Brosnan"
+     },
+     {
+      "tag": "Paddy Considine"
+     }
+    ]
+   },
+   {
+    "ratingKey": "45629",
+    "key": "/library/metadata/45629/children",
+    "guid": "plex://show/5d9c08552192ba001f30d495",
+    "slug": "robinson-ekspeditionen",
+    "studio": "Strong Productions",
+    "type": "show",
+    "title": "Robinson Ekspeditionen",
+    "index": 1,
+    "audienceRating": 8.2,
+    "viewCount": 46,
+    "lastViewedAt": 1794940627,
+    "year": 1998,
+    "thumb": "/library/metadata/45629/thumb/1796351265",
+    "art": "/library/metadata/45629/art/1796351265",
+    "duration": 5400000,
+    "originallyAvailableAt": "1998-09-21",
+    "leafCount": 100,
+    "viewedLeafCount": 44,
+    "childCount": 7,
+    "seasonCount": 6,
+    "addedAt": 1631052201,
+    "updatedAt": 1796351265,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Eventyr"
+     },
+     {
+      "tag": "Game Show"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Jakob Kjeldbjerg"
+     },
+     {
+      "tag": "Thomas Mygind"
+     }
+    ]
+   },
+   {
+    "ratingKey": "58474",
+    "key": "/library/metadata/58474/children",
+    "guid": "plex://show/5e1622a54f2292003e912fcf",
+    "slug": "slow-horses",
+    "studio": "See-Saw Films",
+    "type": "show",
+    "title": "Slow Horses",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 16,
+    "index": 1,
+    "audienceRating": 8.1,
+    "viewCount": 34,
+    "skipCount": 2,
+    "lastViewedAt": 1793647081,
+    "year": 2022,
+    "tagline": "De uregerlige MI5-spioner er tilbage og under angreb.",
+    "thumb": "/library/metadata/58474/thumb/1791853176",
+    "art": "/library/metadata/58474/art/1791853176",
+    "theme": "/library/metadata/58474/theme/1791853176",
+    "duration": 3000000,
+    "originallyAvailableAt": "2022-04-01",
+    "leafCount": 36,
+    "viewedLeafCount": 33,
+    "childCount": 6,
+    "addedAt": 1648988803,
+    "updatedAt": 1791853176,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/78420",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Gary Oldman"
+     },
+     {
+      "tag": "Jack Lowden"
+     },
+     {
+      "tag": "Kristin Scott Thomas"
+     }
+    ]
+   },
+   {
+    "ratingKey": "177560",
+    "key": "/library/metadata/177560/children",
+    "guid": "plex://show/6901faa30e2586f94c320c43",
+    "slug": "lol-last-one-laughing-denmark-halloween",
+    "studio": "Metronome Productions",
+    "type": "show",
+    "title": "LOL: Den der ler sidst - Halloween Special",
+    "index": 1,
+    "audienceRating": 8.0,
+    "viewCount": 7,
+    "lastViewedAt": 1793306352,
+    "year": 2025,
+    "tagline": "Vaselina!",
+    "thumb": "/library/metadata/177560/thumb/1797560953",
+    "art": "/library/metadata/177560/art/1797560953",
+    "duration": 1740000,
+    "originallyAvailableAt": "2025-10-31",
+    "leafCount": 7,
+    "viewedLeafCount": 7,
+    "childCount": 2,
+    "addedAt": 1761936592,
+    "updatedAt": 1797560953,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Anders Breinholt"
+     },
+     {
+      "tag": "Rasmus Bjerg"
+     },
+     {
+      "tag": "Jesper Ole Feit Andersen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "55853",
+    "key": "/library/metadata/55853/children",
+    "guid": "plex://show/5d9c086d2192ba001f3101c6",
+    "slug": "friends-1",
+    "studio": "Warner Bros. Television",
+    "type": "show",
+    "title": "Venner",
+    "originalTitle": "Friends",
+    "contentRating": "TV-PG",
+    "contentRatingAge": 14,
+    "index": 1,
+    "audienceRating": 8.4,
+    "viewCount": 48,
+    "lastViewedAt": 1791647713,
+    "year": 1994,
+    "tagline": "You can never have enough Friends!",
+    "thumb": "/library/metadata/55853/thumb/1791361358",
+    "art": "/library/metadata/55853/art/1791361358",
+    "theme": "/library/metadata/55853/theme/1791361358",
+    "duration": 1320000,
+    "originallyAvailableAt": "1994-09-22",
+    "leafCount": 236,
+    "viewedLeafCount": 48,
+    "childCount": 10,
+    "addedAt": 1484610550,
+    "updatedAt": 1791361358,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/78346",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Romantik"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Jennifer Aniston"
+     },
+     {
+      "tag": "Courteney Cox"
+     },
+     {
+      "tag": "Lisa Kudrow"
+     }
+    ]
+   },
+   {
+    "ratingKey": "40643",
+    "key": "/library/metadata/40643/children",
+    "guid": "plex://show/5e204251072b9e003ca5c140",
+    "slug": "ted-lasso",
+    "studio": "Doozer",
+    "type": "show",
+    "title": "Ted Lasso",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 14,
+    "index": 1,
+    "audienceRating": 8.4,
+    "viewCount": 19,
+    "skipCount": 2,
+    "lastViewedAt": 1791127064,
+    "year": 2020,
+    "tagline": "Hver ting til sin Ted – hitkomedien er tilbage nu.",
+    "thumb": "/library/metadata/40643/thumb/1791686142",
+    "art": "/library/metadata/40643/art/1791686142",
+    "theme": "/library/metadata/40643/theme/1791686142",
+    "duration": 1800000,
+    "originallyAvailableAt": "2020-08-14",
+    "leafCount": 44,
+    "viewedLeafCount": 19,
+    "childCount": 4,
+    "addedAt": 1597572143,
+    "updatedAt": 1791686142,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/70278",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Jason Sudeikis"
+     },
+     {
+      "tag": "Hannah Waddingham"
+     },
+     {
+      "tag": "Jeremy Swift"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26692",
+    "key": "/library/metadata/26692/children",
+    "guid": "plex://show/5d9c0807170e24001f2a6f5b",
+    "slug": "klovn",
+    "studio": "Zentropa Entertainments",
+    "type": "show",
+    "title": "Klovn",
+    "contentRating": "TV-MA",
+    "index": 1,
+    "audienceRating": 8.2,
+    "viewCount": 10,
+    "lastViewedAt": 1790619916,
+    "year": 2005,
+    "thumb": "/library/metadata/26692/thumb/1797303773",
+    "art": "/library/metadata/26692/art/1797303773",
+    "theme": "/library/metadata/26692/theme/1797303773",
+    "duration": 1500000,
+    "originallyAvailableAt": "2005-02-07",
+    "leafCount": 103,
+    "viewedLeafCount": 10,
+    "childCount": 12,
+    "seasonCount": 11,
+    "addedAt": 1534358104,
+    "updatedAt": 1797303773,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Casper Christensen"
+     },
+     {
+      "tag": "Frank Hvam"
+     },
+     {
+      "tag": "Mia Lyhne"
+     }
+    ]
+   }
+  ]
+ }
+}

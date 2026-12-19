@@ -51,6 +51,7 @@ class HomeViewModelTest {
         override suspend fun playbackMetadata(ratingKey: String, includeMarkers: Int) = error("unused")
         override suspend fun timeline(ratingKey: String, key: String, state: String, timeMillis: Long, durationMillis: Long, identifier: String) = error("unused")
         override suspend fun scrobble(ratingKey: String, identifier: String) = error("unused")
+        override suspend fun filteredSectionItems(sectionId: String, filters: Map<String, String>, start: Int, size: Int) = error("unused")
         override suspend fun stopTranscode(session: String) = error("unused")
         override suspend fun children(ratingKey: String) = error("unused")
     }

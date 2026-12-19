@@ -68,6 +68,9 @@ class LibraryRepository(private val api: PmsApi) {
         )
     }
 
+    suspend fun filteredItems(libraryId: String, filters: Map<String, String>, size: Int): List<MediaItem> =
+        api.filteredSectionItems(libraryId, filters, size = size).mediaContainer.metadata.map { it.toMediaItem() }
+
     /** Full metadata; shows include the next episode to watch as [MediaItem.onDeck]. */
     suspend fun item(ratingKey: String): MediaItem? =
         // includeOnDeck is ignored for non-shows (verified: identical movie response).

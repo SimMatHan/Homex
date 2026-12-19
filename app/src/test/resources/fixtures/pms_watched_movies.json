@@ -1,0 +1,310 @@
+{
+ "MediaContainer": {
+  "size": 6,
+  "totalSize": 6,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/movie-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 3,
+  "librarySectionTitle": "Film",
+  "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "thumb": "/:/resources/movie.png",
+  "title1": "Film",
+  "title2": "All Film",
+  "viewGroup": "movie",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "1515",
+    "key": "/library/metadata/1515",
+    "guid": "plex://movie/5d776c1c51dd69001fe37d4f",
+    "slug": "deadpool-2",
+    "studio": "Maximum Effort",
+    "type": "movie",
+    "title": "Deadpool 2",
+    "contentRating": "dk/15",
+    "audienceRating": 7.6,
+    "viewCount": 2,
+    "lastViewedAt": 1791317514,
+    "year": 2018,
+    "tagline": "Prepare for the Second Coming.",
+    "thumb": "/library/metadata/1515/thumb/1711079622",
+    "art": "/library/metadata/1515/art/1711079622",
+    "duration": 8039573,
+    "originallyAvailableAt": "2018-05-15",
+    "addedAt": 1642398578,
+    "updatedAt": 1711079622,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/100929",
+    "Genre": [
+     {
+      "tag": "Action"
+     },
+     {
+      "tag": "Adventure"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "David Leitch"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Ryan Reynolds"
+     },
+     {
+      "tag": "Josh Brolin"
+     },
+     {
+      "tag": "Morena Baccarin"
+     }
+    ]
+   },
+   {
+    "ratingKey": "1516",
+    "key": "/library/metadata/1516",
+    "guid": "plex://movie/5d776b257a53e9001e71bb98",
+    "studio": "20th Century Fox",
+    "type": "movie",
+    "title": "Deadpool",
+    "contentRating": "dk/15",
+    "audienceRating": 8.0,
+    "viewCount": 2,
+    "lastViewedAt": 1789933279,
+    "year": 2016,
+    "tagline": "Overvær starten af begyndelse",
+    "thumb": "/library/metadata/1516/thumb/1781403308",
+    "art": "/library/metadata/1516/art/1781403308",
+    "duration": 6486229,
+    "originallyAvailableAt": "2016-02-09",
+    "addedAt": 1642394896,
+    "updatedAt": 1781403308,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/100931",
+    "Genre": [
+     {
+      "tag": "Action"
+     },
+     {
+      "tag": "Adventure"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Tim Miller"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Ryan Reynolds"
+     },
+     {
+      "tag": "Morena Baccarin"
+     },
+     {
+      "tag": "Ed Skrein"
+     }
+    ]
+   },
+   {
+    "ratingKey": "111570",
+    "key": "/library/metadata/111570",
+    "guid": "plex://movie/61bd9c1da3db0a63cb37f924",
+    "slug": "air-jordan",
+    "studio": "Amazon Studios",
+    "type": "movie",
+    "title": "Air",
+    "contentRating": "dk/A",
+    "audienceRating": 7.4,
+    "viewCount": 2,
+    "skipCount": 1,
+    "lastViewedAt": 1769371360,
+    "year": 2023,
+    "tagline": "Some icons are meant to fly.",
+    "thumb": "/library/metadata/111570/thumb/1711347186",
+    "art": "/library/metadata/111570/art/1711347186",
+    "duration": 6699484,
+    "originallyAvailableAt": "2023-04-05",
+    "addedAt": 1711347180,
+    "updatedAt": 1711347186,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/111621",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Sport"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Ben Affleck"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Matt Damon"
+     },
+     {
+      "tag": "Ben Affleck"
+     },
+     {
+      "tag": "Jason Bateman"
+     }
+    ]
+   },
+   {
+    "ratingKey": "8155",
+    "key": "/library/metadata/8155",
+    "guid": "plex://movie/5d77690623d5a3001f4f4ab6",
+    "slug": "avengers-age-of-ultron",
+    "studio": "Marvel Studios",
+    "type": "movie",
+    "title": "Avengers: Age of Ultron",
+    "contentRating": "dk/11",
+    "contentRatingAge": 13,
+    "audienceRating": 7.3,
+    "viewCount": 7,
+    "skipCount": 1,
+    "lastViewedAt": 1742034147,
+    "year": 2015,
+    "tagline": "A new age has come.",
+    "thumb": "/library/metadata/8155/thumb/1781748284",
+    "art": "/library/metadata/8155/art/1781748284",
+    "duration": 8478784,
+    "originallyAvailableAt": "2015-04-22",
+    "addedAt": 1648218738,
+    "updatedAt": 1781748284,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/82400",
+    "Genre": [
+     {
+      "tag": "Action"
+     },
+     {
+      "tag": "Adventure"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Joss Whedon"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Robert Downey Jr."
+     },
+     {
+      "tag": "Chris Hemsworth"
+     },
+     {
+      "tag": "Mark Ruffalo"
+     }
+    ]
+   },
+   {
+    "ratingKey": "119557",
+    "key": "/library/metadata/119557",
+    "guid": "plex://movie/5d776827eb5d26001f1ddaba",
+    "slug": "home-alone-2-lost-in-new-york",
+    "studio": "20th Century Fox",
+    "type": "movie",
+    "title": "Home Alone 2: Lost in New York",
+    "originalTitle": "Home Alone 2: Lost in New York",
+    "contentRating": "dk/7",
+    "contentRatingAge": 10,
+    "audienceRating": 6.9,
+    "viewCount": 2,
+    "lastViewedAt": 1703493210,
+    "year": 1992,
+    "tagline": "He's up past his bedtime in the city that never sleeps.",
+    "thumb": "/library/metadata/119557/thumb/1781570952",
+    "art": "/library/metadata/119557/art/1781570952",
+    "duration": 7201408,
+    "originallyAvailableAt": "1992-11-20",
+    "addedAt": 1715520585,
+    "updatedAt": 1781570952,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/119566",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Familie"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Chris Columbus"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Macaulay Culkin"
+     },
+     {
+      "tag": "Joe Pesci"
+     },
+     {
+      "tag": "Daniel Stern"
+     }
+    ]
+   },
+   {
+    "ratingKey": "115103",
+    "key": "/library/metadata/115103",
+    "guid": "plex://movie/5ffddbd9ee1feb002c4e2915",
+    "slug": "the-whale-2022",
+    "studio": "A24",
+    "type": "movie",
+    "title": "The Whale",
+    "titleSort": "Whale",
+    "contentRating": "dk/11",
+    "audienceRating": 7.6,
+    "viewCount": 2,
+    "skipCount": 1,
+    "lastViewedAt": 1687465604,
+    "year": 2022,
+    "tagline": "People are incapable of not caring, people are amazing.",
+    "thumb": "/library/metadata/115103/thumb/1746067265",
+    "art": "/library/metadata/115103/art/1746067265",
+    "duration": 6720277,
+    "originallyAvailableAt": "2022-12-21",
+    "addedAt": 1711347671,
+    "updatedAt": 1746067265,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/115610",
+    "Genre": [
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Darren Aronofsky"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Brendan Fraser"
+     },
+     {
+      "tag": "Sadie Sink"
+     },
+     {
+      "tag": "Ty Simpkins"
+     }
+    ]
+   }
+  ]
+ }
+}

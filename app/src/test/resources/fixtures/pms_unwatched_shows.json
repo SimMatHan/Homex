@@ -1,0 +1,369 @@
+{
+ "MediaContainer": {
+  "size": 10,
+  "totalSize": 5601,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "thumb": "/:/resources/show.png",
+  "title1": "Serier",
+  "title2": "All Shows",
+  "viewGroup": "show",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "154547",
+    "key": "/library/metadata/154547/children",
+    "guid": "plex://show/682dfa69ce4018e22f03896f",
+    "slug": "insider-2025-1",
+    "studio": "tv2 play",
+    "type": "show",
+    "title": "Insider",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2025,
+    "thumb": "/library/metadata/154547/thumb/1794714173",
+    "art": "/library/metadata/154547/art/1794714173",
+    "duration": 1860000,
+    "originallyAvailableAt": "2025-05-04",
+    "leafCount": 30,
+    "viewedLeafCount": 0,
+    "childCount": 4,
+    "addedAt": 1747310422,
+    "updatedAt": 1794714173,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Abdel Aziz Mahmoud"
+     },
+     {
+      "tag": "Nicklas Bøhm"
+     },
+     {
+      "tag": "Sarah Grünewald"
+     }
+    ]
+   },
+   {
+    "ratingKey": "43240",
+    "key": "/library/metadata/43240/children",
+    "guid": "plex://show/63e02dd7950dd8dced91a3c9",
+    "slug": "oen-vip",
+    "studio": "Discovery+",
+    "type": "show",
+    "title": "Øen VIP",
+    "titleSort": "0en VIP",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2023,
+    "thumb": "/library/metadata/43240/thumb/1794713952",
+    "art": "/library/metadata/43240/art/1794713952",
+    "duration": 2580000,
+    "originallyAvailableAt": "2023-02-09",
+    "leafCount": 8,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1675989887,
+    "updatedAt": 1794713952,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Philine Roepstorff"
+     },
+     {
+      "tag": "Oliver Bjerrehuus"
+     },
+     {
+      "tag": "Thomas Rode"
+     }
+    ]
+   },
+   {
+    "ratingKey": "177223",
+    "key": "/library/metadata/177223/children",
+    "guid": "plex://show/690f19a493082fafda3c5253",
+    "slug": "20-ar-med-paradise-hotel",
+    "studio": "Viaplay Group",
+    "type": "show",
+    "title": "20 år med Paradise Hotel",
+    "titleSort": "20 ar med Paradise Hotel",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2025,
+    "thumb": "/library/metadata/177223/thumb/1794714229",
+    "art": "/library/metadata/177223/art/1794714229",
+    "duration": 1320000,
+    "originallyAvailableAt": "2025-10-28",
+    "leafCount": 4,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1761681976,
+    "updatedAt": 1794714229,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Rikke Gøransson"
+     }
+    ]
+   },
+   {
+    "ratingKey": "210620",
+    "key": "/library/metadata/210620/children",
+    "guid": "plex://show/6a395d1a4690d60a560e6e56",
+    "slug": "24-stars-juli-calendar",
+    "studio": "TV 2 ECHO",
+    "type": "show",
+    "title": "24 stjerners julikalender",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2026,
+    "thumb": "/library/metadata/210620/thumb/1794714338",
+    "art": "/library/metadata/210620/art/1794714338",
+    "duration": 1560000,
+    "originallyAvailableAt": "2026-06-23",
+    "leafCount": 24,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1782241677,
+    "updatedAt": 1794714338,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Game Show"
+     },
+     {
+      "tag": "Virkelighed "
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Melvin Kakooza"
+     },
+     {
+      "tag": "Mascha Vang"
+     },
+     {
+      "tag": "Lucas Christiansen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "13738",
+    "key": "/library/metadata/13738/children",
+    "guid": "plex://show/5d9c09201cae62001f75121a",
+    "slug": "29",
+    "studio": "Drive Studios",
+    "type": "show",
+    "title": "29",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2018,
+    "thumb": "/library/metadata/13738/thumb/1790923608",
+    "art": "/library/metadata/13738/art/1790923608",
+    "duration": 1200000,
+    "originallyAvailableAt": "2018-05-01",
+    "leafCount": 43,
+    "viewedLeafCount": 0,
+    "childCount": 6,
+    "seasonCount": 5,
+    "addedAt": 1555948079,
+    "updatedAt": 1790923608,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Julie Rudbæk"
+     },
+     {
+      "tag": "Jesper Zuschlag"
+     },
+     {
+      "tag": "Amalie Lindegård"
+     }
+    ]
+   },
+   {
+    "ratingKey": "149250",
+    "key": "/library/metadata/149250/children",
+    "guid": "plex://show/67ea8ada2113fa0c4b017b6f",
+    "slug": "100-ar-og-en-sommer",
+    "studio": "DR",
+    "type": "show",
+    "title": "100 år og en sommer",
+    "titleSort": "100 ar og en sommer",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2025,
+    "thumb": "/library/metadata/149250/thumb/1767058924",
+    "originallyAvailableAt": "2025-03-30",
+    "leafCount": 4,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1743496664,
+    "updatedAt": 1767058924,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ]
+   },
+   {
+    "ratingKey": "126483",
+    "key": "/library/metadata/126483/children",
+    "guid": "plex://show/66c1a6e5cbc836b66e87c7bd",
+    "slug": "100-fun-1",
+    "studio": "Respirator",
+    "type": "show",
+    "title": "100% Sjov",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2024,
+    "thumb": "/library/metadata/126483/thumb/1794714097",
+    "art": "/library/metadata/126483/art/1794714097",
+    "duration": 2940000,
+    "originallyAvailableAt": "2024-08-17",
+    "leafCount": 16,
+    "viewedLeafCount": 0,
+    "childCount": 2,
+    "addedAt": 1724071830,
+    "updatedAt": 1794714097,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Familie"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Adam Duvå Hall"
+     },
+     {
+      "tag": "Signe Lindkvist"
+     },
+     {
+      "tag": "Jacob Haugaard"
+     }
+    ]
+   },
+   {
+    "ratingKey": "20433",
+    "key": "/library/metadata/20433/children",
+    "guid": "plex://show/62e12c0fe17a87f07a142e00",
+    "slug": "518-piger-1",
+    "studio": "Pipeline Production",
+    "type": "show",
+    "title": "518 piger",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2022,
+    "thumb": "/library/metadata/20433/thumb/1767235814",
+    "art": "/library/metadata/20433/art/1767235814",
+    "originallyAvailableAt": "2022-07-26",
+    "leafCount": 5,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1658940867,
+    "updatedAt": 1767235814,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ]
+   },
+   {
+    "ratingKey": "215967",
+    "key": "/library/metadata/215967/children",
+    "guid": "plex://show/6a844f14ee094995d4cdfa76",
+    "slug": "alene-hjemme-med-porno",
+    "studio": "DR",
+    "type": "show",
+    "title": "Alene hjemme med porno",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2026,
+    "thumb": "/library/metadata/215967/thumb/1790923737",
+    "art": "/library/metadata/215967/art/1790923737",
+    "originallyAvailableAt": "2026-08-17",
+    "leafCount": 2,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1787077631,
+    "updatedAt": 1790923737,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ]
+   },
+   {
+    "ratingKey": "102969",
+    "key": "/library/metadata/102969/children",
+    "guid": "plex://show/65ee6f155c5d67430a9630f8",
+    "slug": "alene-hjemme-pa-nettet-1",
+    "studio": "DR",
+    "type": "show",
+    "title": "Alene hjemme på nettet",
+    "titleSort": "Alene hjemme pa nettet",
+    "index": 1,
+    "audienceRating": 10.0,
+    "year": 2024,
+    "thumb": "/library/metadata/102969/thumb/1767580585",
+    "originallyAvailableAt": "2024-03-10",
+    "leafCount": 2,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1710415744,
+    "updatedAt": 1767580585,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Thomas Klinkby"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1066 @@
+{
+ "MediaContainer": {
+  "size": 25,
+  "totalSize": 15426,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/movie-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 3,
+  "librarySectionTitle": "Film",
+  "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "thumb": "/:/resources/movie.png",
+  "title1": "Film",
+  "title2": "All Film",
+  "viewGroup": "movie",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "158692",
+    "key": "/library/metadata/158692",
+    "guid": "plex://movie/65ddcf06c3d84b50b2601ab0",
+    "slug": "on-the-run-2023",
+    "type": "movie",
+    "title": "ON THE RUN",
+    "audienceRating": 10.0,
+    "year": 2023,
+    "thumb": "/library/metadata/158692/thumb/1781745324",
+    "art": "/library/metadata/158692/art/1781745324",
+    "duration": 5622421,
+    "originallyAvailableAt": "2023-05-20",
+    "addedAt": 1750060169,
+    "updatedAt": 1781745324,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Mysterium"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Alicia Roux"
+     },
+     {
+      "tag": "Loan Printems"
+     }
+    ]
+   },
+   {
+    "ratingKey": "2208",
+    "key": "/library/metadata/2208",
+    "guid": "plex://movie/62261361ea67f8ac4f35b1ff",
+    "studio": "Viaplay",
+    "type": "movie",
+    "title": "Verstappen: Lion Unleashed",
+    "audienceRating": 10.0,
+    "year": 2022,
+    "thumb": "/library/metadata/2208/thumb/1781402069",
+    "art": "/library/metadata/2208/art/1781402069",
+    "duration": 1448512,
+    "originallyAvailableAt": "2022-03-01",
+    "addedAt": 1647828466,
+    "updatedAt": 1781402069,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Max Verstappen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "160157",
+    "key": "/library/metadata/160157",
+    "guid": "plex://movie/670ecd192e102a132575be4f",
+    "slug": "svet-mezi-nami",
+    "studio": "Evolution Films",
+    "type": "movie",
+    "title": "World Between Us",
+    "originalTitle": "Svět mezi námi",
+    "audienceRating": 10.0,
+    "year": 2025,
+    "thumb": "/library/metadata/160157/thumb/1774322858",
+    "art": "/library/metadata/160157/art/1774322858",
+    "duration": 5633984,
+    "originallyAvailableAt": "2025-04-17",
+    "addedAt": 1750060363,
+    "updatedAt": 1774322858,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Marie Dvořáková"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Marie Tomanová"
+     },
+     {
+      "tag": "Thomas Beachdel"
+     }
+    ]
+   },
+   {
+    "ratingKey": "132411",
+    "key": "/library/metadata/132411",
+    "guid": "plex://movie/6675498871abe0c73a84e705",
+    "slug": "outside-2024-1",
+    "studio": "Black Cap Pictures, Inc.",
+    "type": "movie",
+    "title": "Outside",
+    "contentRating": "R",
+    "audienceRating": 9.6,
+    "year": 2024,
+    "tagline": "You can't keep out what's already inside.",
+    "thumb": "/library/metadata/132411/thumb/1781833952",
+    "art": "/library/metadata/132411/art/1781833952",
+    "duration": 8531648,
+    "originallyAvailableAt": "2024-10-17",
+    "addedAt": 1729361908,
+    "updatedAt": 1781833952,
+    "audienceRatingImage": "imdb://image.rating",
+    "Genre": [
+     {
+      "tag": "Thriller"
+     },
+     {
+      "tag": "Gyser"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Carlo Ledesma"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sid Lucero"
+     },
+     {
+      "tag": "Beauty Gonzalez"
+     },
+     {
+      "tag": "Marco Masa"
+     }
+    ]
+   },
+   {
+    "ratingKey": "3521",
+    "key": "/library/metadata/3521",
+    "guid": "plex://movie/5d7768248a7581001f12bc72",
+    "slug": "the-godfather-1972",
+    "studio": "Paramount Pictures",
+    "type": "movie",
+    "title": "The Godfather",
+    "titleSort": "Godfather",
+    "originalTitle": "The Godfather",
+    "contentRating": "dk/15",
+    "audienceRating": 9.2,
+    "year": 1972,
+    "tagline": "An offer you can't refuse.",
+    "thumb": "/library/metadata/3521/thumb/1797560767",
+    "art": "/library/metadata/3521/art/1797560767",
+    "duration": 10629118,
+    "originallyAvailableAt": "1972-03-24",
+    "addedAt": 1632180596,
+    "updatedAt": 1797560767,
+    "audienceRatingImage": "imdb://image.rating",
+    "Genre": [
+     {
+      "tag": "Kriminalitet"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Francis Ford Coppola"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Marlon Brando"
+     },
+     {
+      "tag": "Al Pacino"
+     },
+     {
+      "tag": "James Caan"
+     }
+    ]
+   },
+   {
+    "ratingKey": "203850",
+    "key": "/library/metadata/203850",
+    "guid": "plex://movie/5f01c64a554fdc0040d251a0",
+    "slug": "big-cat-games-2015-1",
+    "studio": "National Geographic",
+    "type": "movie",
+    "title": "Big Cat Games",
+    "originalTitle": "Big Cat Games",
+    "audienceRating": 9.0,
+    "year": 2015,
+    "thumb": "/library/metadata/203850/thumb/1795140776",
+    "art": "/library/metadata/203850/art/1795140776",
+    "duration": 2642005,
+    "originallyAvailableAt": "2015-01-01",
+    "addedAt": 1777277792,
+    "updatedAt": 1795140776,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Familie"
+     },
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Jeremy Turner"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Boone Smith"
+     }
+    ]
+   },
+   {
+    "ratingKey": "218500",
+    "key": "/library/metadata/218500",
+    "guid": "plex://movie/6a9ab3950e5d9bf799c319dc",
+    "slug": "famous-last-words-gloria-steinem-2026",
+    "studio": "Brad Falchuk Teley-vision",
+    "type": "movie",
+    "title": "Famous Last Words: Gloria Steinem",
+    "contentRating": "PG-13",
+    "audienceRating": 9.0,
+    "year": 2026,
+    "thumb": "/library/metadata/218500/thumb/1794713308",
+    "art": "/library/metadata/218500/art/1794713308",
+    "duration": 2766293,
+    "originallyAvailableAt": "2026-09-03",
+    "addedAt": 1789045989,
+    "updatedAt": 1794713308,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Ivan Dudynsky"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Gloria Steinem"
+     },
+     {
+      "tag": "Brad Falchuk"
+     }
+    ]
+   },
+   {
+    "ratingKey": "112760",
+    "key": "/library/metadata/112760",
+    "guid": "plex://movie/64667d4cc61b64cad08acb55",
+    "slug": "ghost-adventures-devils-den",
+    "type": "movie",
+    "title": "Ghost Adventures: Devil's Den",
+    "audienceRating": 9.0,
+    "year": 2023,
+    "thumb": "/library/metadata/112760/thumb/1781830345",
+    "art": "/library/metadata/112760/art/1781830345",
+    "duration": 5298000,
+    "originallyAvailableAt": "2023-10-03",
+    "addedAt": 1711347330,
+    "updatedAt": 1781830345,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "TV film"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Zak Bagans"
+     },
+     {
+      "tag": "Aaron Goodwin"
+     },
+     {
+      "tag": "Jay Wasley"
+     }
+    ]
+   },
+   {
+    "ratingKey": "112768",
+    "key": "/library/metadata/112768",
+    "guid": "plex://movie/64794925f1888b46210ef832",
+    "slug": "ghost-adventures-lake-of-death",
+    "studio": "MY Entertainment",
+    "type": "movie",
+    "title": "Ghost Adventures: Lake of Death",
+    "contentRating": "PG-13",
+    "audienceRating": 9.0,
+    "year": 2023,
+    "thumb": "/library/metadata/112768/thumb/1781316679",
+    "art": "/library/metadata/112768/art/1781316679",
+    "duration": 5038000,
+    "originallyAvailableAt": "2023-05-31",
+    "addedAt": 1711347331,
+    "updatedAt": 1781316679,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "TV film"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Zak Bagans"
+     },
+     {
+      "tag": "Aaron Goodwin"
+     },
+     {
+      "tag": "Jay Wasley"
+     }
+    ]
+   },
+   {
+    "ratingKey": "3522",
+    "key": "/library/metadata/3522",
+    "guid": "plex://movie/5d776824961905001eb908e2",
+    "slug": "the-godfather-part-ii",
+    "studio": "Paramount Pictures",
+    "type": "movie",
+    "title": "The Godfather Part II",
+    "titleSort": "Godfather Part II",
+    "originalTitle": "The Godfather Part II",
+    "contentRating": "dk/15",
+    "contentRatingAge": 16,
+    "audienceRating": 9.0,
+    "year": 1974,
+    "tagline": "Don Vito Corleone og hans søn Michael. Begge havde de set dem de elskede, blive myrdet. Begge havde dræbt som hævn. Begge ledede verdens farligste forbryderorganisation.",
+    "thumb": "/library/metadata/3522/thumb/1781828809",
+    "art": "/library/metadata/3522/art/1781828809",
+    "duration": 12126364,
+    "originallyAvailableAt": "1974-12-18",
+    "addedAt": 1632174484,
+    "updatedAt": 1781828809,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/72011",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Francis Ford Coppola"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Al Pacino"
+     },
+     {
+      "tag": "Robert Duvall"
+     },
+     {
+      "tag": "Diane Keaton"
+     }
+    ]
+   },
+   {
+    "ratingKey": "159675",
+    "key": "/library/metadata/159675",
+    "guid": "plex://movie/5d7768248a7581001f12bc73",
+    "slug": "the-lord-of-the-rings-the-return-of-the-king",
+    "studio": "New Line Cinema",
+    "type": "movie",
+    "title": "The Lord of the Rings: The Return of the King",
+    "titleSort": "Lord of the Rings: The Return of the King",
+    "originalTitle": "The Lord of the Rings: The Return of the King",
+    "contentRating": "dk/11",
+    "contentRatingAge": 11,
+    "audienceRating": 9.0,
+    "year": 2003,
+    "tagline": "There can be no triumph without loss. No victory without suffering. No freedom without sacrifice.",
+    "thumb": "/library/metadata/159675/thumb/1781286460",
+    "art": "/library/metadata/159675/art/1781286460",
+    "duration": 15790762,
+    "originallyAvailableAt": "2003-12-17",
+    "addedAt": 1750060299,
+    "updatedAt": 1781286460,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/159687",
+    "Genre": [
+     {
+      "tag": "Adventure"
+     },
+     {
+      "tag": "Action"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Peter Jackson"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Elijah Wood"
+     },
+     {
+      "tag": "Ian McKellen"
+     },
+     {
+      "tag": "Viggo Mortensen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "211035",
+    "key": "/library/metadata/211035",
+    "guid": "plex://movie/69bd80709b370f6918631ba2",
+    "slug": "meant-to-be-2026",
+    "studio": "The SpeakEasy Project",
+    "type": "movie",
+    "title": "Meant to Be: The Story of Pogany Indulo",
+    "originalTitle": "Ez így volt szép",
+    "audienceRating": 9.0,
+    "year": 2026,
+    "tagline": "Pogány Induló is a Hungarian rap star. For him, music is everything, and the adoration of his fans gives him a sense of purpose. Yet both come at a cost to his health and his life.",
+    "thumb": "/library/metadata/211035/thumb/1793672321",
+    "art": "/library/metadata/211035/art/1793672321",
+    "duration": 5067370,
+    "originallyAvailableAt": "2026-03-11",
+    "addedAt": 1782590683,
+    "updatedAt": 1793672321,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "Musik"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Olivér Márk Tóth"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Szirmai Marcell"
+     },
+     {
+      "tag": "Balázs Mihalku"
+     },
+     {
+      "tag": "Edina Szimon"
+     }
+    ]
+   },
+   {
+    "ratingKey": "158570",
+    "key": "/library/metadata/158570",
+    "guid": "plex://movie/695c19c77dc8310603c8697b",
+    "slug": "nadal-king-of-paris-2024",
+    "studio": "Warner Bros. Discovery",
+    "type": "movie",
+    "title": "Nadal: King of Paris",
+    "audienceRating": 9.0,
+    "year": 2024,
+    "thumb": "/library/metadata/158570/thumb/1789174443",
+    "art": "/library/metadata/158570/art/1789174443",
+    "duration": 3124960,
+    "originallyAvailableAt": "2024-12-26",
+    "addedAt": 1750060152,
+    "updatedAt": 1789174443,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Rafael Nadal"
+     }
+    ]
+   },
+   {
+    "ratingKey": "124098",
+    "key": "/library/metadata/124098",
+    "guid": "plex://movie/5d7768255af944001f1f65a1",
+    "slug": "schindlers-list",
+    "studio": "Amblin Entertainment",
+    "type": "movie",
+    "title": "Schindler's List",
+    "originalTitle": "Schindler's List",
+    "contentRating": "dk/15",
+    "audienceRating": 9.0,
+    "year": 1993,
+    "tagline": "Whoever saves one life, saves the world entire.",
+    "thumb": "/library/metadata/124098/thumb/1747615220",
+    "art": "/library/metadata/124098/art/1747615220",
+    "duration": 11712704,
+    "originallyAvailableAt": "1993-12-15",
+    "addedAt": 1721371695,
+    "updatedAt": 1747615220,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/124104",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Historie "
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Steven Spielberg"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Liam Neeson"
+     },
+     {
+      "tag": "Ben Kingsley"
+     },
+     {
+      "tag": "Ralph Fiennes"
+     }
+    ]
+   },
+   {
+    "ratingKey": "3673",
+    "key": "/library/metadata/3673",
+    "guid": "plex://movie/5e23e6509bb5aa0036cb1f08",
+    "slug": "david-attenborough-a-life-on-our-planet",
+    "studio": "Silverback Films",
+    "type": "movie",
+    "title": "David Attenborough: A Life on Our Planet",
+    "originalTitle": "David Attenborough: A Life on Our Planet",
+    "contentRating": "PG",
+    "contentRatingAge": 10,
+    "audienceRating": 8.9,
+    "year": 2020,
+    "tagline": "He introduced us to the world. Now he tells his greatest story.",
+    "thumb": "/library/metadata/3673/thumb/1787446456",
+    "art": "/library/metadata/3673/art/1787446456",
+    "duration": 5027520,
+    "originallyAvailableAt": "2020-09-28",
+    "addedAt": 1601922278,
+    "updatedAt": 1787446456,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/72471",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "Biography"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Alastair Fothergill"
+     },
+     {
+      "tag": "Keith Scholey"
+     },
+     {
+      "tag": "Jonathan Hughes"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "David Attenborough"
+     },
+     {
+      "tag": "Max Hughes"
+     }
+    ]
+   },
+   {
+    "ratingKey": "159671",
+    "key": "/library/metadata/159671",
+    "guid": "plex://movie/5d7768248a7581001f12bc70",
+    "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring",
+    "studio": "New Line Cinema",
+    "type": "movie",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "titleSort": "Lord of the Rings: The Fellowship of the Ring",
+    "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+    "contentRating": "dk/11",
+    "contentRatingAge": 11,
+    "audienceRating": 8.9,
+    "year": 2001,
+    "tagline": "One ring to rule them all.",
+    "thumb": "/library/metadata/159671/thumb/1759025013",
+    "art": "/library/metadata/159671/art/1759025013",
+    "duration": 13691690,
+    "originallyAvailableAt": "2001-12-19",
+    "addedAt": 1750060299,
+    "updatedAt": 1759025013,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/159683",
+    "Genre": [
+     {
+      "tag": "Adventure"
+     },
+     {
+      "tag": "Action"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Peter Jackson"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Elijah Wood"
+     },
+     {
+      "tag": "Ian McKellen"
+     },
+     {
+      "tag": "Viggo Mortensen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "5485",
+    "key": "/library/metadata/5485",
+    "guid": "plex://movie/5d7768265af944001f1f6976",
+    "slug": "fight-club",
+    "studio": "Fox 2000 Pictures",
+    "type": "movie",
+    "title": "Fight Club",
+    "contentRating": "dk/15",
+    "audienceRating": 8.8,
+    "year": 1999,
+    "tagline": "Mischief. Mayhem. Soap.",
+    "thumb": "/library/metadata/5485/thumb/1731637618",
+    "art": "/library/metadata/5485/art/1731637618",
+    "duration": 8348382,
+    "originallyAvailableAt": "1999-10-15",
+    "addedAt": 1643874351,
+    "updatedAt": 1731637618,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/75224",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Thriller"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "David Fincher"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Edward Norton"
+     },
+     {
+      "tag": "Brad Pitt"
+     },
+     {
+      "tag": "Helena Bonham Carter"
+     }
+    ]
+   },
+   {
+    "ratingKey": "102089",
+    "key": "/library/metadata/102089",
+    "guid": "plex://movie/5d7768294de0ee001fcc9261",
+    "studio": "Paramount",
+    "type": "movie",
+    "title": "Forrest Gump",
+    "contentRating": "dk/11",
+    "audienceRating": 8.8,
+    "year": 1994,
+    "tagline": "The world will never be the same once you've seen it through the eyes of Forrest Gump.",
+    "thumb": "/library/metadata/102089/thumb/1710466793",
+    "art": "/library/metadata/102089/art/1710466793",
+    "duration": 8529396,
+    "originallyAvailableAt": "1994-07-06",
+    "addedAt": 1710401773,
+    "updatedAt": 1710466793,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/102185",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Robert Zemeckis"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Tom Hanks"
+     },
+     {
+      "tag": "Robin Wright"
+     },
+     {
+      "tag": "Gary Sinise"
+     }
+    ]
+   },
+   {
+    "ratingKey": "95598",
+    "key": "/library/metadata/95598",
+    "guid": "plex://movie/6536d3e72361f6952926540d",
+    "studio": "Strident",
+    "type": "movie",
+    "title": "Hunting the Catfish Crime Gang",
+    "audienceRating": 8.8,
+    "year": 2023,
+    "thumb": "/library/metadata/95598/thumb/1781746317",
+    "art": "/library/metadata/95598/art/1781746317",
+    "duration": 3449000,
+    "originallyAvailableAt": "2023-10-23",
+    "addedAt": 1705570686,
+    "updatedAt": 1781746317,
+    "audienceRatingImage": "imdb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Pete Grant"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "James Blake"
+     }
+    ]
+   },
+   {
+    "ratingKey": "125153",
+    "key": "/library/metadata/125153",
+    "guid": "plex://movie/5d776826880197001ec905d3",
+    "slug": "the-good-the-bad-and-the-ugly",
+    "studio": "United Artists",
+    "type": "movie",
+    "title": "Il buono, il brutto, il cattivo",
+    "originalTitle": "Il buono, il brutto, il cattivo",
+    "contentRating": "dk/15",
+    "contentRatingAge": 15,
+    "audienceRating": 8.8,
+    "year": 1966,
+    "tagline": "For three men the Civil War wasn't hell. It was practice.",
+    "thumb": "/library/metadata/125153/thumb/1790475594",
+    "art": "/library/metadata/125153/art/1790475594",
+    "duration": 10716586,
+    "originallyAvailableAt": "1966-12-23",
+    "addedAt": 1722619605,
+    "updatedAt": 1790475594,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/125156",
+    "Genre": [
+     {
+      "tag": "Western"
+     },
+     {
+      "tag": "Adventure"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Sergio Leone"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Clint Eastwood"
+     },
+     {
+      "tag": "Eli Wallach"
+     },
+     {
+      "tag": "Lee Van Cleef"
+     }
+    ]
+   },
+   {
+    "ratingKey": "158144",
+    "key": "/library/metadata/158144",
+    "guid": "plex://movie/5d77685333f255001e852e11",
+    "slug": "inception",
+    "studio": "Legendary Pictures",
+    "type": "movie",
+    "title": "Inception",
+    "contentRating": "dk/15",
+    "contentRatingAge": 14,
+    "audienceRating": 8.8,
+    "year": 2010,
+    "tagline": "Your mind is the scene of the crime.",
+    "thumb": "/library/metadata/158144/thumb/1781578161",
+    "art": "/library/metadata/158144/art/1781578161",
+    "duration": 8887962,
+    "originallyAvailableAt": "2010-07-14",
+    "addedAt": 1750060095,
+    "updatedAt": 1781578161,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/158152",
+    "Genre": [
+     {
+      "tag": "Adventure"
+     },
+     {
+      "tag": "Action"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Christopher Nolan"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Leonardo DiCaprio"
+     },
+     {
+      "tag": "Joseph Gordon-Levitt"
+     },
+     {
+      "tag": "Ken Watanabe"
+     }
+    ]
+   },
+   {
+    "ratingKey": "159677",
+    "key": "/library/metadata/159677",
+    "guid": "plex://movie/5d776824f59e580021897860",
+    "slug": "the-lord-of-the-rings-the-two-towers",
+    "studio": "New Line Cinema",
+    "type": "movie",
+    "title": "The Lord of the Rings: The Two Towers",
+    "titleSort": "Lord of the Rings: The Two Towers",
+    "originalTitle": "The Lord of the Rings: The Two Towers",
+    "contentRating": "dk/11",
+    "contentRatingAge": 11,
+    "audienceRating": 8.8,
+    "year": 2002,
+    "tagline": "The journey continues.",
+    "thumb": "/library/metadata/159677/thumb/1781317145",
+    "art": "/library/metadata/159677/art/1781317145",
+    "duration": 14125098,
+    "originallyAvailableAt": "2002-12-18",
+    "addedAt": 1750060300,
+    "updatedAt": 1781317145,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/159695",
+    "Genre": [
+     {
+      "tag": "Adventure"
+     },
+     {
+      "tag": "Action"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Peter Jackson"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Elijah Wood"
+     },
+     {
+      "tag": "Ian McKellen"
+     },
+     {
+      "tag": "Viggo Mortensen"
+     }
+    ]
+   },
+   {
+    "ratingKey": "207520",
+    "key": "/library/metadata/207520",
+    "guid": "plex://movie/5f40901ce4fc6100370c1521",
+    "slug": "my-heart-remembers",
+    "type": "movie",
+    "title": "My Heart Remembers",
+    "audienceRating": 8.8,
+    "tagline": "English",
+    "thumb": "/library/metadata/207520/thumb/1779911528",
+    "art": "/library/metadata/207520/art/1779911528",
+    "duration": 4894890,
+    "addedAt": 1779911393,
+    "updatedAt": 1779911528,
+    "audienceRatingImage": "imdb://image.rating",
+    "Genre": [
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Stephen Folker"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Julie Piekarski"
+     },
+     {
+      "tag": "Tristan Wilder Hallett"
+     },
+     {
+      "tag": "Jack Welshons"
+     }
+    ]
+   },
+   {
+    "ratingKey": "3458",
+    "key": "/library/metadata/3458",
+    "guid": "plex://movie/5d776827103a2d001f564488",
+    "slug": "pulp-fiction-1994",
+    "studio": "Miramax",
+    "type": "movie",
+    "title": "Pulp Fiction",
+    "contentRating": "dk/15",
+    "contentRatingAge": 17,
+    "audienceRating": 8.8,
+    "year": 1994,
+    "tagline": "You won’t know the facts until you’ve seen the fiction.",
+    "thumb": "/library/metadata/3458/thumb/1797474132",
+    "art": "/library/metadata/3458/art/1797474132",
+    "duration": 9264064,
+    "originallyAvailableAt": "1994-09-10",
+    "addedAt": 1632230110,
+    "updatedAt": 1797474132,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/71747",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Quentin Tarantino"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "John Travolta"
+     },
+     {
+      "tag": "Samuel L. Jackson"
+     },
+     {
+      "tag": "Uma Thurman"
+     }
+    ]
+   },
+   {
+    "ratingKey": "3379",
+    "key": "/library/metadata/3379",
+    "guid": "plex://movie/5d7768282ec6b5001f6ba4da",
+    "slug": "goodfellas",
+    "studio": "Winkler Films",
+    "type": "movie",
+    "title": "GoodFellas",
+    "originalTitle": "GoodFellas",
+    "contentRating": "dk/15",
+    "contentRatingAge": 18,
+    "audienceRating": 8.7,
+    "year": 1990,
+    "tagline": "Three decades of life in the mafia.",
+    "thumb": "/library/metadata/3379/thumb/1781657381",
+    "art": "/library/metadata/3379/art/1781657381",
+    "duration": 8721706,
+    "originallyAvailableAt": "1990-09-12",
+    "addedAt": 1632237467,
+    "updatedAt": 1781657381,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/71564",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Martin Scorsese"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Robert De Niro"
+     },
+     {
+      "tag": "Ray Liotta"
+     },
+     {
+      "tag": "Joe Pesci"
+     }
+    ]
+   }
+  ]
+ }
+}

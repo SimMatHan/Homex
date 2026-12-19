@@ -57,6 +57,7 @@ import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.ui.components.ArtworkBackdrop
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.RecommendationCard
 import dk.simon.plexhome.ui.components.SkeletonCard
 import dk.simon.plexhome.ui.components.focusOnHover
 import dk.simon.plexhome.ui.components.tryRequestFocus
@@ -287,6 +288,21 @@ private fun RowBody(
 
         RowContent.Failed -> RowMessage("Kunne ikke hente denne række.")
         is RowContent.Placeholder -> RowMessage(content.message)
+        is RowContent.Recommended -> LazyRow(
+            modifier = Modifier.focusRestorer(),
+            contentPadding = rowPadding,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            items(content.recommendations, key = { it.item.ratingKey }) { rec ->
+                RecommendationCard(
+                    item = rec.item,
+                    reason = rec.reason,
+                    imageUrl = imageUrls.poster(rec.item.posterPath),
+                    onClick = { onOpenItem(rec.item) },
+                    onFocused = { onFocusItem(rec.item) },
+                )
+            }
+        }
         is RowContent.Loaded -> if (content.items.isEmpty()) {
             RowMessage("Ingenting her endnu.")
         } else {

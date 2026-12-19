@@ -30,6 +30,8 @@ import dk.simon.plexhome.playback.PlexDeepLinkLauncher
 import dk.simon.plexhome.playback.PlexLegacyIntentLauncher
 import dk.simon.plexhome.playback.WatchLinkResolver
 import dk.simon.plexhome.playback.WatchPlexLinkLauncher
+import dk.simon.plexhome.recommend.PlexRecommendationSource
+import dk.simon.plexhome.recommend.RuleBasedRecommender
 import dk.simon.plexhome.data.session.Session
 import okio.Path.Companion.toOkioPath
 import dk.simon.plexhome.data.session.SessionStore
@@ -147,6 +149,9 @@ class AppContainer(context: Context) {
     fun pmsApi(): PmsApi = pmsApiProvider.forServer(requireServer())
 
     fun serverUri(): String = requireServer().uri
+
+    /** One recommender per process so its cache survives navigation. Reset on logout/server change. */
+    val recommender = RuleBasedRecommender(PlexRecommendationSource(::libraryRepository))
 
     /** Requests to open the internal player; collected by AppNavigation. */
     val playerRequests = MutableSharedFlow<PlayerRequest>(extraBufferCapacity = 1)

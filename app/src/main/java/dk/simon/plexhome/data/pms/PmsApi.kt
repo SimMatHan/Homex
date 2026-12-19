@@ -6,6 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.QueryMap
 
 /**
  * Plex Media Server endpoints, all verified with curl against the real server
@@ -41,6 +42,18 @@ interface PmsApi {
         @Query("sort") sort: String = "addedAt:desc",
         @Header(CONTAINER_START) start: Int = 0,
         @Header(CONTAINER_SIZE) size: Int = 30,
+    ): MediaContainerResponse
+
+    /**
+     * Section items with Plex filters, e.g. `viewCount>>=1` (key "viewCount>>", value "1"),
+     * `unwatched=1`, `sort=lastViewedAt:desc`. Verified with curl.
+     */
+    @GET("library/sections/{sectionId}/all")
+    suspend fun filteredSectionItems(
+        @Path("sectionId") sectionId: String,
+        @QueryMap filters: Map<String, String>,
+        @Header(CONTAINER_START) start: Int = 0,
+        @Header(CONTAINER_SIZE) size: Int = 50,
     ): MediaContainerResponse
 
     /** For shows, `includeOnDeck=1` adds the next episode to watch under `OnDeck`. */
