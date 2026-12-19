@@ -21,8 +21,8 @@ android {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
         }
         buildConfigField("String", "TMDB_API_KEY", "\"${localProperties.getProperty("TMDB_API_KEY", "")}\"")
-        versionCode = 9
-        versionName = "0.8.0"
+        versionCode = 10
+        versionName = "0.9.0"
     }
 
     buildTypes {
@@ -78,6 +78,7 @@ dependencies {
     implementation(libs.media3.exoplayer.hls)
     implementation(libs.media3.ui)
     implementation(libs.media3.datasource.okhttp)
+    implementation(libs.androidx.tvprovider)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

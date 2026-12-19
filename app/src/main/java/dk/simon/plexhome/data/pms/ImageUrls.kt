@@ -25,6 +25,14 @@ class ImageUrls(private val serverUri: String) {
     }
 
     fun poster(path: String?) = transcode(path, POSTER_WIDTH, POSTER_HEIGHT)
+
+    /**
+     * For other apps (Google TV's launcher shows Watch Next posters itself and cannot send our
+     * headers), the token has to be in the URL. Only used for Watch Next.
+     */
+    fun externalPoster(path: String?, token: String, landscape: Boolean): String? =
+        (if (landscape) landscape(path) else poster(path))
+            ?.toHttpUrl()?.newBuilder()?.addQueryParameter("X-Plex-Token", token)?.build()?.toString()
     fun landscape(path: String?) = transcode(path, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT)
     fun backdrop(path: String?) = transcode(path, BACKDROP_WIDTH, BACKDROP_HEIGHT)
 

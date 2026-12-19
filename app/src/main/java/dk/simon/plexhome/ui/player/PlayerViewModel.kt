@@ -75,6 +75,8 @@ class PlayerViewModel(
     private val appScope: CoroutineScope,
     /** Hands the current item to the official Plex app; returns true if it opened. */
     private val handOffToPlex: suspend (PlexItem) -> Boolean,
+    /** Playback stopped at [positionMillis]; [watched] when scrobbled. Feeds Google TV's Watch Next. */
+    private val onStopped: (item: PlexItem, positionMillis: Long, durationMillis: Long, watched: Boolean) -> Unit = { _, _, _, _ -> },
 ) : ViewModel() {
 
     private val urls = StreamUrls(serverUri)
@@ -358,8 +360,12 @@ class PlayerViewModel(
 
     private fun reportStopped() {
         val reporter = reporter ?: return
+        val info = _state.value.info ?: return
         val pos = position()
-        appScope.launch { reporter.onStopped(pos) }
+        appScope.launch {
+            reporter.onStopped(pos)
+            onStopped(info.item, pos, info.durationMillis, reporter.scrobbled)
+        }
     }
 
     private fun stopTranscodeSession() {

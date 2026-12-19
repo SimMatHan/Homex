@@ -87,6 +87,15 @@ fun AppNavigation(container: AppContainer) {
         }
     }
 
+    // Watch Next card on the Google TV home screen: resume that title through the playback chain.
+    val deepLink by container.pendingDeepLink.collectAsStateWithLifecycle()
+    LaunchedEffect(deepLink, loggedIn) {
+        val ratingKey = deepLink ?: return@LaunchedEffect
+        if (!loggedIn) return@LaunchedEffect
+        container.pendingDeepLink.value = null
+        playback.play(MediaItem(ratingKey, MediaType.MOVIE, ""), fromStart = false)
+    }
+
     // React to login/logout regardless of which screen triggered it.
     LaunchedEffect(loggedIn) {
         val route = nav.currentDestination?.route ?: return@LaunchedEffect
@@ -122,7 +131,15 @@ fun AppNavigation(container: AppContainer) {
             val server = session?.server
             if (server != null) {
                 val vm: HomeViewModel = viewModel(
-                    factory = viewModelFactory { initializer { HomeViewModel(container.libraryRepository(), container.recommender) } },
+                    factory = viewModelFactory {
+                        initializer {
+                            HomeViewModel(
+                                container.libraryRepository(),
+                                container.recommender,
+                                onContinueWatching = container::publishContinueWatching,
+                            )
+                        }
+                    },
                 )
                 HomeScreen(
                     viewModel = vm,
@@ -192,6 +209,7 @@ fun AppNavigation(container: AppContainer) {
                                 okHttp = container.okHttp,
                                 serverUri = container.serverUri(),
                                 appScope = container.appScope,
+                                onStopped = container::onPlaybackStopped,
                                 handOffToPlex = { item ->
                                     container.playbackService.play(
                                         item,

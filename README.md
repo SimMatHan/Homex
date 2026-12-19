@@ -14,7 +14,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 3 – hand-off to the Plex app (verified on the TV: all strategies behave as documented)
 - [x] Phase 4 – internal player (default playback)
 - [x] Phase 5 – recommendations (5a rule-based; 5b Claude API postponed)
-- [ ] Phase 6 – Google TV Watch Next (experimental)
+- [x] Phase 6 – Google TV Watch Next (experimental: published, but not shown for a sideloaded app)
 - [ ] Phase 7 – polish
 
 ## Toolchain (macOS, no Android Studio)
@@ -169,3 +169,18 @@ Rule-based, from the user's own history, no external services (`recommend/`):
   titles get TMDB ids via `search/multi` for precise matching. TMDB requests use a separate HTTP
   client so Plex headers/tokens never reach TMDB.
 - On the Chromecast: 153 popular titles from 13 lists, 110 found on the server, 8.4 s first run.
+
+## Google TV "Continue watching" (phase 6, experimental)
+
+- In-progress titles (>1 min, <90 %) are published with the legacy Watch Next API
+  (`androidx.tvprovider`, `WATCH_NEXT_TYPE_CONTINUE`): mirrored from Plex's continue watching on
+  app start, updated when the internal player stops, removed when watched. Cards open
+  `plexhome://play/{ratingKey}`, which runs the normal playback chain (verified with `am start`).
+- Posters for the launcher need the server token in the URL (the launcher cannot send headers).
+- **Result on the Chromecast with Google TV (Android TV 14):** the programs are written
+  ("Watch Next: 5 published"), but the Google TV launcher does not show them in "Se videre".
+  Its log says `SetWatchNextVerificatio: Watch next verification data is empty` – Google TV only
+  shows Watch Next content from verified apps, which a sideloaded app is not. Google also
+  announced the legacy API loses support in 2H 2027; its successor (Engage SDK) requires
+  allow-listing by Google. The code stays in place and is harmless; the rest of the app is
+  unaffected.

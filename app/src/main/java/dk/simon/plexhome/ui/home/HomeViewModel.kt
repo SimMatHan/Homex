@@ -53,6 +53,8 @@ class HomeViewModel(
     private val repository: LibraryRepository,
     private val recommender: Recommender? = null,
     private val clock: () -> Long = System::currentTimeMillis,
+    /** Called with fresh "continue watching" items (used to update Google TV's Watch Next row). */
+    private val onContinueWatching: (List<MediaItem>) -> Unit = {},
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
@@ -84,6 +86,7 @@ class HomeViewModel(
     /** Quietly reloads only "continue watching" (e.g. after watching in the Plex app). */
     internal suspend fun refreshContinueWatching() {
         val items = runCatchingNonCancel { repository.continueWatching() } ?: return
+        onContinueWatching(items)
         _state.update { state ->
             val row = HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loaded(items))
             val others = state.rows.filterNot { it.id == CONTINUE_ID }
@@ -98,7 +101,9 @@ class HomeViewModel(
         job = viewModelScope.launch {
             val started = clock()
             coroutineScope {
-                val continueWatching = async { loadRow(CONTINUE_ID) { repository.continueWatching() } }
+                val continueWatching = async {
+                    loadRow(CONTINUE_ID) { repository.continueWatching().also(onContinueWatching) }
+                }
                 val recent = async { loadRow(RECENT_ID) { repository.recentlyAdded() } }
                 val libraries = async { runCatchingNonCancel { repository.libraries() } }
 

@@ -19,7 +19,14 @@ import dk.simon.plexhome.data.pms.LibraryRepository
 import dk.simon.plexhome.data.pms.PmsApi
 import dk.simon.plexhome.data.pms.PmsApiProvider
 import dk.simon.plexhome.data.pms.PmsProbe
+import android.net.Uri
 import dk.simon.plexhome.data.session.ServerConfig
+import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
+import dk.simon.plexhome.integration.WatchNextEntry
+import dk.simon.plexhome.integration.WatchNextPublisher
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import dk.simon.plexhome.data.settings.SettingsStore
 import dk.simon.plexhome.playback.AndroidIntentStarter
 import dk.simon.plexhome.playback.InternalPlayerLauncher
@@ -226,6 +233,45 @@ class AppContainer(context: Context) {
     fun resetRecommendations() {
         recommender.invalidate()
         tasteRecommender.invalidate()
+    }
+
+    // ---- Google TV "Continue watching" (phase 6) ----
+
+    private val watchNext = WatchNextPublisher(context.applicationContext)
+
+    /** Deep link from a Watch Next card (plexhome://play/{ratingKey}) waiting to be handled. */
+    val pendingDeepLink = MutableStateFlow<String?>(null)
+
+    fun handleIntentUri(uri: Uri?) {
+        if (uri?.scheme == "plexhome" && uri.host == "play") {
+            uri.lastPathSegment?.takeIf { it.isNotBlank() }?.let {
+                PlexLog.i("Deep link: play $it")
+                pendingDeepLink.value = it
+            }
+        }
+    }
+
+    private fun watchNextEntry(item: MediaItem): WatchNextEntry? {
+        val server = session.value?.server ?: return null
+        val landscape = item.type == MediaType.EPISODE
+        val poster = imageUrls().externalPoster(if (landscape) item.landscapePath else item.posterPath, server.accessToken, landscape)
+        return WatchNextEntry.from(item, poster, System.currentTimeMillis())
+    }
+
+    /** Mirrors Plex's "continue watching" into Google TV's row. */
+    fun publishContinueWatching(items: List<MediaItem>) {
+        appScope.launch { watchNext.sync(items.mapNotNull(::watchNextEntry).take(10)) }
+    }
+
+    fun onPlaybackStopped(item: MediaItem, positionMillis: Long, durationMillis: Long, watched: Boolean) {
+        appScope.launch {
+            if (watched) {
+                watchNext.remove(item.ratingKey)
+            } else {
+                watchNextEntry(item.copy(viewOffsetMillis = positionMillis, durationMillis = durationMillis))
+                    ?.let { watchNext.upsert(it) }
+            }
+        }
     }
 
     /** Requests to open the internal player; collected by AppNavigation. */
