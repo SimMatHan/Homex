@@ -42,6 +42,8 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -61,6 +63,8 @@ private enum class Menu { NONE, OPTIONS, AUDIO, SUBTITLES }
 fun PlayerScreen(viewModel: PlayerViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.finished) { if (state.finished) onExit() }
+    // Leaving the app (Home button, screensaver) must not keep playing in the background.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onBackground() }
 
     var controlsVisible by remember { mutableStateOf(true) }
     var lastInteraction by remember { mutableLongStateOf(System.currentTimeMillis()) }

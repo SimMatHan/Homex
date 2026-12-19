@@ -97,6 +97,9 @@ class PlayerViewModel(
     private var nextPromptDismissed = false
 
     init {
+        // Safety net: there must never be two players. Stop any previous one first.
+        activePlayer?.shutdown("replaced by a new player")
+        activePlayer = this
         player.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) = onError(error)
             override fun onTracksChanged(tracks: Tracks) = publishTracks(tracks)
@@ -365,13 +368,37 @@ class PlayerViewModel(
         appScope.launch { runCatching { api.stopTranscode(session) } }
     }
 
-    override fun onCleared() {
+    /** App went to the background (Home button, screensaver, other app): pause and report. */
+    fun onBackground() {
+        if (released) return
+        if (player.isPlaying) PlexLog.i("Player: app in background, pausing")
+        player.pause()
+        val reporter = reporter ?: return
+        val pos = position()
+        appScope.launch { reporter.onProgress(pos, playing = false) }
+    }
+
+    private var released = false
+
+    private fun shutdown(why: String) {
+        if (released) return
+        released = true
+        PlexLog.i("Player: releasing ($why)")
+        progressJob?.cancel()
+        countdownJob?.cancel()
         if (!_state.value.finished) reportStopped()
         stopTranscodeSession()
         player.release()
+        if (activePlayer === this) activePlayer = null
     }
 
+    override fun onCleared() = shutdown("left the player")
+
     companion object {
+        /** The one player allowed to exist (process-wide). */
+        @Volatile
+        private var activePlayer: PlayerViewModel? = null
+
         const val SEEK_STEP_MS = 10_000L
         const val NEXT_COUNTDOWN_S = 10
         /** Without a credits marker, offer the next episode this long before the end. */

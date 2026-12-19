@@ -26,9 +26,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PlexHome">
 
+        <!-- singleTask: the TV launcher must bring back the running instance, never stack a
+             second MainActivity on top (that left a hidden player running in the old one). -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
