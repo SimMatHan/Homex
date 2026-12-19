@@ -11,6 +11,10 @@ data class Recommendation(
     val badge: String? = null,
     /** Rank in Netflix's Danish Top 10, when the title is in it. */
     val top10Rank: Int? = null,
+    /** "92 % match": how well the title fits the taste profile, relative to the row. */
+    val match: Int? = null,
+    /** Streaming service the title is popular on, for the card's service tag. */
+    val service: String? = null,
 )
 
 /**

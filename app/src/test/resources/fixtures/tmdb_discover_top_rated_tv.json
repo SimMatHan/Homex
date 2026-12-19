@@ -1,0 +1,182 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 87108,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Chernobyl",
+   "overview": "En storslået miniserie fra HBO i fem afsnit, der dramatiserer begivenhederne omkring atomulykken i Tjernobyl i 1986. Historien følger de modige mænd og kvinder, der foretog store opofrelser for at redde Europa fra en ubegribelig katastrofe.",
+   "popularity": 35.4914,
+   "poster_path": "/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+   "first_air_date": "2019-05-06",
+   "softcore": false,
+   "name": "Chernobyl",
+   "vote_average": 8.735,
+   "vote_count": 8681
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/7Sgo1XdCrIpJpiNsTPMi9vwKSuC.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 250307,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Pitt",
+   "overview": "Personalet på Pittsburghs Trauma Medical Center arbejder døgnet rundt for at redde liv på en overfyldt og underfinansieret akutafdeling.",
+   "popularity": 63.8493,
+   "poster_path": "/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+   "first_air_date": "2025-01-09",
+   "softcore": false,
+   "name": "The Pitt",
+   "vote_average": 8.707,
+   "vote_count": 1130
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3vuBfAuAltIR6UdANUQ1lLXOeia.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 301507,
+   "origin_country": [
+    "CA"
+   ],
+   "original_language": "en",
+   "original_name": "Heated Rivalry",
+   "overview": "To hockeystjerner indleder et hemmeligt kærlighedsforhold, der står på flere i år, mens de jagter berømmelse og kæmper med kærligheden.",
+   "popularity": 20.2601,
+   "poster_path": "/3YCKbtAkYWCMDLHvkUjGhG7eWoS.jpg",
+   "first_air_date": "2025-11-28",
+   "softcore": false,
+   "name": "Heated Rivalry",
+   "vote_average": 8.7,
+   "vote_count": 669
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",
+   "genre_ids": [
+    80,
+    18
+   ],
+   "id": 1398,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Sopranos",
+   "overview": "Mød Tony Soprano (James Gandolfini): En helt almindelig, midaldrende forretningsmand. Tony har en pligtopfyldende kone (Edie Falco). En ikke så pligtopfyldende datter. En søn, der hedder Anthony Jr.. En pestilens af en mor. En hidsigprop af en onkel. En ikke voldsomt hemmelig elsker. Og en psykolog (Lorraine Bracco), som han fortæller alle sine hemmeligheder – på nær den, hun allerede kender, nemlig at Tony er mafiachef.",
+   "popularity": 122.2645,
+   "poster_path": "/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
+   "first_air_date": "1999-01-10",
+   "softcore": false,
+   "name": "Sopranos",
+   "vote_average": 8.683,
+   "vote_count": 3868
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/aQTtua5pG490fMfeKgtYg5B853e.jpg",
+   "genre_ids": [
+    80,
+    18
+   ],
+   "id": 1438,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Wire",
+   "overview": "En realistisk dramaserie, der følger en narko og mordefterforskning i Baltimore. Mordefterforskeren, Jimmy McNulty klager til en dommer, da en bande, der står bag 10 mord går fri. Da efterforskningen forsøges lukket ned, borer McNulty mere i sagen.",
+   "popularity": 66.1668,
+   "poster_path": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+   "first_air_date": "2002-06-02",
+   "softcore": false,
+   "name": "The Wire",
+   "vote_average": 8.645,
+   "vote_count": 2962
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/2yDV0xLyqW88dn5qE7YCRnoYmfy.jpg",
+   "genre_ids": [
+    18,
+    10768
+   ],
+   "id": 4613,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Band of Brothers",
+   "overview": "Fortællingen om E-kompagniets faldskærmssoldater under Anden Verdenskrig, hvis bedrifter er lige så utrolige, som de er sande. Denne episke fortælling om mod, opofrelse og kammeratskab følger E-kompagniets luftvåbenregiment hele vejen fra deres grunduddannelse i Georgia i 1942 til deres indtagelse af Hitlers 'Ørnerede' i Berchtesgaden i 1945. Hvert afsnit tager afsæt i nutidige interviews med faktiske medlemmer af E-kompagniet, og glider derefter over i dramatiseringer af vigtige begivenheder i kompagniets historie.",
+   "popularity": 29.2184,
+   "poster_path": "/eLdcio9HBKzsdIJGeD80oObDfkr.jpg",
+   "first_air_date": "2001-09-09",
+   "softcore": false,
+   "name": "Kammerater i krig",
+   "vote_average": 8.618,
+   "vote_count": 4553
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/2OAoGOvysScieVhIazrWTXj2ESp.jpg",
+   "genre_ids": [
+    10765,
+    18,
+    9648
+   ],
+   "id": 46896,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Originals",
+   "overview": "Familie er magt. The Original Vampire familie svor det til hinanden tusind år siden. De lovede at forblive sammen, altid og for evigt. Nu har århundrederne gik og obligationer af familien er brudt. Time, tragedie og sult efter magt har revet den oprindelige familie fra hinanden. Da Klaus Mikaelson den oprindelige vampyr-varulv hybrid, modtager en mystisk tip, et plot er under opsejling mod ham i det overnaturlige smeltedigel, der er det franske kvarter i New Orleans, han vender tilbage til byen hans familie hjalp med at bygge. Klaus 'spørgsmål fører ham til en genforening med sin djævelske tidligere protegé, Marcel, en karismatisk vampyr, der har total kontrol over de menneskelige og overnaturlige indbyggere i New Orleans.",
+   "popularity": 46.6157,
+   "poster_path": "/keJOhJXGiLL54EW6QocbyvQGquA.jpg",
+   "first_air_date": "2013-10-03",
+   "softcore": false,
+   "name": "The Originals",
+   "vote_average": 8.581,
+   "vote_count": 3714
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+   "genre_ids": [
+    10765,
+    18,
+    10759
+   ],
+   "id": 1399,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Game of Thrones",
+   "overview": "I et land, hvor somrene varer i årtier og vintrene kan vare en livstid, er der problemer undervejs. Fra det beregnende syd og det barske øst til det frosne nord og den ældgamle Mur, der beskytter landet fra mørket på den anden side, er to magtfulde familier midt i en dødelig kamp for kontrollen over Westeros' Syv Kongedømmer. Mens forræderi, begær, intriger og overnaturlige kræfter ryster de fire hjørner af Kongedømmerne, vil deres blodige kamp om Jerntronen have uforudsete og vidtrækkende konsekvenser. Lad Game of Thrones begynde.",
+   "popularity": 169.0927,
+   "poster_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+   "first_air_date": "2011-04-17",
+   "softcore": false,
+   "name": "Game of Thrones",
+   "vote_average": 8.476,
+   "vote_count": 28371
+  }
+ ],
+ "total_pages": 6,
+ "total_results": 106
+}

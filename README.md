@@ -212,6 +212,26 @@ Rule-based, from the user's own history, no external services (`recommend/`):
   client so Plex headers/tokens never reach TMDB.
 - On the Chromecast: 153 popular titles from 13 lists, 110 found on the server, 8.4 s first run.
 
+## Recommendations v3 – service shelves, "Fordi du så", spotlight
+
+Hjem now has, after "Fortsæt med at se":
+
+1. **Udvalgt til dig** – wide spotlight cards (artwork, title logo, service tag or Top 10 rank,
+   "NN % match", reason). The match is relative to the row: the best fit for your taste is 98 %.
+2. The two Netflix Top 10 rows.
+3. **Fordi du så X** – Plex's own similar titles (`library/metadata/{id}/related`, only the
+   `*.similar` hubs) for your most important recent show and movie, re-ranked by taste, with
+   captions such as "Også med Zach Woods" or "Også komedie".
+4. **[SERVICE] Det bedste – klar hos dig** – one shelf per streaming service (Netflix, Prime Video,
+   HBO Max, Viaplay, TV 2 Play, DRTV) with what is popular there now *and* the service's best rated
+   titles of all time (TMDB `sort_by=vote_average.desc`, ≥ 1000 votes for films / 300 for shows,
+   verified with curl), limited to unwatched titles that the server has. Ordered by popularity
+   (65 %) and taste (35 %); shelves with fewer than 5 titles are hidden.
+
+A dry run against the server (Dec 2026) found 25–48 unwatched titles per service, so every shelf
+is full. The best-rated lists are cached for a week, the popular-now lists for a day, matches
+for 30 days (misses 7 days).
+
 ## Google TV "Continue watching" (phase 6, experimental)
 
 - In-progress titles (>1 min, <90 %) are published with the legacy Watch Next API

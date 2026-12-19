@@ -17,6 +17,9 @@ import kotlinx.coroutines.sync.withPermit
 /** "Til dig". Implementations: [RuleBasedRecommender] now, a Claude-based one later (phase 5b). */
 interface Recommender {
     suspend fun recommend(limit: Int = 20): List<Recommendation>
+
+    /** "Til dig" plus the extra rows (service shelves, "Fordi du så X"). */
+    suspend fun home(limit: Int = 20): HomeRecommendations = HomeRecommendations(recommend(limit))
 }
 
 /** History and candidate titles, fetched per library. Split out so the recommender can be tested. */
@@ -28,6 +31,8 @@ interface RecommendationSource {
     suspend fun candidates(library: Library): List<MediaItem>
     /** In-progress titles; not recommended again, but they count (half) towards taste. */
     suspend fun inProgress(): List<MediaItem>
+    /** Plex's similar titles for [item] (library/metadata/{id}/related, *.similar hubs). */
+    suspend fun related(item: MediaItem): List<MediaItem> = emptyList()
 }
 
 /**
@@ -52,6 +57,8 @@ class PlexRecommendationSource(private val repository: () -> LibraryRepository) 
 
     override suspend fun inProgress(): List<MediaItem> = repository().continueWatching()
 
+    override suspend fun related(item: MediaItem): List<MediaItem> = repository().related(item.ratingKey)
+
     companion object {
         const val WATCHED_PER_LIBRARY = 100
         const val BEST_RATED_PER_LIBRARY = 80
@@ -70,19 +77,21 @@ class RuleBasedRecommender(
 ) : Recommender {
 
     private val mutex = Mutex()
-    private var cached: Pair<Long, List<Recommendation>>? = null
+    private var cached: Pair<Long, HomeRecommendations>? = null
     private val requests = Semaphore(4) // be gentle with the (remote) server
 
-    override suspend fun recommend(limit: Int): List<Recommendation> = mutex.withLock {
-        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs.take(limit) }
+    override suspend fun recommend(limit: Int): List<Recommendation> = home(limit).forYou.take(limit)
+
+    override suspend fun home(limit: Int): HomeRecommendations = mutex.withLock {
+        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
         val started = clock()
         val result = compute(limit)
-        PlexLog.i("Recommendations: ${result.size} in ${clock() - started} ms")
+        PlexLog.i("Recommendations: ${result.forYou.size} (+${result.because.size} because-rows) in ${clock() - started} ms")
         cached = clock() to result
         result
     }
 
-    private suspend fun compute(limit: Int): List<Recommendation> = coroutineScope {
+    private suspend fun compute(limit: Int): HomeRecommendations = coroutineScope {
         val libraries = source.libraries()
         val inProgress = async { runCatching { source.inProgress() }.getOrDefault(emptyList()) }
         val perLibrary = libraries.map { library ->
@@ -98,7 +107,7 @@ class RuleBasedRecommender(
         val progress = inProgress.await()
         val watched = perLibrary.flatMap { it.first } + progress.filter { it.type == MediaType.MOVIE }
         val profile = TasteProfile.build(watched, nowSeconds = clock() / 1000)
-        if (profile.isEmpty) return@coroutineScope emptyList()
+        if (profile.isEmpty) return@coroutineScope HomeRecommendations(emptyList())
 
         // Never recommend something already watched or in progress (incl. shows via their episodes).
         val exclude = buildSet {
@@ -107,7 +116,9 @@ class RuleBasedRecommender(
         }
         val candidates = perLibrary.flatMap { it.second }.filterNot { it.ratingKey in exclude }
         PlexLog.i("Recommendations: profile from ${profile.sources.size} titles, ${candidates.size} candidates")
-        RuleBasedScorer.rank(candidates, profile, limit)
+        val forYou = withMatch(RuleBasedScorer.rank(candidates, profile, limit), profile)
+        val because = BecauseYouWatched.rows(source, profile, exclude + forYou.map { it.item.ratingKey })
+        HomeRecommendations(forYou, because = because)
     }
 
     fun invalidate() {

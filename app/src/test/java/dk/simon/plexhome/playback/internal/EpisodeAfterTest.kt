@@ -44,6 +44,7 @@ class EpisodeAfterTest {
         override suspend fun search(query: String, limit: Int) = error("unused")
         override suspend fun allItems(type: Int, filters: Map<String, String>, start: Int, size: Int) = error("unused")
         override suspend fun sectionGenres(sectionId: String) = error("unused")
+        override suspend fun related(ratingKey: String, count: Int) = error("unused")
         override suspend fun stopTranscode(session: String) = error("unused")
     }
 

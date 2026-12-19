@@ -14,7 +14,20 @@ enum class PopularSource(val label: String) {
     TV2_PLAY("TV 2 Play"),
     DR_TV("DRTV"),
     TRENDING("Trending i Danmark"),
+    ;
+
+    /** The streaming service a source belongs to (Netflix Top 10 is Netflix). Null for TRENDING. */
+    val service: PopularSource?
+        get() = when (this) {
+            NETFLIX_TOP10 -> NETFLIX
+            TRENDING -> null
+            else -> this
+        }
 }
+
+/** "Popular right now" (recent releases) or "best rated of all time" on a service. */
+@Serializable
+enum class PopularKind { NOW, ALL_TIME }
 
 /** A title that is popular somewhere, before we know whether the Plex server has it. */
 @Serializable
@@ -26,13 +39,15 @@ data class PopularTitle(
     val rank: Int,
     val tmdbId: Long? = null,
     val year: Int? = null,
+    /** Defaults to NOW so list caches written before this field existed still load. */
+    val kind: PopularKind = PopularKind.NOW,
 ) {
     /** Short Danish reason for a 100 dp card, e.g. "Nr. 2 på Netflix" or "Populær på HBO Max". */
     val reason: String
         get() = when (source) {
             PopularSource.NETFLIX_TOP10 -> "Nr. $rank på Netflix"
             PopularSource.TRENDING -> "Trender i Danmark"
-            else -> "Populær på ${source.label}"
+            else -> if (kind == PopularKind.ALL_TIME) "Topbedømt på ${source.label}" else "Populær på ${source.label}"
         }
 }
 

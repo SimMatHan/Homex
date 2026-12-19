@@ -60,6 +60,10 @@ import dk.simon.plexhome.ui.components.HxButton
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.ServiceTag
+import dk.simon.plexhome.ui.components.SpotlightCard
+import dk.simon.plexhome.ui.components.serviceColor
+import dk.simon.plexhome.ui.components.HxBadge
 import dk.simon.plexhome.ui.components.rememberImagePrefetcher
 import dk.simon.plexhome.ui.components.RecommendationCard
 import dk.simon.plexhome.ui.components.SkeletonCard
@@ -309,7 +313,7 @@ fun RowsList(
         ) {
             items(rows, key = { it.id }) { row ->
                 Column {
-                    Text(row.title, style = RowTitleStyle, modifier = Modifier.padding(top = 6.dp))
+                    RowHeader(row, Modifier.padding(top = 6.dp))
                     CompositionLocalProvider(LocalBringIntoViewSpec provides defaultSpec) {
                         RowBody(
                             row = row,
@@ -358,21 +362,41 @@ private fun RowBody(
                 Top10Card(rank, item, imageUrls.poster(item.posterPath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
             }
         }
-        is RowContent.Recommended -> LazyRow(
-            modifier = Modifier.focusRestorer(),
-            contentPadding = rowPadding,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            items(content.recommendations, key = { it.item.ratingKey }) { rec ->
-                RecommendationCard(
-                    item = rec.item,
-                    reason = rec.reason,
-                    badge = rec.badge,
-                    imageUrl = imageUrls.poster(rec.item.posterPath),
-                    onClick = { onOpenItem(rec.item) },
-                    onFocused = { onFocusItem(rec.item) },
-                    modifier = mod(rec.item.ratingKey),
-                )
+        is RowContent.Recommended -> if (row.kind == RowKind.FOR_YOU) {
+            LazyRow(
+                modifier = Modifier.focusRestorer(),
+                contentPadding = rowPadding,
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                items(content.recommendations, key = { it.item.ratingKey }) { rec ->
+                    SpotlightCard(
+                        rec = rec,
+                        imageUrls = imageUrls,
+                        onClick = { onOpenItem(rec.item) },
+                        onFocused = { onFocusItem(rec.item) },
+                        modifier = mod(rec.item.ratingKey),
+                    )
+                }
+            }
+        } else {
+            LazyRow(
+                modifier = Modifier.focusRestorer(),
+                contentPadding = rowPadding,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                items(content.recommendations, key = { it.item.ratingKey }) { rec ->
+                    RecommendationCard(
+                        item = rec.item,
+                        reason = rec.reason,
+                        // Service shelves carry the service in their heading; only Top 10 ranks on the poster.
+                        badge = if (row.kind == RowKind.SERVICE) rec.top10Rank?.let { "TOP $it" } else rec.badge,
+                        imageUrl = imageUrls.poster(rec.item.posterPath),
+                        onClick = { onOpenItem(rec.item) },
+                        onFocused = { onFocusItem(rec.item) },
+                        modifier = mod(rec.item.ratingKey),
+                        match = rec.match,
+                    )
+                }
             }
         }
         is RowContent.Loaded -> if (content.items.isEmpty()) {
@@ -436,6 +460,30 @@ internal fun HomeRow.items(): List<MediaItem> = when (val c = content) {
 }
 
 /** The card artwork URLs of a row, in order (same URLs the cards request). */
-internal fun HomeRow.cardImageUrls(imageUrls: ImageUrls): List<String?> =
-    if (kind == RowKind.CONTINUE_WATCHING) items().map { imageUrls.landscape(it.landscapePath) }
-    else items().map { imageUrls.poster(it.posterPath) }
+internal fun HomeRow.cardImageUrls(imageUrls: ImageUrls): List<String?> = when (kind) {
+    RowKind.CONTINUE_WATCHING -> items().map { imageUrls.landscape(it.landscapePath) }
+    RowKind.FOR_YOU -> items().flatMap { listOf(imageUrls.spotlight(it.backdropPath ?: it.landscapePath), imageUrls.logo(it.logoPath)) }
+    else -> items().map { imageUrls.poster(it.posterPath) }
+}
+
+/**
+ * Row heading. Service shelves get the service's coloured tag in front ("[HBO MAX] Det bedste –
+ * klar hos dig"); "Udvalgt til dig" gets the brand gradient tag. Same height as a plain title,
+ * which the focused-row scrolling relies on.
+ */
+@Composable
+private fun RowHeader(row: HomeRow, modifier: Modifier = Modifier) {
+    when {
+        row.kind == RowKind.SERVICE && row.service != null -> Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            ServiceTag(row.service.label, serviceColor(row.service), large = true)
+            Spacer(Modifier.width(12.dp))
+            Text("Det bedste – klar hos dig", style = RowTitleStyle)
+        }
+        row.kind == RowKind.FOR_YOU -> Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            Text(row.title, style = RowTitleStyle)
+            Spacer(Modifier.width(12.dp))
+            HxBadge("PERSONLIGT", highlight = true)
+        }
+        else -> Text(row.title, style = RowTitleStyle, modifier = modifier)
+    }
+}

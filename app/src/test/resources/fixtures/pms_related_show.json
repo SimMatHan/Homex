@@ -1,0 +1,980 @@
+{
+ "MediaContainer": {
+  "size": 3,
+  "Hub": [
+   {
+    "hubIdentifier": "tv.similar",
+    "title": "Related Shows",
+    "type": "show",
+    "size": 6,
+    "Metadata": [
+     {
+      "ratingKey": "180422",
+      "key": "/library/metadata/180422/children",
+      "type": "show",
+      "title": "Franklin & Bash",
+      "contentRating": "TV-14",
+      "summary": "Peter Bash og Jared Franklin er to unge advokater, der tager alting, som det kom",
+      "audienceRating": 7.3,
+      "year": 2011,
+      "thumb": "/library/metadata/180422/thumb/1796441663",
+      "art": "/library/metadata/180422/art/1796441663",
+      "duration": 2520000,
+      "originallyAvailableAt": "2011-05-31",
+      "leafCount": 40,
+      "viewedLeafCount": 0,
+      "childCount": 4,
+      "Image": [
+       {
+        "alt": "Franklin & Bash",
+        "type": "coverPoster",
+        "url": "/library/metadata/180422/thumb/1796441663"
+       },
+       {
+        "alt": "Franklin & Bash",
+        "type": "background",
+        "url": "/library/metadata/180422/art/1796441663"
+       },
+       {
+        "alt": "Franklin & Bash",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/180422/squareArt/1796441663"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Kriminalitet"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Mark-Paul Gosselaar"
+       },
+       {
+        "tag": "Breckin Meyer"
+       },
+       {
+        "tag": "Malcolm McDowell"
+       }
+      ]
+     },
+     {
+      "ratingKey": "182767",
+      "key": "/library/metadata/182767/children",
+      "type": "show",
+      "title": "Adventure Time: Fionna and Cake",
+      "contentRating": "TV-14",
+      "summary": "Fionna og Cake får hjælp af den tidligere Iskonge, Simon Petrikov, og begiver si",
+      "audienceRating": 8.7,
+      "year": 2023,
+      "thumb": "/library/metadata/182767/thumb/1794795031",
+      "art": "/library/metadata/182767/art/1794795031",
+      "duration": 1800000,
+      "originallyAvailableAt": "2023-08-31",
+      "leafCount": 20,
+      "viewedLeafCount": 0,
+      "childCount": 2,
+      "Image": [
+       {
+        "alt": "Adventure Time: Fionna and Cake",
+        "type": "coverPoster",
+        "url": "/library/metadata/182767/thumb/1794795031"
+       },
+       {
+        "alt": "Adventure Time: Fionna and Cake",
+        "type": "background",
+        "url": "/library/metadata/182767/art/1794795031"
+       },
+       {
+        "alt": "Adventure Time: Fionna and Cake",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/182767/squareArt/1794795031"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Animation"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Eventyr"
+       },
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Fantasy"
+       },
+       {
+        "tag": "Sci-fi"
+       },
+       {
+        "tag": "Sci-fi og Fantasy"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Madeleine Martin"
+       },
+       {
+        "tag": "Roz Ryan"
+       },
+       {
+        "tag": "Tom Kenny"
+       }
+      ]
+     },
+     {
+      "ratingKey": "46462",
+      "key": "/library/metadata/46462/children",
+      "type": "show",
+      "title": "Welcome to Chippendales",
+      "contentRating": "TV-MA",
+      "summary": "The origin story of Somen \"Steve\" Banerjee, the Indian-American entrepreneur who",
+      "audienceRating": 6.5,
+      "year": 2022,
+      "thumb": "/library/metadata/46462/thumb/1791361506",
+      "art": "/library/metadata/46462/art/1791361506",
+      "duration": 2700000,
+      "originallyAvailableAt": "2022-11-22",
+      "leafCount": 8,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "Welcome to Chippendales",
+        "type": "coverPoster",
+        "url": "/library/metadata/46462/thumb/1791361506"
+       },
+       {
+        "alt": "Welcome to Chippendales",
+        "type": "background",
+        "url": "/library/metadata/46462/art/1791361506"
+       },
+       {
+        "alt": "Welcome to Chippendales",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/46462/squareArt/1791361506"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Kriminalitet"
+       },
+       {
+        "tag": "Biography"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Kumail Nanjiani"
+       },
+       {
+        "tag": "Murray Bartlett"
+       },
+       {
+        "tag": "Annaleigh Ashford"
+       }
+      ]
+     },
+     {
+      "ratingKey": "46336",
+      "key": "/library/metadata/46336/children",
+      "type": "show",
+      "title": "Tulsa King",
+      "contentRating": "TV-MA",
+      "summary": "Tulsa King følger New York mafia-capoen Dwight \"The General\" Manfredi (Stallone)",
+      "audienceRating": 8.3,
+      "year": 2022,
+      "thumb": "/library/metadata/46336/thumb/1797652324",
+      "art": "/library/metadata/46336/art/1797652324",
+      "duration": 2400000,
+      "originallyAvailableAt": "2022-11-13",
+      "leafCount": 39,
+      "viewedLeafCount": 0,
+      "childCount": 4,
+      "Image": [
+       {
+        "alt": "Tulsa King",
+        "type": "coverPoster",
+        "url": "/library/metadata/46336/thumb/1797652324"
+       },
+       {
+        "alt": "Tulsa King",
+        "type": "background",
+        "url": "/library/metadata/46336/art/1797652324"
+       },
+       {
+        "alt": "Tulsa King",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/46336/squareArt/1797652324"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Kriminalitet"
+       },
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Sylvester Stallone"
+       },
+       {
+        "tag": "Martin Starr"
+       },
+       {
+        "tag": "Jay Will"
+       }
+      ]
+     },
+     {
+      "ratingKey": "187472",
+      "key": "/library/metadata/187472/children",
+      "type": "show",
+      "title": "The Boys Presents: Diabolical",
+      "contentRating": "TV-MA",
+      "summary": "From some of the most unhinged and maniacal minds in Hollywood today comes this ",
+      "audienceRating": 7.1,
+      "year": 2022,
+      "thumb": "/library/metadata/187472/thumb/1795316738",
+      "art": "/library/metadata/187472/art/1795316738",
+      "duration": 840000,
+      "originallyAvailableAt": "2022-01-27",
+      "leafCount": 8,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "The Boys Presents: Diabolical",
+        "type": "coverPoster",
+        "url": "/library/metadata/187472/thumb/1795316738"
+       },
+       {
+        "alt": "The Boys Presents: Diabolical",
+        "type": "background",
+        "url": "/library/metadata/187472/art/1795316738"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Animation"
+       },
+       {
+        "tag": "Short"
+       },
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Eventyr"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Sci-fi"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Grey DeLisle"
+       },
+       {
+        "tag": "Ben Schwartz"
+       },
+       {
+        "tag": "Angela Marie Volpe"
+       }
+      ]
+     },
+     {
+      "ratingKey": "22806",
+      "key": "/library/metadata/22806/children",
+      "type": "show",
+      "title": "Only Murders In The Building",
+      "contentRating": "TV-MA",
+      "summary": "Følger tre fremmede, der er besatte af true crime, og som pludselig bliver en de",
+      "audienceRating": 8.4,
+      "year": 2021,
+      "thumb": "/library/metadata/22806/thumb/1797652310",
+      "art": "/library/metadata/22806/art/1797652310",
+      "duration": 1800000,
+      "originallyAvailableAt": "2021-08-31",
+      "leafCount": 54,
+      "viewedLeafCount": 0,
+      "childCount": 6,
+      "Image": [
+       {
+        "alt": "Only Murders In The Building",
+        "type": "coverPoster",
+        "url": "/library/metadata/22806/thumb/1797652310"
+       },
+       {
+        "alt": "Only Murders In The Building",
+        "type": "background",
+        "url": "/library/metadata/22806/art/1797652310"
+       },
+       {
+        "alt": "Only Murders In The Building",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/22806/squareArt/1797652310"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Mysterium"
+       },
+       {
+        "tag": "Kriminalitet"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Thriller"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Steve Martin"
+       },
+       {
+        "tag": "Martin Short"
+       },
+       {
+        "tag": "Selena Gomez"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hubIdentifier": "tv.morefromnetwork",
+    "title": "More from HBO",
+    "type": "show",
+    "size": 6,
+    "Metadata": [
+     {
+      "ratingKey": "220226",
+      "key": "/library/metadata/220226/children",
+      "type": "show",
+      "title": "4 Blocks Zero",
+      "contentRating": "TV-MA",
+      "summary": "In 1990s Berlin, eight episodes follow the newly-arrived Hamady family from Leba",
+      "audienceRating": 5.7,
+      "year": 2026,
+      "thumb": "/library/metadata/220226/thumb/1794972617",
+      "art": "/library/metadata/220226/art/1794972617",
+      "duration": 3000000,
+      "originallyAvailableAt": "2026-09-25",
+      "leafCount": 8,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "4 Blocks Zero",
+        "type": "coverPoster",
+        "url": "/library/metadata/220226/thumb/1794972617"
+       },
+       {
+        "alt": "4 Blocks Zero",
+        "type": "background",
+        "url": "/library/metadata/220226/art/1794972617"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Kriminalitet"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Tariq Al Saies"
+       },
+       {
+        "tag": "Tareq Nassery"
+       },
+       {
+        "tag": "Rami Fadel Khalaf"
+       }
+      ]
+     },
+     {
+      "ratingKey": "35684",
+      "key": "/library/metadata/35684/children",
+      "type": "show",
+      "title": "30 Coins",
+      "contentRating": "TV-MA",
+      "summary": "Serien handler om Father Vergara (Eduard Fernández) – en præst, der også er ekso",
+      "audienceRating": 7.3,
+      "year": 2020,
+      "thumb": "/library/metadata/35684/thumb/1794713933",
+      "art": "/library/metadata/35684/art/1794713933",
+      "duration": 3600000,
+      "originallyAvailableAt": "2020-11-29",
+      "leafCount": 16,
+      "viewedLeafCount": 0,
+      "childCount": 2,
+      "Image": [
+       {
+        "alt": "30 Coins",
+        "type": "coverPoster",
+        "url": "/library/metadata/35684/thumb/1794713933"
+       },
+       {
+        "alt": "30 Coins",
+        "type": "background",
+        "url": "/library/metadata/35684/art/1794713933"
+       },
+       {
+        "alt": "30 Coins",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/35684/squareArt/1794713933"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Mysterium"
+       },
+       {
+        "tag": "Thriller"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Eduard Fernández"
+       },
+       {
+        "tag": "Megan Montaner"
+       },
+       {
+        "tag": "Miguel Ángel Silvestre"
+       }
+      ]
+     },
+     {
+      "ratingKey": "35822",
+      "key": "/library/metadata/35822/children",
+      "type": "show",
+      "title": "Allen v. Farrow",
+      "contentRating": "TV-MA",
+      "summary": "The story of one Hollywood's most notorious and public scandals: the accusation ",
+      "audienceRating": 6.4,
+      "year": 2021,
+      "thumb": "/library/metadata/35822/thumb/1794794997",
+      "art": "/library/metadata/35822/art/1794794997",
+      "duration": 3840000,
+      "originallyAvailableAt": "2021-02-21",
+      "leafCount": 4,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "Allen v. Farrow",
+        "type": "coverPoster",
+        "url": "/library/metadata/35822/thumb/1794794997"
+       },
+       {
+        "alt": "Allen v. Farrow",
+        "type": "background",
+        "url": "/library/metadata/35822/art/1794794997"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Documentary"
+       },
+       {
+        "tag": "Biography"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Dylan Farrow"
+       },
+       {
+        "tag": "Mia Farrow"
+       },
+       {
+        "tag": "Ronan Farrow"
+       }
+      ]
+     },
+     {
+      "ratingKey": "44308",
+      "key": "/library/metadata/44308/children",
+      "type": "show",
+      "title": "Avenue 5",
+      "contentRating": "TV-MA",
+      "summary": "HBOs nye komedieserie, Avenue 5 foregår 40 år ude i fremtiden, hvor det er bleve",
+      "audienceRating": 6.5,
+      "year": 2020,
+      "thumb": "/library/metadata/44308/thumb/1794972330",
+      "art": "/library/metadata/44308/art/1794972330",
+      "duration": 1800000,
+      "originallyAvailableAt": "2020-01-19",
+      "leafCount": 17,
+      "viewedLeafCount": 0,
+      "childCount": 2,
+      "Image": [
+       {
+        "alt": "Avenue 5",
+        "type": "coverPoster",
+        "url": "/library/metadata/44308/thumb/1794972330"
+       },
+       {
+        "alt": "Avenue 5",
+        "type": "background",
+        "url": "/library/metadata/44308/art/1794972330"
+       },
+       {
+        "alt": "Avenue 5",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/44308/squareArt/1794972330"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Sci-fi"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Hugh Laurie"
+       },
+       {
+        "tag": "Josh Gad"
+       },
+       {
+        "tag": "Lenora Crichlow"
+       }
+      ]
+     },
+     {
+      "ratingKey": "85456",
+      "key": "/library/metadata/85456/children",
+      "type": "show",
+      "title": "Bad Behaviour",
+      "summary": "Teenage girls at the wilderness campus of an exclusive girls' boarding school ex",
+      "audienceRating": 6.4,
+      "year": 2023,
+      "thumb": "/library/metadata/85456/thumb/1790923959",
+      "art": "/library/metadata/85456/art/1790923959",
+      "duration": 3300000,
+      "originallyAvailableAt": "2023-02-17",
+      "leafCount": 4,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "Bad Behaviour",
+        "type": "coverPoster",
+        "url": "/library/metadata/85456/thumb/1790923959"
+       },
+       {
+        "alt": "Bad Behaviour",
+        "type": "background",
+        "url": "/library/metadata/85456/art/1790923959"
+       },
+       {
+        "alt": "Bad Behaviour",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/85456/squareArt/1790923959"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Mini-Series"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jana McKinnon"
+       },
+       {
+        "tag": "Markella Kavenagh"
+       },
+       {
+        "tag": "Yerin Ha"
+       }
+      ]
+     },
+     {
+      "ratingKey": "164284",
+      "key": "/library/metadata/164284/children",
+      "type": "show",
+      "title": "Billy Joel: And So It Goes",
+      "contentRating": "TV-MA",
+      "summary": "An expansive portrait of the life and music of Billy Joel, exploring the love, l",
+      "audienceRating": 8.7,
+      "year": 2025,
+      "thumb": "/library/metadata/164284/thumb/1795140933",
+      "art": "/library/metadata/164284/art/1795140933",
+      "duration": 8820000,
+      "originallyAvailableAt": "2025-07-18",
+      "leafCount": 2,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "Billy Joel: And So It Goes",
+        "type": "coverPoster",
+        "url": "/library/metadata/164284/thumb/1795140933"
+       },
+       {
+        "alt": "Billy Joel: And So It Goes",
+        "type": "background",
+        "url": "/library/metadata/164284/art/1795140933"
+       },
+       {
+        "alt": "Billy Joel: And So It Goes",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/164284/squareArt/1795140933"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Documentary"
+       },
+       {
+        "tag": "Biography"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Billy Joel"
+       },
+       {
+        "tag": "Edna Gundersen"
+       },
+       {
+        "tag": "Judy Molinari"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hubIdentifier": "tv.same.actor.0",
+    "title": "More with Thomas Middleditch",
+    "type": "show",
+    "size": 5,
+    "Metadata": [
+     {
+      "ratingKey": "130391",
+      "key": "/library/metadata/130391/children",
+      "type": "show",
+      "title": "Bob's Burgers",
+      "contentRating": "TV-PG",
+      "summary": "Bob Belcher er en tredjegenerations-restauratør, der driver Bob's Burgers med si",
+      "audienceRating": 7.8,
+      "year": 2011,
+      "thumb": "/library/metadata/130391/thumb/1795316719",
+      "art": "/library/metadata/130391/art/1795316719",
+      "duration": 1320000,
+      "originallyAvailableAt": "2011-01-09",
+      "leafCount": 314,
+      "viewedLeafCount": 0,
+      "childCount": 17,
+      "Image": [
+       {
+        "alt": "Bob's Burgers",
+        "type": "coverPoster",
+        "url": "/library/metadata/130391/thumb/1795316719"
+       },
+       {
+        "alt": "Bob's Burgers",
+        "type": "background",
+        "url": "/library/metadata/130391/art/1795316719"
+       },
+       {
+        "alt": "Bob's Burgers",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/130391/squareArt/1795316719"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Animation"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Kristen Schaal"
+       },
+       {
+        "tag": "Eugene Mirman"
+       },
+       {
+        "tag": "Dan Mintz"
+       }
+      ]
+     },
+     {
+      "ratingKey": "26629",
+      "key": "/library/metadata/26629/children",
+      "type": "show",
+      "title": "Key & Peele",
+      "contentRating": "TV-14",
+      "summary": "Keegan-Michael Key og Jordan Peele præsesnterer Key & Peele, et originalt progra",
+      "audienceRating": 7.7,
+      "year": 2012,
+      "thumb": "/library/metadata/26629/thumb/1797303772",
+      "art": "/library/metadata/26629/art/1797303772",
+      "duration": 1200000,
+      "originallyAvailableAt": "2012-01-31",
+      "leafCount": 53,
+      "viewedLeafCount": 0,
+      "childCount": 5,
+      "Image": [
+       {
+        "alt": "Key & Peele",
+        "type": "coverPoster",
+        "url": "/library/metadata/26629/thumb/1797303772"
+       },
+       {
+        "alt": "Key & Peele",
+        "type": "background",
+        "url": "/library/metadata/26629/art/1797303772"
+       },
+       {
+        "alt": "Key & Peele",
+        "type": "clearLogo",
+        "url": "/library/metadata/26629/clearLogo/1797303772"
+       },
+       {
+        "alt": "Key & Peele",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/26629/squareArt/1797303772"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Eventyr"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Keegan-Michael Key"
+       },
+       {
+        "tag": "Jordan Peele"
+       },
+       {
+        "tag": "Metta Sandiford-Artest"
+       }
+      ]
+     },
+     {
+      "ratingKey": "18154",
+      "key": "/library/metadata/18154/children",
+      "type": "show",
+      "title": "Rick and Morty",
+      "contentRating": "TV-MA",
+      "summary": "Serien handler om den geniale, men drikfældige videnskabsmand Rick, som tager si",
+      "audienceRating": 8.7,
+      "year": 2013,
+      "thumb": "/library/metadata/18154/thumb/1791359977",
+      "art": "/library/metadata/18154/art/1791359977",
+      "duration": 1380000,
+      "originallyAvailableAt": "2013-12-02",
+      "leafCount": 95,
+      "viewedLeafCount": 0,
+      "childCount": 10,
+      "Image": [
+       {
+        "alt": "Rick and Morty",
+        "type": "coverPoster",
+        "url": "/library/metadata/18154/thumb/1791359977"
+       },
+       {
+        "alt": "Rick and Morty",
+        "type": "background",
+        "url": "/library/metadata/18154/art/1791359977"
+       },
+       {
+        "alt": "Rick and Morty",
+        "type": "clearLogo",
+        "url": "/library/metadata/18154/clearLogo/1791359977"
+       },
+       {
+        "alt": "Rick and Morty",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/18154/squareArt/1791359977"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Animation"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Chris Parnell"
+       },
+       {
+        "tag": "Spencer Grammer"
+       },
+       {
+        "tag": "Sarah Chalke"
+       }
+      ]
+     },
+     {
+      "ratingKey": "121484",
+      "key": "/library/metadata/121484/children",
+      "type": "show",
+      "title": "Solar Opposites",
+      "contentRating": "TV-MA",
+      "summary": "En alienfamilie styrter ned på Jorden og må søge tilflugt i Mellemamerika.",
+      "audienceRating": 7.8,
+      "year": 2020,
+      "thumb": "/library/metadata/121484/thumb/1791360603",
+      "art": "/library/metadata/121484/art/1791360603",
+      "duration": 1320000,
+      "originallyAvailableAt": "2020-05-08",
+      "leafCount": 63,
+      "viewedLeafCount": 0,
+      "childCount": 7,
+      "Image": [
+       {
+        "alt": "Solar Opposites",
+        "type": "coverPoster",
+        "url": "/library/metadata/121484/thumb/1791360603"
+       },
+       {
+        "alt": "Solar Opposites",
+        "type": "background",
+        "url": "/library/metadata/121484/art/1791360603"
+       },
+       {
+        "alt": "Solar Opposites",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/121484/squareArt/1791360603"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Animation"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Thomas Middleditch"
+       },
+       {
+        "tag": "Sean Giambrone"
+       },
+       {
+        "tag": "Mary Mack"
+       }
+      ]
+     },
+     {
+      "ratingKey": "175405",
+      "key": "/library/metadata/175405/children",
+      "type": "show",
+      "title": "This Giant Beast That is the Global Economy",
+      "contentRating": "TV-14",
+      "summary": "Actor and former White House Associate Director of Public Engagement, Kal Penn, ",
+      "audienceRating": 7.6,
+      "year": 2019,
+      "thumb": "/library/metadata/175405/thumb/1791361035",
+      "art": "/library/metadata/175405/art/1791361035",
+      "duration": 2700000,
+      "originallyAvailableAt": "2019-02-21",
+      "leafCount": 8,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "Image": [
+       {
+        "alt": "This Giant Beast That is the Global Economy",
+        "type": "coverPoster",
+        "url": "/library/metadata/175405/thumb/1791361035"
+       },
+       {
+        "alt": "This Giant Beast That is the Global Economy",
+        "type": "background",
+        "url": "/library/metadata/175405/art/1791361035"
+       },
+       {
+        "alt": "This Giant Beast That is the Global Economy",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/175405/squareArt/1791361035"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Documentary"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Kal Penn"
+       },
+       {
+        "tag": "Shahid Shaikh"
+       },
+       {
+        "tag": "Adam Davidson"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

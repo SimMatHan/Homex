@@ -73,6 +73,10 @@ interface PmsApi {
     ): MediaContainerResponse
 
     /** Genres used in a library; keys are global tag ids and can be OR-combined: genre=606,1036913. */
+    /** Similar titles and "more with …" hubs (verified with curl, fixtures/pms_related_*.json). */
+    @GET("library/metadata/{ratingKey}/related")
+    suspend fun related(@Path("ratingKey") ratingKey: String, @Query("count") count: Int = 24): MediaContainerResponse
+
     @GET("library/sections/{sectionId}/genre")
     suspend fun sectionGenres(@Path("sectionId") sectionId: String): MediaContainerResponse
 

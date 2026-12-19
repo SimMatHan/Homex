@@ -51,6 +51,7 @@ import dk.simon.plexhome.recommend.PlexRecommendationSource
 import dk.simon.plexhome.recommend.RuleBasedRecommender
 import dk.simon.plexhome.recommend.popular.CachedPopularList
 import dk.simon.plexhome.recommend.popular.DanishService
+import dk.simon.plexhome.recommend.popular.PopularKind
 import dk.simon.plexhome.recommend.popular.PopularList
 import dk.simon.plexhome.recommend.popular.PopularType
 import dk.simon.plexhome.recommend.popular.TmdbApi
@@ -262,6 +263,15 @@ class AppContainer(context: Context) {
                                 json = json,
                                 maxAgeMillis = 24L * 60 * 60 * 1000,
                                 delegate = TmdbServiceList(tmdb, service, type),
+                            ),
+                        )
+                        // Best rated in the service's Danish catalogue: changes slowly, cached a week.
+                        add(
+                            CachedPopularList(
+                                file = cacheDir.resolve("popular_tmdb_${service.name}_${type.name}_top.json".lowercase()),
+                                json = json,
+                                maxAgeMillis = 7L * 24 * 60 * 60 * 1000,
+                                delegate = TmdbServiceList(tmdb, service, type, size = 20, kind = PopularKind.ALL_TIME),
                             ),
                         )
                     }

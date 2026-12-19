@@ -23,6 +23,8 @@ object Homex {
     val Pink = Color(0xFFEC4899)
     val Focus = Color(0xFFFFFFFF)
     val Live = Color(0xFFE50914)
+    /** "97 % match". */
+    val Match = Color(0xFF3DDC97)
 
     val BrandGradient = Brush.linearGradient(listOf(Violet, Pink))
 }

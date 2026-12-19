@@ -8,7 +8,9 @@ import dk.simon.plexhome.domain.Library
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.recommend.Recommendation
+import dk.simon.plexhome.recommend.HomeRecommendations
 import dk.simon.plexhome.recommend.Recommender
+import dk.simon.plexhome.recommend.popular.PopularSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -19,7 +21,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class RowKind { CONTINUE_WATCHING, TOP10, FOR_YOU, RECENTLY_ADDED, LIBRARY }
+enum class RowKind { CONTINUE_WATCHING, TOP10, FOR_YOU, BECAUSE, SERVICE, RECENTLY_ADDED, LIBRARY }
 
 sealed interface RowContent {
     data object Loading : RowContent
@@ -37,6 +39,8 @@ data class HomeRow(
     val title: String,
     val kind: RowKind,
     val content: RowContent,
+    /** For [RowKind.SERVICE]: the streaming service, shown as a coloured tag in the heading. */
+    val service: PopularSource? = null,
 )
 
 /** Which card had focus, so it can get focus again when returning to the home screen. */
@@ -155,7 +159,7 @@ class HomeViewModel(
         HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loading),
         HomeRow(
             FOR_YOU_ID,
-            "Til dig",
+            "Udvalgt til dig",
             RowKind.FOR_YOU,
             if (recommender != null) RowContent.Loading else RowContent.Placeholder("Anbefalinger er slået fra."),
         ),
@@ -164,7 +168,8 @@ class HomeViewModel(
 
     private suspend fun loadRecommendations() {
         val recommender = recommender ?: return
-        val recs = runCatchingNonCancel { recommender.recommend(RECOMMENDATIONS) }
+        val home = runCatchingNonCancel { recommender.home(RECOMMENDATIONS) }
+        val recs = home?.forYou
         val content = when {
             recs == null -> RowContent.Failed
             recs.isEmpty() -> RowContent.Placeholder("Se lidt mere, så dukker der anbefalinger op her.")
@@ -172,24 +177,10 @@ class HomeViewModel(
         }
         _state.update { state ->
             val rows = state.rows.map { if (it.id == FOR_YOU_ID) it.copy(content = content) else it }
-            // Netflix publishes separate Top 10s for films and TV, so they get separate ranked rows.
-            val inTop10 = recs.orEmpty().filter { it.top10Rank != null }
-            fun ranked(type: MediaType) = inTop10.filter { it.item.type == type }.map { it.top10Rank!! to it.item }.sortedBy { it.first }
-            val extraRows = listOfNotNull(
-                ranked(MediaType.MOVIE).takeIf { it.size >= 2 }?.let {
-                    HomeRow(TOP10_ID + "-movies", "Top 10 film på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
-                },
-                ranked(MediaType.SHOW).takeIf { it.size >= 2 }?.let {
-                    HomeRow(TOP10_ID + "-shows", "Top 10 serier på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
-                },
-            ).filter { extra -> rows.none { it.id == extra.id } }
-            val withTop10 = if (extraRows.isNotEmpty()) {
-                val at = rows.indexOfFirst { it.id == FOR_YOU_ID }.coerceAtLeast(0)
-                rows.toMutableList().apply { addAll(at, extraRows) }
-            } else {
-                rows
-            }
-            state.copy(rows = withTop10)
+            val extra = home?.let(::recommendationRows).orEmpty().filter { e -> rows.none { it.id == e.id } }
+            if (extra.isEmpty()) return@update state.copy(rows = rows)
+            val at = rows.indexOfFirst { it.id == FOR_YOU_ID } + 1
+            state.copy(rows = rows.toMutableList().apply { addAll(at.coerceIn(0, size), extra) })
         }
     }
 
@@ -232,5 +223,45 @@ class HomeViewModel(
         const val TOP10_ID = "top10"
         const val RECOMMENDATIONS = 20
         fun libraryRowId(library: Library) = "library-${library.id}"
+
+        /**
+         * Rows that follow "Til dig": the Top 10s, "Fordi du så X" and one shelf per streaming
+         * service, interleaved so two similar rows are never next to each other.
+         */
+        internal fun recommendationRows(home: HomeRecommendations): List<HomeRow> {
+            // Netflix publishes separate Top 10s for films and TV, so they get separate ranked rows.
+            val inTop10 = home.forYou.filter { it.top10Rank != null }
+            fun ranked(type: MediaType) = inTop10.filter { it.item.type == type }.map { it.top10Rank!! to it.item }.sortedBy { it.first }
+            val top10 = listOfNotNull(
+                ranked(MediaType.MOVIE).takeIf { it.size >= 2 }?.let {
+                    HomeRow(TOP10_ID + "-movies", "Top 10 film på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
+                },
+                ranked(MediaType.SHOW).takeIf { it.size >= 2 }?.let {
+                    HomeRow(TOP10_ID + "-shows", "Top 10 serier på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
+                },
+            )
+            val because = home.because.map {
+                HomeRow("because-${it.anchor.ratingKey}", "Fordi du så ${it.anchor.title}", RowKind.BECAUSE, RowContent.Recommended(it.entries))
+            }
+            val shelves = home.shelves.map {
+                HomeRow(
+                    "service-${it.service.name}",
+                    "Det bedste fra ${it.service.label} – klar hos dig",
+                    RowKind.SERVICE,
+                    RowContent.Recommended(it.entries),
+                    service = it.service,
+                )
+            }
+            // Top 10s, then alternate: because, two shelves, because, the remaining shelves.
+            val result = top10.toMutableList()
+            val becauseQueue = ArrayDeque(because)
+            becauseQueue.removeFirstOrNull()?.let(result::add)
+            shelves.forEachIndexed { index, shelf ->
+                result += shelf
+                if (index == 1) becauseQueue.removeFirstOrNull()?.let(result::add)
+            }
+            result += becauseQueue
+            return result
+        }
     }
 }

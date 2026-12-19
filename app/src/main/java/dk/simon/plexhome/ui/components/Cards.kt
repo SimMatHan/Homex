@@ -176,7 +176,7 @@ fun PosterCard(
     )
 }
 
-/** Poster with a source badge and a short reason ("Nr. 3 på Netflix · minder om …"). */
+/** Poster with a badge and, below it, "92 % match" and a short reason ("Nr. 3 lige nu", "Også med …"). */
 @Composable
 fun RecommendationCard(
     item: MediaItem,
@@ -186,6 +186,7 @@ fun RecommendationCard(
     onClick: () -> Unit,
     onFocused: () -> Unit,
     modifier: Modifier = Modifier,
+    match: Int? = null,
 ) {
     Column(Modifier.width(PosterWidth)) {
         PosterCard(
@@ -193,13 +194,16 @@ fun RecommendationCard(
             badge = badge, badgeHighlight = badge?.startsWith("TOP") == true,
         )
         Spacer(Modifier.height(8.dp))
-        Text(
-            reason,
-            style = MaterialTheme.typography.labelMedium,
-            color = Homex.TextTertiary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        match?.let { MatchText(it) }
+        if (reason.isNotBlank()) {
+            Text(
+                reason,
+                style = MaterialTheme.typography.labelMedium,
+                color = Homex.TextTertiary,
+                maxLines = if (match != null) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

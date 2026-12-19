@@ -3,7 +3,12 @@ package dk.simon.plexhome.recommend.popular
 import dk.simon.plexhome.PlexLog
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
+import dk.simon.plexhome.recommend.BecauseYouWatched
+import dk.simon.plexhome.recommend.HomeRecommendations
 import dk.simon.plexhome.recommend.Recommendation
+import dk.simon.plexhome.recommend.ServiceShelf
+import dk.simon.plexhome.recommend.ratingText
+import dk.simon.plexhome.recommend.withMatch
 import dk.simon.plexhome.recommend.RecommendationSource
 import dk.simon.plexhome.recommend.Recommender
 import dk.simon.plexhome.recommend.RuleBasedScorer
@@ -34,13 +39,18 @@ class PopularityRecommender(
 ) : Recommender {
 
     private val mutex = Mutex()
-    private var cached: Pair<Long, List<Recommendation>>? = null
+    private var cached: Pair<Long, HomeRecommendations>? = null
 
-    override suspend fun recommend(limit: Int): List<Recommendation> = mutex.withLock {
-        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs.take(limit) }
+    override suspend fun recommend(limit: Int): List<Recommendation> = home(limit).forYou.take(limit)
+
+    override suspend fun home(limit: Int): HomeRecommendations = mutex.withLock {
+        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
         val started = clock()
         val result = compute(limit)
-        PlexLog.i("Popular recommendations: ${result.size} in ${clock() - started} ms")
+        PlexLog.i(
+            "Popular recommendations: ${result.forYou.size} for you, ${result.shelves.size} service shelves, " +
+                "${result.because.size} because-rows in ${clock() - started} ms",
+        )
         cached = clock() to result
         result
     }
@@ -49,7 +59,7 @@ class PopularityRecommender(
         cached = null
     }
 
-    private suspend fun compute(limit: Int): List<Recommendation> = coroutineScope {
+    private suspend fun compute(limit: Int): HomeRecommendations = coroutineScope {
         val popularAsync = lists.map { list -> async { runCatching { list.fetch() }.getOrDefault(emptyList()) } }
         val watchedAsync = async {
             history.libraries().flatMap { runCatching { history.watched(it) }.getOrDefault(emptyList()) }
@@ -66,12 +76,19 @@ class PopularityRecommender(
             watched.forEach { add(it.ratingKey) }
             inProgress.forEach { add(it.ratingKey); it.showRatingKey?.let(::add) }
         }
-        val ranked = rank(matched.filterNot { it.item.ratingKey in skip || it.item.alreadySeen() }, profile, limit)
+        val fresh = matched.filterNot { it.item.ratingKey in skip || it.item.alreadySeen() }
+        val ranked = rank(fresh, profile, limit)
+        val becauseAsync = async { BecauseYouWatched.rows(history, profile, skip) }
+        val shelves = shelves(fresh, profile)
 
-        if (ranked.size >= limit || fallback == null) return@coroutineScope ranked.take(limit)
-        val taken = ranked.map { it.item.ratingKey }.toSet()
-        val topUp = fallback.recommend(limit * 2).filterNot { it.item.ratingKey in taken }
-        ranked + topUp.take(limit - ranked.size)
+        val forYou = if (ranked.size >= limit || fallback == null) {
+            ranked.take(limit)
+        } else {
+            val taken = ranked.map { it.item.ratingKey }.toSet()
+            val topUp = fallback.recommend(limit * 2).filterNot { it.item.ratingKey in taken }
+            ranked + topUp.take(limit - ranked.size)
+        }
+        HomeRecommendations(forYou, shelves, becauseAsync.await())
     }
 
     companion object {
@@ -79,9 +96,10 @@ class PopularityRecommender(
         private const val TASTE = 0.45
 
         /** Top 10 lists are a stronger signal than "popular on service X". */
-        private fun sourceWeight(source: PopularSource) = when (source) {
-            PopularSource.NETFLIX_TOP10 -> 1.0
-            PopularSource.TRENDING -> 0.75
+        private fun sourceWeight(title: PopularTitle) = when {
+            title.source == PopularSource.NETFLIX_TOP10 -> 1.0
+            title.source == PopularSource.TRENDING -> 0.75
+            title.kind == PopularKind.ALL_TIME -> 0.6 // classics: good, but not "popular now"
             else -> 0.85
         }
 
@@ -89,7 +107,7 @@ class PopularityRecommender(
         private fun rankScore(rank: Int) = (1.0 - (rank - 1) * (0.7 / 19)).coerceIn(0.3, 1.0)
 
         internal fun popularity(titles: List<PopularTitle>): Double {
-            val best = titles.maxOf { sourceWeight(it.source) * rankScore(it.rank) }
+            val best = titles.maxOf { sourceWeight(it) * rankScore(it.rank) }
             // Popular on several services at once counts a little extra.
             val extraSources = titles.map { it.source }.distinct().size - 1
             return (best + 0.1 * extraSources).coerceAtMost(1.2)
@@ -105,9 +123,9 @@ class PopularityRecommender(
                 Recommendation(item, POPULARITY * popularity(popularTitles) + TASTE * taste, "")
             }.sortedByDescending { it.score }
 
-            return RuleBasedScorer.diversify(scored, limit).map { rec ->
+            return withMatch(RuleBasedScorer.diversify(scored, limit), profile).map { rec ->
                 val best = byItem.getValue(rec.item.ratingKey).map { it.popular }
-                    .maxBy { sourceWeight(it.source) * rankScore(it.rank) }
+                    .maxBy { sourceWeight(it) * rankScore(it.rank) }
                 val tasteReason = if (profile.isEmpty) null else RuleBasedScorer.reason(rec.item, profile, uses)
                 val similar = tasteReason?.removePrefix("Fordi du så ")?.takeIf { it != tasteReason }
                 val top10 = byItem.getValue(rec.item.ratingKey).map { it.popular }
@@ -116,8 +134,51 @@ class PopularityRecommender(
                     reason = best.reason + (similar?.let { " · minder om $it" } ?: ""),
                     badge = if (best.source == PopularSource.NETFLIX_TOP10) "TOP ${best.rank}" else best.source.label,
                     top10Rank = top10,
+                    service = best.source.service?.label,
                 )
             }
+        }
+
+        const val SHELF_SIZE = 16
+        const val MIN_SHELF = 5
+
+        /** NOW lists are "popular right now"; ALL_TIME lists are the catalogue's best rated. */
+        private fun kindWeight(title: PopularTitle) = when {
+            title.source == PopularSource.NETFLIX_TOP10 -> 1.1
+            title.kind == PopularKind.ALL_TIME -> 0.8
+            else -> 1.0
+        }
+
+        /**
+         * "Det bedste fra <service>": per service, its popular-now and best-rated titles that the
+         * server has, ordered by popularity (65 %) and taste (35 %). Shelves with fewer than
+         * [MIN_SHELF] titles are left out; the fullest shelves come first.
+         */
+        internal fun shelves(matched: List<MatchedTitle>, profile: TasteProfile): List<ServiceShelf> =
+            matched
+                .groupBy { it.popular.source.service }
+                .mapNotNull { (service, titles) ->
+                    if (service == null) return@mapNotNull null
+                    val entries = titles.groupBy { it.item.ratingKey }.values.map { group ->
+                        val item = group.first().item
+                        val best = group.map { it.popular }.maxBy { kindWeight(it) * rankScore(it.rank) }
+                        val taste = if (profile.isEmpty) 0.0 else RuleBasedScorer.score(item, profile)
+                        Recommendation(
+                            item = item,
+                            score = 0.65 * kindWeight(best) * rankScore(best.rank) + 0.35 * taste,
+                            reason = shelfCaption(best, item),
+                            top10Rank = group.map { it.popular }.filter { it.source == PopularSource.NETFLIX_TOP10 }.minOfOrNull { it.rank },
+                            service = service.label,
+                        )
+                    }.sortedByDescending { it.score }.take(SHELF_SIZE)
+                    entries.takeIf { it.size >= MIN_SHELF }?.let { ServiceShelf(service, withMatch(it, profile)) }
+                }
+                .sortedWith(compareByDescending<ServiceShelf> { it.entries.size }.thenBy { it.service.ordinal })
+
+        internal fun shelfCaption(best: PopularTitle, item: MediaItem): String = when {
+            best.source == PopularSource.NETFLIX_TOP10 -> "Nr. ${best.rank} lige nu"
+            best.kind == PopularKind.ALL_TIME -> item.audienceRating?.let { "Topbedømt · ★ ${ratingText(it)}" } ?: "Topbedømt"
+            else -> "Populær lige nu"
         }
 
         /** Finished movies and fully watched shows are not worth recommending. */
