@@ -129,7 +129,7 @@ class HomeViewModel(
         HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loading),
         HomeRow(
             FOR_YOU_ID,
-            "Til dig",
+            "Til dig – populært i Danmark og på din smag",
             RowKind.FOR_YOU,
             if (recommender != null) RowContent.Loading else RowContent.Placeholder("Anbefalinger er slået fra."),
         ),

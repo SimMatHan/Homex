@@ -1,0 +1,53 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": false,
+  "identifier": "com.plexapp.plugins.library",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "5969",
+    "key": "/library/metadata/5969",
+    "guid": "plex://movie/5d7768374de0ee001fccc04a",
+    "slug": "the-burbs",
+    "studio": "Universal Pictures",
+    "type": "movie",
+    "title": "The 'Burbs",
+    "titleSort": "'Burbs",
+    "librarySectionTitle": "Film",
+    "librarySectionID": 3,
+    "librarySectionKey": "/library/sections/3",
+    "originalTitle": "The 'Burbs",
+    "contentRating": "dk/11",
+    "summary": "Ray Peterson, der bor i en ikke helt almindelig forstad. Hans drøm om en fredelig ferie bliver spoleret af nogle nye, uhyggelige naboer. Rays kone Carol er skuffet over, at han beslutter sig til at tilbringe en afslappende uge derhjemme, og at han med det samme kommer op at toppes med naboerne - en geskæftig snushane, en udflippet forhenværende militærmand og en syret teenager - som nysgerrigt følger med i, hvad der foregår hos den mærkelige Klopek-familie. Da nabolagets gamle gnavpot pludselig forsvinder, bliver naboerne overbevist om, at familien Klopeks faldefærdige hus gemmer på en frygtelig hemmelighed. De bevæbner sig med skydevåben, en kraftig kikkert og en skovl og begiver sig hen for ved selvsyn at se, hvad der foregår i familien Klopeks hus.",
+    "audienceRating": 6.8,
+    "year": 1989,
+    "tagline": "Han bruger alle våben i nabokrigen",
+    "thumb": "/library/metadata/5969/thumb/1781571081",
+    "art": "/library/metadata/5969/art/1781571081",
+    "duration": 6120000,
+    "originallyAvailableAt": "1989-02-17",
+    "addedAt": 1645462213,
+    "updatedAt": 1781571081,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/76660",
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Thriller"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Joe Dante"
+     }
+    ]
+   }
+  ]
+ }
+}

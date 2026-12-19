@@ -1,0 +1,536 @@
+{
+ "MediaContainer": {
+  "size": 17,
+  "totalSize": 17,
+  "offset": 0,
+  "Hub": [
+   {
+    "title": "Movies",
+    "type": "movie",
+    "hubIdentifier": "movie",
+    "context": "",
+    "size": 5,
+    "more": false,
+    "style": "shelf",
+    "Metadata": [
+     {
+      "librarySectionTitle": "Film",
+      "score": "0.83070",
+      "ratingKey": "114709",
+      "key": "/library/metadata/114709",
+      "guid": "plex://movie/5d776d0bad5437001f7cb635",
+      "slug": "the-holiday-2006",
+      "studio": "Relativity Media",
+      "type": "movie",
+      "title": "The Holiday",
+      "titleSort": "Holiday",
+      "librarySectionID": 3,
+      "librarySectionKey": "/library/sections/3",
+      "contentRating": "dk/7",
+      "contentRatingAge": 13,
+      "audienceRating": 7.0,
+      "year": 2006,
+      "tagline": "It's Christmas Eve and we are going to go celebrate being young and being alive.",
+      "thumb": "/library/metadata/114709/thumb/1796406792",
+      "art": "/library/metadata/114709/art/1796406792",
+      "duration": 8169770,
+      "originallyAvailableAt": "2006-12-05",
+      "addedAt": 1711347613,
+      "updatedAt": 1796406792,
+      "audienceRatingImage": "imdb://image.rating",
+      "chapterSource": "media",
+      "primaryExtraKey": "/library/metadata/115186",
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Romantik"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Nancy Meyers"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Film",
+      "score": "0.63062",
+      "ratingKey": "161748",
+      "key": "/library/metadata/161748",
+      "guid": "plex://movie/5d7770609ab5440021534b29",
+      "slug": "holiday-in-the-wild",
+      "studio": "Advantage Entertainment",
+      "type": "movie",
+      "title": "Holiday in the Wild",
+      "librarySectionID": 3,
+      "librarySectionKey": "/library/sections/3",
+      "contentRating": "TV-PG",
+      "contentRatingAge": 10,
+      "audienceRating": 6.2,
+      "year": 2019,
+      "tagline": "A romance off the beaten path",
+      "thumb": "/library/metadata/161748/thumb/1782521817",
+      "art": "/library/metadata/161748/art/1782521817",
+      "duration": 5165827,
+      "originallyAvailableAt": "2019-11-01",
+      "addedAt": 1751215898,
+      "updatedAt": 1782521817,
+      "audienceRatingImage": "imdb://image.rating",
+      "primaryExtraKey": "/library/metadata/161751",
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Romantik"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Ernie Barbarash"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Film",
+      "score": "0.63058",
+      "ratingKey": "176987",
+      "key": "/library/metadata/176987",
+      "guid": "plex://movie/5d77684361141d001fb17470",
+      "slug": "holiday-on-the-buses",
+      "studio": "Anglo-EMI",
+      "type": "movie",
+      "title": "Holiday on the Buses",
+      "librarySectionID": 3,
+      "librarySectionKey": "/library/sections/3",
+      "contentRating": "Approved",
+      "audienceRating": 5.8,
+      "year": 1973,
+      "tagline": "Their Most Hilarious Yet!",
+      "thumb": "/library/metadata/176987/thumb/1783822766",
+      "art": "/library/metadata/176987/art/1783822766",
+      "duration": 5221333,
+      "originallyAvailableAt": "1973-12-26",
+      "addedAt": 1761498051,
+      "updatedAt": 1783822766,
+      "audienceRatingImage": "imdb://image.rating",
+      "Genre": [
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Bryan Izzard"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Film",
+      "score": "0.63057",
+      "ratingKey": "7931",
+      "key": "/library/metadata/7931",
+      "guid": "plex://movie/5d77709281ba41001faf3645",
+      "slug": "the-holiday-calendar",
+      "studio": "Motion Picture Corporation of America",
+      "type": "movie",
+      "title": "The Holiday Calendar",
+      "titleSort": "Holiday Calendar",
+      "librarySectionID": 3,
+      "librarySectionKey": "/library/sections/3",
+      "originalTitle": "The Holiday Calendar",
+      "contentRating": "TV-PG",
+      "contentRatingAge": 10,
+      "audienceRating": 5.7,
+      "year": 2018,
+      "thumb": "/library/metadata/7931/thumb/1781397728",
+      "art": "/library/metadata/7931/art/1781397728",
+      "duration": 5710101,
+      "originallyAvailableAt": "2018-11-02",
+      "addedAt": 1541267976,
+      "updatedAt": 1781397728,
+      "audienceRatingImage": "imdb://image.rating",
+      "primaryExtraKey": "/library/metadata/82041",
+      "Genre": [
+       {
+        "tag": "Romantik"
+       },
+       {
+        "tag": "Drama"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Bradley Walsh"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Episodes",
+    "type": "episode",
+    "hubIdentifier": "episode",
+    "context": "",
+    "size": 5,
+    "more": false,
+    "style": "shelf",
+    "Metadata": [
+     {
+      "librarySectionTitle": "Serier",
+      "score": "0.81046",
+      "ratingKey": "234573",
+      "key": "/library/metadata/234573",
+      "parentRatingKey": "219738",
+      "grandparentRatingKey": "219737",
+      "guid": "plex://episode/6a902bc1f62010dcdab8b4b9",
+      "parentGuid": "plex://season/697ee6f22717b5cb546b0749",
+      "grandparentGuid": "plex://show/697b8805c77eb34178637b6d",
+      "grandparentSlug": "youth-7",
+      "type": "episode",
+      "title": "The Holiday",
+      "titleSort": "Holiday",
+      "grandparentKey": "/library/metadata/219737",
+      "parentKey": "/library/metadata/219738",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "Youth",
+      "parentTitle": "Sæson 1",
+      "contentRating": "TV-MA",
+      "index": 5,
+      "parentIndex": 1,
+      "audienceRating": 4.6,
+      "year": 2026,
+      "thumb": "/library/metadata/234573/thumb/1793847517",
+      "art": "/library/metadata/219737/art/1793848148",
+      "parentThumb": "/library/metadata/219738/thumb/1790080051",
+      "grandparentThumb": "/library/metadata/219737/thumb/1793848148",
+      "grandparentArt": "/library/metadata/219737/art/1793848148",
+      "duration": 1759658,
+      "originallyAvailableAt": "2026-10-12",
+      "addedAt": 1791848427,
+      "updatedAt": 1793847517,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Director": [
+       {
+        "tag": "Dawn Shadforth"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Serier",
+      "score": "0.61069",
+      "ratingKey": "12768",
+      "key": "/library/metadata/12768",
+      "parentRatingKey": "12756",
+      "grandparentRatingKey": "12538",
+      "guid": "plex://episode/5d9c1279ef619b00204a4ae7",
+      "parentGuid": "plex://season/602e67bd91bd55002cf85795",
+      "grandparentGuid": "plex://show/5d9c086c02391c001f5891b3",
+      "grandparentSlug": "the-big-bang-theory",
+      "type": "episode",
+      "title": "The Holiday Summation",
+      "titleSort": "Holiday Summation",
+      "grandparentKey": "/library/metadata/12538",
+      "parentKey": "/library/metadata/12756",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "The Big Bang Theory",
+      "parentTitle": "Sæson 10",
+      "contentRating": "TV-PG",
+      "index": 12,
+      "parentIndex": 10,
+      "audienceRating": 6.9,
+      "year": 2017,
+      "thumb": "/library/metadata/12768/thumb/1790924187",
+      "art": "/library/metadata/12538/art/1795140885",
+      "parentThumb": "/library/metadata/12756/thumb/1790924187",
+      "grandparentThumb": "/library/metadata/12538/thumb/1795140885",
+      "grandparentArt": "/library/metadata/12538/art/1795140885",
+      "grandparentTheme": "/library/metadata/12538/theme/1795140885",
+      "duration": 1255296,
+      "originallyAvailableAt": "2017-01-05",
+      "addedAt": 1483946573,
+      "updatedAt": 1790924187,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Director": [
+       {
+        "tag": "Mark Cendrowski"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Serier",
+      "score": "0.61046",
+      "ratingKey": "124808",
+      "key": "/library/metadata/124808",
+      "parentRatingKey": "124806",
+      "grandparentRatingKey": "124805",
+      "guid": "plex://episode/66686a31e4690dbf1180330a",
+      "parentGuid": "plex://season/660212b14c3d5db74e41f4ef",
+      "grandparentGuid": "plex://show/6300ae39473e611aee58146d",
+      "grandparentSlug": "the-decameron",
+      "type": "episode",
+      "title": "Holiday State of Mind",
+      "grandparentKey": "/library/metadata/124805",
+      "parentKey": "/library/metadata/124806",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "The Decameron",
+      "parentTitle": "Miniserie",
+      "contentRating": "TV-MA",
+      "index": 2,
+      "parentIndex": 1,
+      "audienceRating": 4.6,
+      "year": 2024,
+      "thumb": "/library/metadata/124808/thumb/1790924808",
+      "art": "/library/metadata/124805/art/1795747981",
+      "parentThumb": "/library/metadata/124806/thumb/1790924808",
+      "grandparentThumb": "/library/metadata/124805/thumb/1795747981",
+      "grandparentArt": "/library/metadata/124805/art/1795747981",
+      "duration": 2927168,
+      "originallyAvailableAt": "2024-07-25",
+      "addedAt": 1722430196,
+      "updatedAt": 1790924808,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Director": [
+       {
+        "tag": "Michael Uppendahl"
+       }
+      ]
+     },
+     {
+      "librarySectionTitle": "Børne Serier",
+      "score": "0.61000",
+      "ratingKey": "233494",
+      "key": "/library/metadata/233494",
+      "parentRatingKey": "233487",
+      "grandparentRatingKey": "233400",
+      "guid": "plex://episode/61f6a1f15eb6bb7c817d9124",
+      "parentGuid": "plex://season/61f6a1f05eb6bb7c817d911f",
+      "grandparentGuid": "plex://show/5d9c082602391c001f582552",
+      "grandparentSlug": "bubble-guppies",
+      "type": "episode",
+      "title": "The Holiday Pirates!",
+      "titleSort": "Holiday Pirates!",
+      "grandparentKey": "/library/metadata/233400",
+      "parentKey": "/library/metadata/233487",
+      "librarySectionID": 6,
+      "librarySectionKey": "/library/sections/6",
+      "grandparentTitle": "Bubble Guppies",
+      "parentTitle": "Season 6",
+      "contentRating": "TV-Y",
+      "index": 7,
+      "parentIndex": 6,
+      "year": 2021,
+      "thumb": "/library/metadata/233494/thumb/1791456909",
+      "art": "/library/metadata/233400/art/1791456844",
+      "parentThumb": "/library/metadata/233487/thumb/1791456908",
+      "grandparentThumb": "/library/metadata/233400/thumb/1791456844",
+      "grandparentArt": "/library/metadata/233400/art/1791456844",
+      "grandparentTheme": "/library/metadata/233400/theme/1791456844",
+      "duration": 1355306,
+      "originallyAvailableAt": "2021-12-31",
+      "addedAt": 1791456883,
+      "updatedAt": 1791456909
+     }
+    ]
+   },
+   {
+    "title": "Shows",
+    "type": "show",
+    "hubIdentifier": "show",
+    "context": "",
+    "size": 1,
+    "more": false,
+    "style": "shelf",
+    "Metadata": [
+     {
+      "librarySectionTitle": "Serier",
+      "score": "0.63054",
+      "ratingKey": "49717",
+      "key": "/library/metadata/49717/children",
+      "guid": "plex://show/60b363ec7b1927002d166fd1",
+      "slug": "the-holiday-2022",
+      "studio": "Clapperboard Studios",
+      "type": "show",
+      "title": "The Holiday (2022)",
+      "titleSort": "Holiday (2022)",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "contentRating": "TV-MA",
+      "index": 1,
+      "audienceRating": 5.4,
+      "year": 2022,
+      "thumb": "/library/metadata/49717/thumb/1796782537",
+      "art": "/library/metadata/49717/art/1796782537",
+      "duration": 2700000,
+      "originallyAvailableAt": "2022-03-01",
+      "leafCount": 4,
+      "viewedLeafCount": 0,
+      "childCount": 1,
+      "addedAt": 1647205957,
+      "updatedAt": 1796782537,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "primaryExtraKey": "/library/metadata/77262",
+      "Genre": [
+       {
+        "tag": "Kriminalitet"
+       },
+       {
+        "tag": "Drama"
+       }
+      ],
+      "Location": [
+       {
+        "path": "Z:\\Serier\\The Holiday"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Artists",
+    "type": "artist",
+    "hubIdentifier": "artist",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Albums",
+    "type": "album",
+    "hubIdentifier": "album",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Tracks",
+    "type": "track",
+    "hubIdentifier": "track",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Photo Albums",
+    "type": "photoalbum",
+    "hubIdentifier": "photoalbum",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Automatic Tags",
+    "type": "autotag",
+    "hubIdentifier": "autotag",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Photos",
+    "type": "photo",
+    "hubIdentifier": "photo",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Tags",
+    "type": "tag",
+    "hubIdentifier": "tag",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Actors",
+    "type": "actor",
+    "hubIdentifier": "actor",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Directors",
+    "type": "director",
+    "hubIdentifier": "director",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Genres",
+    "type": "genre",
+    "hubIdentifier": "genre",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Collections",
+    "type": "collection",
+    "hubIdentifier": "collection",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Playlists",
+    "type": "playlist",
+    "hubIdentifier": "playlist",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Shared",
+    "type": "shared",
+    "hubIdentifier": "shared",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   },
+   {
+    "title": "Places",
+    "type": "place",
+    "hubIdentifier": "place",
+    "context": "",
+    "size": 0,
+    "more": false,
+    "style": "shelf",
+    "Metadata": []
+   }
+  ]
+ }
+}

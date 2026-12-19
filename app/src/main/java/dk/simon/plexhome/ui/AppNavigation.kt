@@ -132,7 +132,7 @@ fun AppNavigation(container: AppContainer) {
                     onOpenDebug = { nav.navigate(Routes.DEBUG) },
                     onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                     onLogout = {
-                        container.recommender.invalidate()
+                        container.resetRecommendations()
                         container.appScope.launch { container.sessionStore.clear() }
                     },
                 )

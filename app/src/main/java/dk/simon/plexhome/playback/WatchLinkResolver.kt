@@ -31,6 +31,9 @@ data class MatchesContainer(@SerialName("Metadata") val metadata: List<MatchDto>
 @Serializable
 data class MatchDto(
     val type: String? = null,
+    /** Plex's own id, e.g. plex://movie/5d7768374de0ee001fccc04a – the server can be searched by it. */
+    val guid: String? = null,
+    val year: Int? = null,
     val title: String? = null,
     val slug: String? = null,
     val publicPagesURL: String? = null,

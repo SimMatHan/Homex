@@ -56,6 +56,17 @@ interface PmsApi {
         @Header(CONTAINER_SIZE) size: Int = 50,
     ): MediaContainerResponse
 
+    /**
+     * Finds an item in any library by Plex guid (plex://movie/…, plex://show/…). Verified with curl;
+     * tmdb:// and imdb:// guids are NOT supported by this filter (they return nothing).
+     */
+    @GET("library/all")
+    suspend fun itemsByGuid(@Query("guid") guid: String): MediaContainerResponse
+
+    /** Server-wide search; results grouped in hubs by type (movie, show, episode, …). */
+    @GET("hubs/search")
+    suspend fun search(@Query("query") query: String, @Query("limit") limit: Int = 5): MediaContainerResponse
+
     /** For shows, `includeOnDeck=1` adds the next episode to watch under `OnDeck`. */
     @GET("library/metadata/{ratingKey}")
     suspend fun metadata(

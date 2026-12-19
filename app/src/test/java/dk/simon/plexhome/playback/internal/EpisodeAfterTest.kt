@@ -40,6 +40,8 @@ class EpisodeAfterTest {
         override suspend fun timeline(ratingKey: String, key: String, state: String, timeMillis: Long, durationMillis: Long, identifier: String) = error("unused")
         override suspend fun scrobble(ratingKey: String, identifier: String) = error("unused")
         override suspend fun filteredSectionItems(sectionId: String, filters: Map<String, String>, start: Int, size: Int) = error("unused")
+        override suspend fun itemsByGuid(guid: String) = error("unused")
+        override suspend fun search(query: String, limit: Int) = error("unused")
         override suspend fun stopTranscode(session: String) = error("unused")
     }
 

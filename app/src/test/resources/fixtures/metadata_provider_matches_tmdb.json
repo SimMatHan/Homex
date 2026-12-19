@@ -1,0 +1,16 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "Metadata": [
+   {
+    "type": "movie",
+    "title": "The 'Burbs",
+    "year": 1989,
+    "guid": "plex://movie/5d7768374de0ee001fccc04a",
+    "ratingKey": "5d7768374de0ee001fccc04a",
+    "slug": "the-burbs-1989",
+    "publicPagesURL": "https://watch.plex.tv/movie/the-burbs-1989"
+   }
+  ]
+ }
+}

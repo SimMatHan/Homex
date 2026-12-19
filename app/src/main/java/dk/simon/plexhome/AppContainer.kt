@@ -32,6 +32,11 @@ import dk.simon.plexhome.playback.WatchLinkResolver
 import dk.simon.plexhome.playback.WatchPlexLinkLauncher
 import dk.simon.plexhome.recommend.PlexRecommendationSource
 import dk.simon.plexhome.recommend.RuleBasedRecommender
+import dk.simon.plexhome.recommend.popular.CachedPopularList
+import dk.simon.plexhome.recommend.popular.FileMatchCache
+import dk.simon.plexhome.recommend.popular.LibraryMatcher
+import dk.simon.plexhome.recommend.popular.NetflixTop10Source
+import dk.simon.plexhome.recommend.popular.PopularityRecommender
 import dk.simon.plexhome.data.session.Session
 import okio.Path.Companion.toOkioPath
 import dk.simon.plexhome.data.session.SessionStore
@@ -113,6 +118,13 @@ class AppContainer(context: Context) {
         .build()
         .create(PlexTvApi::class.java)
 
+    private val metadataProviderApi: MetadataProviderApi = Retrofit.Builder()
+        .baseUrl(MetadataProviderApi.BASE_URL)
+        .client(okHttp)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(MetadataProviderApi::class.java)
+
     val accountRepository = PlexAccountRepository(plexTvApi)
     val pmsProbe = PmsProbe(okHttp, json)
     val connectionSelector = ServerConnectionSelector(pmsProbe)
@@ -120,12 +132,6 @@ class AppContainer(context: Context) {
 
     fun newPinLogin() = PinLogin(plexTvApi)
 
-    private val metadataProviderApi: MetadataProviderApi = Retrofit.Builder()
-        .baseUrl(MetadataProviderApi.BASE_URL)
-        .client(okHttp)
-        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
-        .build()
-        .create(MetadataProviderApi::class.java)
 
     private val intentStarter = AndroidIntentStarter(context.applicationContext)
     private val watchLinkResolver = WatchLinkResolver(metadataProviderApi)
@@ -150,8 +156,38 @@ class AppContainer(context: Context) {
 
     fun serverUri(): String = requireServer().uri
 
-    /** One recommender per process so its cache survives navigation. Reset on logout/server change. */
-    val recommender = RuleBasedRecommender(PlexRecommendationSource(::libraryRepository))
+    private val recommendationSource = PlexRecommendationSource(::libraryRepository)
+    private val tasteRecommender = RuleBasedRecommender(recommendationSource)
+    private val cacheDir = context.cacheDir
+
+    /**
+     * "Til dig": popular in Denmark (Netflix Top 10; TMDB per streaming service when a key is set)
+     * and on the server, mixed with the user's taste. One per process so caches survive navigation.
+     */
+    val recommender = PopularityRecommender(
+        lists = buildList {
+            add(
+                CachedPopularList(
+                    file = cacheDir.resolve("popular_netflix_top10_dk.json"),
+                    json = json,
+                    maxAgeMillis = 3L * 24 * 60 * 60 * 1000, // Netflix publishes weekly
+                    delegate = { NetflixTop10Source(okHttp).fetch("DK") },
+                ),
+            )
+        },
+        matcher = LibraryMatcher(
+            provider = metadataProviderApi,
+            pms = ::pmsApi,
+            cache = FileMatchCache(context.filesDir.resolve("library_matches.json"), json),
+        ),
+        history = recommendationSource,
+        fallback = tasteRecommender,
+    )
+
+    fun resetRecommendations() {
+        recommender.invalidate()
+        tasteRecommender.invalidate()
+    }
 
     /** Requests to open the internal player; collected by AppNavigation. */
     val playerRequests = MutableSharedFlow<PlayerRequest>(extraBufferCapacity = 1)

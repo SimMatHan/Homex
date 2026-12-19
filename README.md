@@ -148,3 +148,17 @@ Rule-based, from the user's own history, no external services (`recommend/`):
   a reason counts less next time, so the reasons vary.
 - Cached in memory for 6 hours; on the Chromecast: ~80 watched titles, ~940 candidates, ~2.5 s.
 - 5b (Claude API) is not implemented; the `Recommender` interface is ready for it.
+
+## "Til dig" v2 – popular in Denmark and on the server
+
+- **Netflix Top 10 Denmark**: Netflix's official weekly TSV (all countries, ~33 MB), streamed line
+  by line and filtered to DK's newest week; cached on disk for 3 days.
+- **Library matching** (cached on disk: hits 30 days, misses 7 days): with a TMDB id via
+  metadata.provider.plex.tv → `plex://` guid → `{server}/library/all?guid=`; without (Netflix) via
+  `{server}/hubs/search` with an exact, normalised title match. The server cannot filter by
+  `tmdb://` guids (verified).
+- **Ranking**: 55 % popularity (rank, list type, several services) + 45 % the taste profile from
+  phase 5a; reason e.g. "Nr. 3 på Netflix · minder om Slow Horses". Topped up with the taste-only
+  recommendations. First run ~36 s on the Chromecast (download + matching), then ~4 s from cache.
+- **TMDB** (popular per streaming service in DK) is added when `TMDB_API_KEY` is set in
+  `local.properties`.
