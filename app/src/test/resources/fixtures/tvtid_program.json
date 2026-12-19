@@ -1,0 +1,75 @@
+{
+ "program": {
+  "id": "52NvhjTCt",
+  "url": "https://tv.tv2.dk/program/1/52NvhjTCt",
+  "seriesId": "52NubFjpE",
+  "title": "TV AVISEN",
+  "categories": [
+   "Nyheder"
+  ],
+  "desc": "TV Avisen  giver dig overblik over dagens vigtigste nyheder fra Danmark og verden omkring os. Få indblik og perspektiv på de største begivenheder og historier.",
+  "orgTitle": "TV AVISEN",
+  "prodYear": 0,
+  "prodCountry": "",
+  "teaser": "19.12.2026",
+  "series": {
+   "episode": 1502,
+   "season": 0
+  },
+  "imgs": {
+   "images": [
+    {
+     "url": "https://is-cdn.tv2i.dk/epg/simplytv/20250331/13666276-4dd9-4140-87b4-5e20716e9cf6",
+     "scaleUrl": "https://is-cdn.tv2i.dk/epg/simplytv/20250331/13666276-4dd9-4140-87b4-5e20716e9cf6",
+     "width": 1920,
+     "height": 1080
+    },
+    {
+     "url": "https://is-cdn.tv2i.dk/epg/simplytv/20250331/aa7232cd-1201-43b8-9473-b42f34b4ec1a",
+     "scaleUrl": "https://is-cdn.tv2i.dk/epg/simplytv/20250331/aa7232cd-1201-43b8-9473-b42f34b4ec1a",
+     "width": 1920,
+     "height": 1080
+    },
+    {
+     "url": "https://is-cdn.tv2i.dk/epg/simplytv/20260905/319ee8a2-ef5f-4751-94a6-f4e0ff604c45",
+     "scaleUrl": "https://is-cdn.tv2i.dk/epg/simplytv/20260905/319ee8a2-ef5f-4751-94a6-f4e0ff604c45",
+     "width": 1920,
+     "height": 1080
+    }
+   ]
+  },
+  "locations": {
+   "schedules": [
+    {
+     "channelId": "1",
+     "title": "TV AVISEN",
+     "categories": [
+      "Nyheder"
+     ],
+     "stop": 1797664200,
+     "start": 1797663600,
+     "rerun": false,
+     "premiere": false,
+     "live": true
+    }
+   ],
+   "vods": []
+  },
+  "ttvTexted": false,
+  "references": [
+   {
+    "authority": "simplytv",
+    "type": "extId",
+    "key": "28346235"
+   },
+   {
+    "authority": "simplytv",
+    "type": "productcode",
+    "key": "28346235"
+   }
+  ],
+  "parentalGuidance": {
+   "minimumAge": 0
+  }
+ }
+}

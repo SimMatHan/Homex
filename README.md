@@ -245,6 +245,25 @@ Fortsæt med at se*, *Markér som set*, *Gå til serien / Mere info*, *Annuller*
 - **Markér som set** uses the verified `:/scrobble`; for an episode the next one then appears.
 - Google TV's own "Continue watching" row is updated as well.
 
+## TV-guide (Danish TV, "Se live")
+
+A menu item **TV-guide** shows 18 Danish channels (DR1, TV 2, TV3, DR2, TV 2 News, Kanal 5, 6'eren,
+TV 2 Charlie, TV3+, Kanal 4, TV 2 Fri, TV 2 Echo, TV3 Puls, TV 2 Sport (X), TV3 Sport, DR Ramasjang,
+Canal 9): what is on now with a progress bar and what comes next. "Hele dagen" opens the channel's
+timeline for today and the next six days; OK on a programme shows its description and picture.
+
+- **Data**: TV 2's TVTid (`https://tvtid-api.api.tv2.dk/api/tvtid/v1/`, the API behind
+  tvtid.tv2.dk, no login): `schedules/channels`, `epg/dayviews/{date}?ch=…` (one request for all
+  channels, cached 30 min) and `schedules/channels/{id}/programs/{id}`. Verified with curl,
+  fixtures `tvtid_*.json`. The Plex server has no tuner (`/media/providers` lists only the library),
+  so live pictures cannot come from Plex.
+- **Se live** opens the channel in its own app (read from the installed apps' intent filters):
+  DRTV `https://www.dr.dk/drtv/kanal/{slug}` (the channel itself), TV 2 Play
+  `https://play.tv2.dk/live`, Viaplay `https://viaplay.dk/kanaler`, HBO Max (Kanal 4/5, 6'eren,
+  Canal 9) is just opened. If a link does not resolve, the app is started instead. The links still
+  have to be tried on the TV.
+- The guide keeps working when the Plex server is offline.
+
 ## Google TV "Continue watching" (phase 6, experimental)
 
 - In-progress titles (>1 min, <90 %) are published with the legacy Watch Next API

@@ -52,6 +52,7 @@ enum class MainTab(val label: String, val icon: ImageVector) {
     HOME("Hjem", HxIcons.Home),
     MOVIES("Film", HxIcons.Movie),
     SHOWS("Serier", HxIcons.Tv),
+    GUIDE("TV-guide", HxIcons.Live),
     SETTINGS("Indstillinger", HxIcons.Settings),
 }
 

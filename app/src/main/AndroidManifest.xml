@@ -9,6 +9,12 @@
     <!-- Android 11+ package visibility: needed to resolve/launch the official Plex app. -->
     <queries>
         <package android:name="com.plexapp.android" />
+        <!-- TV-guide "Se live": the channels' own apps. -->
+        <package android:name="dk.dr.tvplayer" />
+        <package android:name="dk.tv2.tv2playtv" />
+        <package android:name="com.viaplay.android" />
+        <package android:name="com.wbd.stream" />
+        <package android:name="com.hbo.hbonow" />
     </queries>
 
     <uses-feature

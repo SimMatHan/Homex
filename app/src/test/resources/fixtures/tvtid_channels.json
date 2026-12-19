@@ -1,0 +1,229 @@
+{
+ "channels": [
+  {
+   "id": "1",
+   "title": "DR1",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/1.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/1.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/1.svg",
+   "lang": "",
+   "sort": 1
+  },
+  {
+   "id": "3",
+   "title": "TV 2 Danmark",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/3.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/3.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/3.svg",
+   "lang": "",
+   "sort": 2
+  },
+  {
+   "id": "5",
+   "title": "TV3",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/5.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/5.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/5.svg",
+   "lang": "",
+   "sort": 3
+  },
+  {
+   "id": "133",
+   "title": "TV 2 News  ",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/133.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/133.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/133.svg",
+   "lang": "",
+   "sort": 4
+  },
+  {
+   "id": "2",
+   "title": "DR2",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2.svg",
+   "lang": "",
+   "sort": 5
+  },
+  {
+   "id": "77",
+   "title": "TV 2 Sport",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/77.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/77.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/77.svg",
+   "lang": "",
+   "sort": 6
+  },
+  {
+   "id": "2147483561",
+   "title": "TV 2 Sport X",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483561.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483561.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483561.svg",
+   "lang": "",
+   "sort": 7
+  },
+  {
+   "id": "31",
+   "title": "TV 2 Charlie",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/31.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/31.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/31.svg",
+   "lang": "",
+   "sort": 8
+  },
+  {
+   "id": "12566",
+   "title": "TV 2 Fri ",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/12566.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/12566.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/12566.svg",
+   "lang": "",
+   "sort": 9
+  },
+  {
+   "id": "4",
+   "title": "TV 2 Echo ",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/4.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/4.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/4.svg",
+   "lang": "",
+   "sort": 10
+  },
+  {
+   "id": "70",
+   "title": "Discovery Channel",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/70.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/70.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/70.svg",
+   "lang": "",
+   "sort": 11
+  },
+  {
+   "id": "6",
+   "title": "TV3+",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/6.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/6.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/6.svg",
+   "lang": "",
+   "sort": 13
+  },
+  {
+   "id": "8",
+   "title": "Kanal 4",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/8.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/8.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/8.svg",
+   "lang": "",
+   "sort": 14
+  },
+  {
+   "id": "7",
+   "title": "Kanal 5",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/7.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/7.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/7.svg",
+   "lang": "",
+   "sort": 15
+  },
+  {
+   "id": "10066",
+   "title": "6'eren",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/10066.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/10066.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/10066.svg",
+   "lang": "",
+   "sort": 16
+  },
+  {
+   "id": "10153",
+   "title": "DR Ramasjang",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/10153.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/10153.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/10153.svg",
+   "lang": "",
+   "sort": 17
+  },
+  {
+   "id": "10093",
+   "title": "TV3 Puls",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/10093.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/10093.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/10093.svg",
+   "lang": "",
+   "sort": 19
+  },
+  {
+   "id": "156",
+   "title": "TV3 Sport",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/156.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/156.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/156.svg",
+   "lang": "",
+   "sort": 20
+  },
+  {
+   "id": "15",
+   "title": "DK4",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/15.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/15.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/15.svg",
+   "lang": "",
+   "sort": 21
+  },
+  {
+   "id": "2147483568",
+   "title": "Oiii",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483568.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483568.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483568.svg",
+   "lang": "",
+   "sort": 101
+  },
+  {
+   "id": "2147483567",
+   "title": "ZULU Comedy",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483567.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483567.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483567.svg",
+   "lang": "",
+   "sort": 102
+  },
+  {
+   "id": "2147483566",
+   "title": "Play Guld",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483566.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483566.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483566.svg",
+   "lang": "",
+   "sort": 103
+  },
+  {
+   "id": "2147483565",
+   "title": "TV 2 PLAY 4",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483565.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483565.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483565.svg",
+   "lang": "",
+   "sort": 104
+  },
+  {
+   "id": "2147483564",
+   "title": "TV 2 PLAY 5",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483564.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483564.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483564.svg",
+   "lang": "",
+   "sort": 105
+  },
+  {
+   "id": "2147483563",
+   "title": "TV 2 PLAY 6",
+   "icon": "https://epg-channel-logos.tv2a.dk/icon/2147483563.png",
+   "logo": "https://epg-channel-logos.tv2a.dk/logo/2147483563.png",
+   "svgLogo": "https://epg-channel-logos.tv2a.dk/svg/2147483563.svg",
+   "lang": "",
+   "sort": 106
+  }
+ ]
+}

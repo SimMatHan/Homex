@@ -6,6 +6,9 @@ import dk.simon.plexhome.data.PlexClientInfo
 import dk.simon.plexhome.data.PlexHeadersInterceptor
 import dk.simon.plexhome.data.PlexTokenProvider
 import dk.simon.plexhome.data.sessionTokenFor
+import dk.simon.plexhome.tvguide.LiveLauncher
+import dk.simon.plexhome.tvguide.TvGuideRepository
+import dk.simon.plexhome.tvguide.TvTidApi
 import dk.simon.plexhome.data.AccountCheck
 import dk.simon.plexhome.data.ServerHealth
 import dk.simon.plexhome.data.ServerHealthInterceptor
@@ -316,6 +319,18 @@ class AppContainer(context: Context) {
         recommender.invalidate()
         tasteRecommender.invalidate()
     }
+
+    // ---- TV-guide (TVTid) and "Se live" ----
+
+    private val tvTidApi: TvTidApi = Retrofit.Builder()
+        .baseUrl(TvTidApi.BASE_URL)
+        .client(okHttp) // no Plex token goes to other hosts (sessionTokenFor)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(TvTidApi::class.java)
+
+    val tvGuide = TvGuideRepository(tvTidApi)
+    val liveLauncher = LiveLauncher(context.applicationContext)
 
     // ---- Google TV "Continue watching" (phase 6) ----
 
