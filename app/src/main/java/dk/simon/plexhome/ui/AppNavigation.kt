@@ -4,9 +4,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +25,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import dk.simon.plexhome.AppContainer
-import dk.simon.plexhome.PlexLog
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.ui.detail.DetailScreen
@@ -33,6 +32,9 @@ import dk.simon.plexhome.ui.detail.DetailViewModel
 import dk.simon.plexhome.ui.home.HomeViewModel
 import dk.simon.plexhome.ui.debug.DebugScreen
 import dk.simon.plexhome.ui.debug.DebugViewModel
+import dk.simon.plexhome.ui.debug.HandoffTestScreen
+import dk.simon.plexhome.ui.debug.HandoffTestViewModel
+import dk.simon.plexhome.ui.settings.SettingsScreen
 import dk.simon.plexhome.ui.home.HomeScreen
 import dk.simon.plexhome.ui.login.LoginScreen
 import dk.simon.plexhome.ui.login.LoginViewModel
@@ -45,6 +47,8 @@ private object Routes {
     const val MANUAL_SETUP = "manual-setup"
     const val HOME = "home"
     const val DEBUG = "debug"
+    const val SETTINGS = "settings"
+    const val HANDOFF_TEST = "handoff-test"
     const val DETAIL = "detail/{ratingKey}?season={season}"
     fun detail(ratingKey: String, season: Int?) = "detail/$ratingKey" + (season?.let { "?season=$it" } ?: "")
     val loggedOutRoutes = setOf(LOGIN, MANUAL_SETUP)
@@ -67,6 +71,9 @@ fun AppNavigation(container: AppContainer) {
 
     val nav = rememberNavController()
     val loggedIn = current.isLoggedIn
+    val context = LocalContext.current
+    val uiScope = rememberCoroutineScope()
+    val playback = remember(container) { PlaybackController(container, uiScope, context) }
 
     // React to login/logout regardless of which screen triggered it.
     LaunchedEffect(loggedIn) {
@@ -111,6 +118,7 @@ fun AppNavigation(container: AppContainer) {
                     serverName = server.name,
                     onOpenItem = { item -> nav.navigate(detailRouteFor(item)) },
                     onOpenDebug = { nav.navigate(Routes.DEBUG) },
+                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                     onLogout = { container.appScope.launch { container.sessionStore.clear() } },
                 )
             }
@@ -131,15 +139,10 @@ fun AppNavigation(container: AppContainer) {
                         initializer { DetailViewModel(ratingKey, season, container.libraryRepository()) }
                     },
                 )
-                val context = LocalContext.current
                 DetailScreen(
                     viewModel = vm,
                     imageUrls = remember(server.uri) { container.imageUrls() },
-                    // Playback hand-off arrives in phase 3.
-                    onPlay = { item, fromStart ->
-                        PlexLog.i("Play requested: ${item.type} ${item.ratingKey} fromStart=$fromStart")
-                        Toast.makeText(context, "Afspilning kommer i Fase 3", Toast.LENGTH_SHORT).show()
-                    },
+                    onPlay = playback::play,
                     onBack = { nav.popBackStack() },
                 )
             }
@@ -150,7 +153,24 @@ fun AppNavigation(container: AppContainer) {
                     initializer { DebugViewModel(container.sessionStore, container.pmsProbe, container.accountRepository) }
                 },
             )
-            DebugScreen(vm, onBack = { nav.popBackStack() })
+            DebugScreen(vm, onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) }, onBack = { nav.popBackStack() })
+        }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
+                settings = container.settingsStore,
+                onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) },
+                onBack = { nav.popBackStack() },
+            )
+        }
+        composable(Routes.HANDOFF_TEST) {
+            if (session?.server != null) {
+                val vm: HandoffTestViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer { HandoffTestViewModel(container.libraryRepository(), container.playbackService) }
+                    },
+                )
+                HandoffTestScreen(vm, onBack = { nav.popBackStack() })
+            }
         }
     }
 }

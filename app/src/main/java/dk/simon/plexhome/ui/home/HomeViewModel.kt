@@ -65,6 +65,29 @@ class HomeViewModel(
 
     fun retry() = load()
 
+    private var resumedOnce = false
+
+    /** Called whenever the home screen becomes visible; skips the first time (initial load). */
+    fun onResumed() {
+        if (!resumedOnce) {
+            resumedOnce = true
+            return
+        }
+        if (_state.value.error != null) return
+        viewModelScope.launch { refreshContinueWatching() }
+    }
+
+    /** Quietly reloads only "continue watching" (e.g. after watching in the Plex app). */
+    internal suspend fun refreshContinueWatching() {
+        val items = runCatchingNonCancel { repository.continueWatching() } ?: return
+        _state.update { state ->
+            val row = HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loaded(items))
+            val others = state.rows.filterNot { it.id == CONTINUE_ID }
+            state.copy(rows = if (items.isEmpty()) others else listOf(row) + others)
+        }
+        PlexLog.i("Continue watching refreshed (${items.size} items)")
+    }
+
     private fun load() {
         job?.cancel()
         _state.value = HomeUiState(rows = initialRows())

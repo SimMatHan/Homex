@@ -30,7 +30,7 @@ import dk.simon.plexhome.BuildConfig
 import dk.simon.plexhome.data.plextv.ProbeResult
 
 @Composable
-fun DebugScreen(viewModel: DebugViewModel, onBack: () -> Unit) {
+fun DebugScreen(viewModel: DebugViewModel, onOpenHandoffTest: () -> Unit, onBack: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
@@ -66,6 +66,7 @@ fun DebugScreen(viewModel: DebugViewModel, onBack: () -> Unit) {
                 Button(onClick = viewModel::refresh, enabled = !state.running, modifier = Modifier.focusRequester(focus)) {
                     Text(if (state.running) "Tester …" else "Test igen")
                 }
+                OutlinedButton(onClick = onOpenHandoffTest) { Text("Hand-off test") }
                 OutlinedButton(onClick = onBack) { Text("Tilbage") }
             }
         }

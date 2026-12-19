@@ -11,7 +11,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 0 – environment and "Hello TV"
 - [x] Phase 1 – Plex login and server connection
 - [x] Phase 2 – home and detail screens
-- [ ] Phase 3 – hand-off to the Plex app
+- [x] Phase 3 – hand-off to the Plex app (pending your strategy test)
 - [ ] Phase 4 – internal player
 - [ ] Phase 5 – recommendations
 - [ ] Phase 6 – Google TV Watch Next (experimental)
@@ -102,3 +102,18 @@ Measured with `tools/jank.sh` (scripted D-pad navigation, `dumpsys gfxinfo`):
 
 Lessons: always test release builds on the TV; avoid full-screen overdraw (stacked full-screen
 gradients over artwork) and offscreen masks over scrolling lists.
+
+## Playback hand-off (phase 3)
+
+Verified on a Chromecast with Google TV, Android TV 14, Plex app 2026.24.1 (`tv.plex.app`):
+
+| Strategy | Opens Plex | Starts playback | Right title | Right position |
+|---|---|---|---|---|
+| `plex://watch/video?uri=server://{machineId}/com.plexapp.plugins.library/library/metadata/{ratingKey}&offset={seconds}` | ✅ | ✅ | ✅ | ✅ |
+| `plex://server://…` + `android.intent.extra.START_PLAYBACK` (original brief) | ✅ | ❌ shows Plex home | ❌ | ❌ |
+| `https://watch.plex.tv/{movie|show}/{slug}` (slug via metadata.provider.plex.tv `publicPagesURL`) | ✅ | ❌ catalog page | ✅ | – |
+
+The deep-link form was found in the Plex app's own link handling (its JS bundle) and is undocumented,
+so it may change with Plex updates. Use **Indstillinger → Hand-off test** to re-check after an update.
+Default chain: deep link → watch-link → internal player (phase 4). The legacy intent is only used when
+chosen explicitly, because it "succeeds" while Plex ignores it.

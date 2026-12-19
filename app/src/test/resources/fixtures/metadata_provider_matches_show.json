@@ -1,0 +1,28 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "Metadata": [
+   {
+    "type": "show",
+    "title": "Sex and the City",
+    "year": 1998,
+    "slug": "sex-and-the-city",
+    "guid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "ratingKey": "5d9c07ffe98e47001eb04d6f",
+    "key": "/library/metadata/5d9c07ffe98e47001eb04d6f/children",
+    "publicPagesURL": "https://watch.plex.tv/show/sex-and-the-city",
+    "Guid": [
+     {
+      "id": "imdb://tt0159206"
+     },
+     {
+      "id": "tmdb://105"
+     },
+     {
+      "id": "tvdb://76648"
+     }
+    ]
+   }
+  ]
+ }
+}

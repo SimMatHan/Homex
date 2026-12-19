@@ -44,6 +44,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Button
 import androidx.tv.material3.MaterialTheme
@@ -72,9 +73,16 @@ fun HomeScreen(
     serverName: String,
     onOpenItem: (MediaItem) -> Unit,
     onOpenDebug: () -> Unit,
+    onOpenSettings: () -> Unit,
     onLogout: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    // Coming back from the Plex app: watch progress has changed, so refresh "continue watching".
+    LifecycleResumeEffect(Unit) {
+        viewModel.onResumed()
+        onPauseOrDispose { }
+    }
 
     // The hero follows focus, but only after focus rests briefly, so fast scrolling stays smooth.
     var focused by remember { mutableStateOf<MediaItem?>(null) }
@@ -99,7 +107,7 @@ fun HomeScreen(
         Box(Modifier.fillMaxSize()) {
             ArtworkBackdrop(imageUrls.backdrop(hero?.backdropPath))
             Column(Modifier.fillMaxSize()) {
-                TopBar(serverName, onOpenDebug, onLogout)
+                TopBar(serverName, onOpenSettings, onOpenDebug, onLogout)
                 HeroInfo(hero, expanded = heroExpanded)
                 HomeRows(
                     rows = state.rows,
@@ -119,7 +127,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun TopBar(serverName: String, onOpenDebug: () -> Unit, onLogout: () -> Unit) {
+private fun TopBar(serverName: String, onOpenSettings: () -> Unit, onOpenDebug: () -> Unit, onLogout: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -130,6 +138,8 @@ private fun TopBar(serverName: String, onOpenDebug: () -> Unit, onLogout: () -> 
         Spacer(Modifier.width(16.dp))
         Text(serverName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.weight(1f))
+        OutlinedButton(onClick = onOpenSettings, modifier = Modifier.focusOnHover()) { Text("Indstillinger") }
+        Spacer(Modifier.width(12.dp))
         OutlinedButton(onClick = onOpenDebug, modifier = Modifier.focusOnHover()) { Text("Debug") }
         Spacer(Modifier.width(12.dp))
         // Two-step logout: the first press only arms the button for a few seconds.

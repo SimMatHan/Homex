@@ -1,0 +1,28 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "Metadata": [
+   {
+    "type": "movie",
+    "title": "The Hunger Games: Mockingjay - Part 2",
+    "year": 2015,
+    "slug": "the-hunger-games-mockingjay-part-2-2015",
+    "guid": "plex://movie/5d7769957a53e9001e6ea3b8",
+    "ratingKey": "5d7769957a53e9001e6ea3b8",
+    "key": "/library/metadata/5d7769957a53e9001e6ea3b8",
+    "publicPagesURL": "https://watch.plex.tv/movie/the-hunger-games-mockingjay-part-2-2015",
+    "Guid": [
+     {
+      "id": "imdb://tt1951266"
+     },
+     {
+      "id": "tmdb://131634"
+     },
+     {
+      "id": "tvdb://257"
+     }
+    ]
+   }
+  ]
+ }
+}

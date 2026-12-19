@@ -19,6 +19,15 @@ import dk.simon.plexhome.data.pms.LibraryRepository
 import dk.simon.plexhome.data.pms.PmsApiProvider
 import dk.simon.plexhome.data.pms.PmsProbe
 import dk.simon.plexhome.data.session.ServerConfig
+import dk.simon.plexhome.data.settings.SettingsStore
+import dk.simon.plexhome.playback.AndroidIntentStarter
+import dk.simon.plexhome.playback.InternalPlayerLauncher
+import dk.simon.plexhome.playback.MetadataProviderApi
+import dk.simon.plexhome.playback.PlaybackService
+import dk.simon.plexhome.playback.PlexDeepLinkLauncher
+import dk.simon.plexhome.playback.PlexLegacyIntentLauncher
+import dk.simon.plexhome.playback.WatchLinkResolver
+import dk.simon.plexhome.playback.WatchPlexLinkLauncher
 import dk.simon.plexhome.data.session.Session
 import okio.Path.Companion.toOkioPath
 import dk.simon.plexhome.data.session.SessionStore
@@ -43,6 +52,7 @@ class AppContainer(context: Context) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val sessionStore = SessionStore(context)
+    val settingsStore = SettingsStore(context)
 
     /** Null until DataStore has been read once; screens wait for the first real value. */
     val session: StateFlow<Session?> = sessionStore.session.stateIn(appScope, SharingStarted.Eagerly, null)
@@ -104,6 +114,29 @@ class AppContainer(context: Context) {
     private val pmsApiProvider = PmsApiProvider(okHttp, json)
 
     fun newPinLogin() = PinLogin(plexTvApi)
+
+    private val metadataProviderApi: MetadataProviderApi = Retrofit.Builder()
+        .baseUrl(MetadataProviderApi.BASE_URL)
+        .client(okHttp)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(MetadataProviderApi::class.java)
+
+    private val intentStarter = AndroidIntentStarter(context.applicationContext)
+    private val watchLinkResolver = WatchLinkResolver(metadataProviderApi)
+
+    val playbackService = PlaybackService(
+        launchers = listOf(
+            PlexDeepLinkLauncher(intentStarter),
+            WatchPlexLinkLauncher(intentStarter, watchLinkResolver) { showKey ->
+                libraryRepository().item(showKey)?.guids.orEmpty()
+            },
+            InternalPlayerLauncher(),
+            PlexLegacyIntentLauncher(intentStarter),
+        ).associateBy { it.strategy },
+        repository = ::libraryRepository,
+        server = ::requireServer,
+    )
 
     /** Repository for the currently selected server. Only call while logged in. */
     fun libraryRepository(): LibraryRepository =
