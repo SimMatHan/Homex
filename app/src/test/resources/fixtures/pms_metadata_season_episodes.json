@@ -1,0 +1,462 @@
+{
+ "MediaContainer": {
+  "size": 4,
+  "totalSize": 12,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/library/metadata/42229/art/1790929019",
+  "grandparentContentRating": "TV-MA",
+  "grandparentRatingKey": 42229,
+  "grandparentStudio": "Darren Star Productions",
+  "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+  "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+  "grandparentTitle": "Sex & the City",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "42230",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Sæson 1",
+  "summary": "Sexklummeskribenten Carrie Bradshaw beder veninderne Miranda, Charlotte og Samantha om gode råd om kærligheden og sexlivet i New York City.",
+  "theme": "/library/metadata/42229/theme/1790929019",
+  "thumb": "/library/metadata/42230/thumb/1790929020",
+  "title1": "Sex & the City",
+  "title2": "Sæson 1",
+  "viewGroup": "episode",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "42231",
+    "key": "/library/metadata/42231",
+    "parentRatingKey": "42230",
+    "grandparentRatingKey": "42229",
+    "guid": "plex://episode/5d9c0c4b6c3e37001ece6d9a",
+    "parentGuid": "plex://season/602e5b10d88d7e002c6a56d5",
+    "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "grandparentSlug": "sex-and-the-city",
+    "type": "episode",
+    "title": "Sex and The City",
+    "grandparentKey": "/library/metadata/42229",
+    "parentKey": "/library/metadata/42230",
+    "grandparentTitle": "Sex & the City",
+    "parentTitle": "Sæson 1",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "summary": "Til en fødselsdagsfest for Miranda beslutter Carrie og veninderne sig for, at de vil dyrke sex som mænd. Carrie støder ind i Mr Big, og Miranda begynder at se Skipper. Charlotte dropper Duncan, som Samantha efterfølgende samler op på en klub.",
+    "index": 1,
+    "parentIndex": 1,
+    "audienceRating": 6.4,
+    "viewCount": 1,
+    "lastViewedAt": 1793458299,
+    "year": 1998,
+    "thumb": "/library/metadata/42231/thumb/1790929020",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42230/thumb/1790929020",
+    "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+    "grandparentArt": "/library/metadata/42229/art/1790929019",
+    "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1573080,
+    "originallyAvailableAt": "1998-06-06",
+    "addedAt": 1458736987,
+    "updatedAt": 1790929020,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Media": [
+     {
+      "id": 117004,
+      "duration": 1573080,
+      "bitrate": 2494,
+      "width": 720,
+      "height": 576,
+      "aspectRatio": 1.33,
+      "audioChannels": 2,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "576",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 1,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 161277,
+        "key": "/library/parts/161277/1458736987/file.mp4",
+        "duration": 1573080,
+        "file": "/media/redacted/file.mkv",
+        "size": 490404608,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": true,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Sex and The City",
+      "type": "coverPoster",
+      "url": "/library/metadata/42229/thumb/1790929019"
+     },
+     {
+      "alt": "Sex and The City",
+      "type": "snapshot",
+      "url": "/library/metadata/42231/thumb/1790929020"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "3f2810",
+     "topRight": "492214",
+     "bottomRight": "8e4535",
+     "bottomLeft": "120303"
+    },
+    "Director": [
+     {
+      "tag": "Susan Seidelman"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Darren Star"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sarah Jessica Parker"
+     },
+     {
+      "tag": "Kim Cattrall"
+     }
+    ]
+   },
+   {
+    "ratingKey": "42232",
+    "key": "/library/metadata/42232",
+    "parentRatingKey": "42230",
+    "grandparentRatingKey": "42229",
+    "guid": "plex://episode/61e1e6a0fc0cd19bfb4e4230",
+    "parentGuid": "plex://season/602e5b10d88d7e002c6a56d5",
+    "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "grandparentSlug": "sex-and-the-city",
+    "type": "episode",
+    "title": "Models and Mortals",
+    "grandparentKey": "/library/metadata/42229",
+    "parentKey": "/library/metadata/42230",
+    "grandparentTitle": "Sex & the City",
+    "parentTitle": "Sæson 1",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "summary": "Carrie interviewer Barkley, der filmer de modeller, han har sex med. Carrie tilbringer natten med en mandlig model, uden de har sex, og Samantha ender i seng med Barkley.",
+    "index": 2,
+    "parentIndex": 1,
+    "audienceRating": 5.3,
+    "viewCount": 1,
+    "lastViewedAt": 1793460052,
+    "year": 1998,
+    "thumb": "/library/metadata/42232/thumb/1790929020",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42230/thumb/1790929020",
+    "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+    "grandparentArt": "/library/metadata/42229/art/1790929019",
+    "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1479160,
+    "originallyAvailableAt": "1998-06-06",
+    "addedAt": 1458736993,
+    "updatedAt": 1790929020,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Media": [
+     {
+      "id": 117005,
+      "duration": 1479160,
+      "bitrate": 2115,
+      "width": 720,
+      "height": 576,
+      "aspectRatio": 1.33,
+      "audioChannels": 2,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "576",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 1,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 161278,
+        "key": "/library/parts/161278/1458736993/file.mp4",
+        "duration": 1479160,
+        "file": "/media/redacted/file.mkv",
+        "size": 391006687,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": true,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Models and Mortals",
+      "type": "coverPoster",
+      "url": "/library/metadata/42229/thumb/1790929019"
+     },
+     {
+      "alt": "Models and Mortals",
+      "type": "snapshot",
+      "url": "/library/metadata/42232/thumb/1790929020"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "352153",
+     "topRight": "572518",
+     "bottomRight": "552b19",
+     "bottomLeft": "38265d"
+    },
+    "Director": [
+     {
+      "tag": "Alison Maclean"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Darren Star"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sarah Jessica Parker"
+     },
+     {
+      "tag": "Kim Cattrall"
+     }
+    ]
+   },
+   {
+    "ratingKey": "42233",
+    "key": "/library/metadata/42233",
+    "parentRatingKey": "42230",
+    "grandparentRatingKey": "42229",
+    "guid": "plex://episode/5d9c0c4b6c3e37001ece6da3",
+    "parentGuid": "plex://season/602e5b10d88d7e002c6a56d5",
+    "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "grandparentSlug": "sex-and-the-city",
+    "type": "episode",
+    "title": "Bay of Married Pigs",
+    "grandparentKey": "/library/metadata/42229",
+    "parentKey": "/library/metadata/42230",
+    "grandparentTitle": "Sex & the City",
+    "parentTitle": "Sæson 1",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "summary": "Carrie besøger et par, der har sommerhus i the Hamptons. Hun bliver dog bedt om at gå, efter manden spadserer rundt uden underdel. Eftersom Miranda er single, tror hendes firma, hun er lesbisk.",
+    "index": 3,
+    "parentIndex": 1,
+    "audienceRating": 5.7,
+    "viewCount": 1,
+    "lastViewedAt": 1793461585,
+    "year": 1998,
+    "thumb": "/library/metadata/42233/thumb/1790929020",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42230/thumb/1790929020",
+    "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+    "grandparentArt": "/library/metadata/42229/art/1790929019",
+    "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1396523,
+    "originallyAvailableAt": "1998-06-21",
+    "addedAt": 1458736983,
+    "updatedAt": 1790929020,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Media": [
+     {
+      "id": 117006,
+      "duration": 1396523,
+      "bitrate": 2693,
+      "width": 720,
+      "height": 576,
+      "aspectRatio": 1.33,
+      "audioChannels": 2,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "576",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 1,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 161279,
+        "key": "/library/parts/161279/1458736983/file.mp4",
+        "duration": 1396523,
+        "file": "/media/redacted/file.mkv",
+        "size": 470081202,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": true,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Bay of Married Pigs",
+      "type": "coverPoster",
+      "url": "/library/metadata/42229/thumb/1790929019"
+     },
+     {
+      "alt": "Bay of Married Pigs",
+      "type": "snapshot",
+      "url": "/library/metadata/42233/thumb/1790929020"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "431b44",
+     "topRight": "6f2b3c",
+     "bottomRight": "90433a",
+     "bottomLeft": "653a1e"
+    },
+    "Director": [
+     {
+      "tag": "Nicole Holofcener"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Michael Patrick King"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sarah Jessica Parker"
+     },
+     {
+      "tag": "Kim Cattrall"
+     }
+    ]
+   },
+   {
+    "ratingKey": "42234",
+    "key": "/library/metadata/42234",
+    "parentRatingKey": "42230",
+    "grandparentRatingKey": "42229",
+    "guid": "plex://episode/5d9c0c4b6c3e37001ece6d9d",
+    "parentGuid": "plex://season/602e5b10d88d7e002c6a56d5",
+    "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "grandparentSlug": "sex-and-the-city",
+    "type": "episode",
+    "title": "Valley of the Twenty-Something Guys",
+    "grandparentKey": "/library/metadata/42229",
+    "parentKey": "/library/metadata/42230",
+    "grandparentTitle": "Sex & the City",
+    "parentTitle": "Sæson 1",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "summary": "På en hip ny klub møder Carrie og Samantha et par fyre i tyverne. De udforsker fordele og ulemper ved at date yngre mænd. Carrie fortsætter med at støde ind i Mr Big og ender med at aftale en officiel date.",
+    "index": 4,
+    "parentIndex": 1,
+    "audienceRating": 5.4,
+    "viewCount": 1,
+    "lastViewedAt": 1793462857,
+    "year": 1998,
+    "thumb": "/library/metadata/42234/thumb/1790929020",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42230/thumb/1790929020",
+    "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+    "grandparentArt": "/library/metadata/42229/art/1790929019",
+    "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1384760,
+    "originallyAvailableAt": "1998-06-28",
+    "addedAt": 1458736993,
+    "updatedAt": 1790929020,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Media": [
+     {
+      "id": 117007,
+      "duration": 1384760,
+      "bitrate": 2137,
+      "width": 720,
+      "height": 576,
+      "aspectRatio": 1.33,
+      "audioChannels": 2,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "576",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 1,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 161280,
+        "key": "/library/parts/161280/1458736993/file.mp4",
+        "duration": 1384760,
+        "file": "/media/redacted/file.mkv",
+        "size": 369847727,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": true,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Valley of the Twenty-Something Guys",
+      "type": "coverPoster",
+      "url": "/library/metadata/42229/thumb/1790929019"
+     },
+     {
+      "alt": "Valley of the Twenty-Something Guys",
+      "type": "snapshot",
+      "url": "/library/metadata/42234/thumb/1790929020"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "551210",
+     "topRight": "6c3424",
+     "bottomRight": "5b1a16",
+     "bottomLeft": "852e2c"
+    },
+    "Director": [
+     {
+      "tag": "Alison Maclean"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Michael Patrick King"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Sarah Jessica Parker"
+     },
+     {
+      "tag": "Kim Cattrall"
+     }
+    ]
+   }
+  ]
+ }
+}

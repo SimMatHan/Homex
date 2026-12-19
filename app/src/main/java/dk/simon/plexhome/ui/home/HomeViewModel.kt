@@ -1,0 +1,142 @@
+package dk.simon.plexhome.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dk.simon.plexhome.PlexLog
+import dk.simon.plexhome.data.pms.LibraryRepository
+import dk.simon.plexhome.domain.Library
+import dk.simon.plexhome.domain.MediaItem
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+enum class RowKind { CONTINUE_WATCHING, FOR_YOU, RECENTLY_ADDED, LIBRARY }
+
+sealed interface RowContent {
+    data object Loading : RowContent
+    data class Loaded(val items: List<MediaItem>) : RowContent
+    data object Failed : RowContent
+    /** Row reserved for a later phase. */
+    data class Placeholder(val message: String) : RowContent
+}
+
+data class HomeRow(
+    val id: String,
+    val title: String,
+    val kind: RowKind,
+    val content: RowContent,
+)
+
+/** Which card had focus, so it can get focus again when returning to the home screen. */
+data class FocusTarget(val rowId: String, val ratingKey: String)
+
+data class HomeUiState(
+    val rows: List<HomeRow> = emptyList(),
+    /** Set when nothing at all could be loaded (server offline, token revoked, …). */
+    val error: String? = null,
+)
+
+/**
+ * Loads the home rows in parallel and publishes each row as soon as it arrives,
+ * so the first rows render while library rows are still loading.
+ */
+class HomeViewModel(
+    private val repository: LibraryRepository,
+    private val clock: () -> Long = System::currentTimeMillis,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(HomeUiState())
+    val state: StateFlow<HomeUiState> = _state.asStateFlow()
+
+    private var job: Job? = null
+
+    /** Survives navigation to a detail page and back (the ViewModel outlives the composable). */
+    var lastFocused: FocusTarget? = null
+
+    init {
+        load()
+    }
+
+    fun retry() = load()
+
+    private fun load() {
+        job?.cancel()
+        _state.value = HomeUiState(rows = initialRows())
+        job = viewModelScope.launch {
+            val started = clock()
+            coroutineScope {
+                val continueWatching = async { loadRow(CONTINUE_ID) { repository.continueWatching() } }
+                val recent = async { loadRow(RECENT_ID) { repository.recentlyAdded() } }
+                val libraries = async { runCatchingNonCancel { repository.libraries() } }
+
+                val libs = libraries.await()
+                libs?.let(::addLibraryRows)
+                val okTop = continueWatching.await() or recent.await()
+                PlexLog.i("Home top rows loaded in ${clock() - started} ms")
+
+                if (!okTop && libs == null) {
+                    _state.value = HomeUiState(
+                        error = "Kunne ikke hente data fra Plex-serveren. Den er måske offline.",
+                    )
+                    return@coroutineScope
+                }
+
+                libs.orEmpty().map { library ->
+                    async { loadRow(libraryRowId(library)) { repository.libraryItems(library.id).items } }
+                }.forEach { it.await() }
+                PlexLog.i("Home fully loaded in ${clock() - started} ms (${libs.orEmpty().size} libraries)")
+            }
+        }
+    }
+
+    private fun initialRows() = listOf(
+        HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loading),
+        HomeRow(FOR_YOU_ID, "Til dig", RowKind.FOR_YOU, RowContent.Placeholder("Personlige anbefalinger kommer i Fase 5.")),
+        HomeRow(RECENT_ID, "Nyligt tilføjet", RowKind.RECENTLY_ADDED, RowContent.Loading),
+    )
+
+    private fun addLibraryRows(libraries: List<Library>) = _state.update { state ->
+        state.copy(
+            rows = state.rows + libraries.map {
+                HomeRow(libraryRowId(it), it.title, RowKind.LIBRARY, RowContent.Loading)
+            },
+        )
+    }
+
+    /** Returns true when the row loaded. */
+    private suspend fun loadRow(id: String, block: suspend () -> List<MediaItem>): Boolean {
+        val items = runCatchingNonCancel(block)
+        val content = if (items == null) RowContent.Failed else RowContent.Loaded(items)
+        _state.update { state ->
+            state.copy(
+                rows = state.rows
+                    .map { if (it.id == id) it.copy(content = content) else it }
+                    // An empty "continue watching" row is just noise.
+                    .filterNot { it.id == CONTINUE_ID && it.content == RowContent.Loaded(emptyList()) },
+            )
+        }
+        return items != null
+    }
+
+    private suspend fun <T> runCatchingNonCancel(block: suspend () -> T): T? = try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        PlexLog.w("Home row failed", e)
+        null
+    }
+
+    companion object {
+        const val CONTINUE_ID = "continue"
+        const val FOR_YOU_ID = "for-you"
+        const val RECENT_ID = "recent"
+        fun libraryRowId(library: Library) = "library-${library.id}"
+    }
+}

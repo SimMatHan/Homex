@@ -1,0 +1,277 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 3,
+  "librarySectionTitle": "Film",
+  "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "250741",
+    "key": "/library/metadata/250741",
+    "guid": "plex://movie/5d7769957a53e9001e6ea3b8",
+    "slug": "the-hunger-games-mockingjay-part-2-2015",
+    "studio": "Lionsgate",
+    "type": "movie",
+    "title": "The Hunger Games: Mockingjay - Part 2",
+    "titleSort": "Hunger Games: Mockingjay - Part 2",
+    "librarySectionTitle": "Film",
+    "librarySectionID": 3,
+    "librarySectionKey": "/library/sections/3",
+    "originalTitle": "The Hunger Games: Mockingjay - Part 2",
+    "contentRating": "dk/11",
+    "contentRatingAge": 14,
+    "summary": "Oprørerne er nu i åben krig med styret. Dødsensfarlige fjender og svære moralske valg venter Katniss, da hun sammen med Gale, Finnick og den psykisk ustabile Peeta drager mod den krigshærgede hovedstad for at befri landets indbyggere og likvidere den tyranniske præsident Snow.",
+    "audienceRating": 6.6,
+    "viewOffset": 320539,
+    "lastViewedAt": 1796158022,
+    "year": 2015,
+    "tagline": "The fire will burn forever.",
+    "thumb": "/library/metadata/250741/thumb/1796076168",
+    "art": "/library/metadata/250741/art/1796076168",
+    "duration": 7879210,
+    "originallyAvailableAt": "2015-11-18",
+    "addedAt": 1795798778,
+    "updatedAt": 1796076168,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/251960",
+    "Media": [
+     {
+      "id": 313189,
+      "duration": 7879210,
+      "bitrate": 2948,
+      "width": 1920,
+      "height": 800,
+      "aspectRatio": 2.35,
+      "audioChannels": 6,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 385450,
+        "key": "/library/parts/385450/1795794815/file.mp4",
+        "duration": 7879210,
+        "file": "/media/redacted/file.mkv",
+        "size": 2909764570,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main",
+        "Stream": [
+         {
+          "id": 833429,
+          "streamType": 1,
+          "default": true,
+          "codec": "h264",
+          "index": 0,
+          "bitrate": 2500,
+          "bitDepth": 8,
+          "chromaLocation": "left",
+          "chromaSubsampling": "4:2:0",
+          "codedHeight": 800,
+          "codedWidth": 1920,
+          "colorPrimaries": "bt709",
+          "colorRange": "tv",
+          "colorSpace": "bt709",
+          "colorTrc": "bt709",
+          "frameRate": 25.0,
+          "hasScalingMatrix": false,
+          "height": 800,
+          "level": 40,
+          "profile": "main",
+          "refFrames": 4,
+          "scanType": "progressive",
+          "streamIdentifier": "1",
+          "width": 1920,
+          "displayTitle": "1080p",
+          "extendedDisplayTitle": "1080p (H.264)"
+         },
+         {
+          "id": 833430,
+          "streamType": 2,
+          "selected": true,
+          "default": true,
+          "codec": "aac",
+          "index": 1,
+          "channels": 6,
+          "bitrate": 449,
+          "language": "English",
+          "languageTag": "en",
+          "languageCode": "eng",
+          "audioChannelLayout": "5.1",
+          "profile": "lc",
+          "samplingRate": 48000,
+          "streamIdentifier": "2",
+          "displayTitle": "English (AAC 5.1)",
+          "extendedDisplayTitle": "English (AAC 5.1)"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "The Hunger Games: Mockingjay - Part 2",
+      "type": "coverPoster",
+      "url": "/library/metadata/250741/thumb/1796076168"
+     },
+     {
+      "alt": "The Hunger Games: Mockingjay - Part 2",
+      "type": "background",
+      "url": "/library/metadata/250741/art/1796076168"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "0d333d",
+     "topRight": "183e50",
+     "bottomRight": "074a73",
+     "bottomLeft": "0b3c48"
+    },
+    "Genre": [
+     {
+      "id": 606,
+      "filter": "genre=606",
+      "tag": "Action"
+     },
+     {
+      "id": 1036192,
+      "filter": "genre=1036192",
+      "tag": "Eventyr"
+     },
+     {
+      "id": 529,
+      "filter": "genre=529",
+      "tag": "Sci-fi"
+     },
+     {
+      "id": 106,
+      "filter": "genre=106",
+      "tag": "Thriller"
+     }
+    ],
+    "Country": [
+     {
+      "id": 282,
+      "filter": "country=282",
+      "tag": "Germany"
+     },
+     {
+      "id": 2451,
+      "filter": "country=2451",
+      "tag": "United States of America"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt1951266"
+     },
+     {
+      "id": "tmdb://131634"
+     },
+     {
+      "id": "tvdb://257"
+     }
+    ],
+    "Rating": [
+     {
+      "image": "imdb://image.rating",
+      "value": 6.6,
+      "type": "audience"
+     },
+     {
+      "image": "rottentomatoes://image.rating.ripe",
+      "value": 7.0,
+      "type": "critic"
+     }
+    ],
+    "Director": [
+     {
+      "id": 46669,
+      "filter": "director=46669",
+      "tag": "Francis Lawrence",
+      "tagKey": "5d77682754f42c001f8c2a2a",
+      "thumb": "https://metadata-static.plex.tv/c/people/c4cc01810d96346c5a21d1a87de235a2.jpg"
+     }
+    ],
+    "Writer": [
+     {
+      "id": 46671,
+      "filter": "writer=46671",
+      "tag": "Suzanne Collins",
+      "tagKey": "5d7768b051dd69001fe0f9e2",
+      "thumb": "https://metadata-static.plex.tv/f/people/fcac8631179429afc4fcbb79d19ec6a4.jpg"
+     },
+     {
+      "id": 46702,
+      "filter": "writer=46702",
+      "tag": "Danny Strong",
+      "tagKey": "5d77682b85719b001f3a1b51",
+      "thumb": "https://metadata-static.plex.tv/f/people/f84a56613dc998cd3408e901708ab359.jpg"
+     }
+    ],
+    "Role": [
+     {
+      "id": 31959,
+      "filter": "actor=31959",
+      "tag": "Jennifer Lawrence",
+      "tagKey": "5d7768386f4521001ea9cca1",
+      "role": "Katniss Everdeen",
+      "thumb": "https://metadata-static.plex.tv/1/people/14942c0c19746f41d2a6d7b3df0eb28b.jpg"
+     },
+     {
+      "id": 26683,
+      "filter": "actor=26683",
+      "tag": "Josh Hutcherson",
+      "tagKey": "5d776829151a60001f24b105",
+      "role": "Peeta Mellark",
+      "thumb": "https://metadata-static.plex.tv/3/people/39643df311b578e2cd3d6140c0f4085b.jpg"
+     }
+    ],
+    "Producer": [
+     {
+      "id": 17414,
+      "filter": "producer=17414",
+      "tag": "Nina Jacobson",
+      "tagKey": "5d77686223d5a3001f4eb3d0",
+      "thumb": "https://metadata-static.plex.tv/8/people/8f0054f6071b73b3aff465a25f8234b8.jpg"
+     },
+     {
+      "id": 16961,
+      "filter": "producer=16961",
+      "tag": "Jon Kilik",
+      "tagKey": "5d776826999c64001ec2c300",
+      "thumb": "https://metadata-static.plex.tv/3/people/3f5d2721253c0627066770ffdac07291.jpg"
+     }
+    ],
+    "CommonSenseMedia": [
+     {
+      "id": 730513,
+      "oneLiner": "Finale is an intense but faithful end to the popular series.",
+      "AgeRating": [
+       {
+        "type": "official",
+        "rating": 4,
+        "age": 14
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

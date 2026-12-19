@@ -1,0 +1,448 @@
+{
+ "MediaContainer": {
+  "size": 5,
+  "totalSize": 50,
+  "offset": 0,
+  "allowSync": false,
+  "identifier": "com.plexapp.plugins.library",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "mixedParents": true,
+  "Metadata": [
+   {
+    "allowSync": true,
+    "librarySectionID": 4,
+    "librarySectionTitle": "Serier",
+    "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+    "ratingKey": "255124",
+    "key": "/library/metadata/255124/children",
+    "parentRatingKey": "166815",
+    "guid": "plex://season/6b1401cc80a4a73d470d281c",
+    "parentGuid": "plex://show/6891b8d167de95dbc2419dcd",
+    "parentSlug": "boksen-danmark-1",
+    "parentStudio": "Seefood TV",
+    "type": "season",
+    "title": "Sæson 2",
+    "titleSort": "Seson 2",
+    "parentKey": "/library/metadata/166815",
+    "parentTitle": "Boksen Danmark",
+    "parentSummary": "Forestil dig, at du står i en boks. Du ved ikke, hvor du er. Du ved ikke, hvor længe du skal være der, og du har ingen idé om, hvad der venter, når dørene går op. Det er virkeligheden for ti kendte danskere, der er klar til benhård konkurrence i 'Boksen'.",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "parentYear": 2025,
+    "thumb": "/library/metadata/255124/thumb/1797668019",
+    "art": "/library/metadata/166815/art/1795316731",
+    "parentThumb": "/library/metadata/166815/thumb/1795316731",
+    "leafCount": 1,
+    "viewedLeafCount": 0,
+    "addedAt": 1797668018,
+    "updatedAt": 1797668019,
+    "Image": [
+     {
+      "alt": "Sæson 2",
+      "type": "coverPoster",
+      "url": "/library/metadata/255124/thumb/1797668019"
+     },
+     {
+      "alt": "Sæson 2",
+      "type": "background",
+      "url": "/library/metadata/166815/art/1795316731"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "12323f",
+     "topRight": "2c657f",
+     "bottomRight": "323e49",
+     "bottomLeft": "9f313b"
+    }
+   },
+   {
+    "allowSync": true,
+    "librarySectionID": 3,
+    "librarySectionTitle": "Film",
+    "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+    "ratingKey": "255102",
+    "key": "/library/metadata/255102",
+    "guid": "plex://movie/6aae5b8941a0d115b1d9282e",
+    "slug": "the-nights-before-christmas-2026",
+    "studio": "Hallmark Media",
+    "type": "movie",
+    "title": "The Nights Before Christmas",
+    "titleSort": "Nights Before Christmas",
+    "contentRating": "TV-G",
+    "summary": "One Christmas Eve, Marty (Hynes), whose life is in a bit of a rut, finds himself wishing he had more time. Thanks to some holiday magic, he awakes the next morning to discover it's Christmas Eve – again. Confused at first, Marty learns to embrace his new normal and begins to truly appreciate the sights, sounds and people of New York City that previously went unnoticed. With this gift of time, he expands his world by learning how to play a new instrument, picking up new languages and reading...every single book. But when Marty meets Chloe (Mailey), a newly out-of-work journalist having a tough day, he falls hard for her. The only problem is that when the morning of December 24 comes once again, she doesn't know who he is. As the Christmas Eves continue to repeat themselves, Marty makes it his mission to win her over and, in the process, figure out what he needs to do to finally make his way to Christmas Day — hopefully with Chloe by his side.",
+    "audienceRating": 8.0,
+    "year": 2026,
+    "thumb": "/library/metadata/255102/thumb/1797631175",
+    "art": "/library/metadata/255102/art/1797631175",
+    "duration": 5040014,
+    "originallyAvailableAt": "2026-11-14",
+    "addedAt": 1797631174,
+    "updatedAt": 1797631175,
+    "audienceRatingImage": "imdb://image.rating",
+    "primaryExtraKey": "/library/metadata/255103",
+    "Media": [
+     {
+      "id": 318106,
+      "duration": 5040014,
+      "bitrate": 2947,
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.78,
+      "audioChannels": 6,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mp4",
+      "videoFrameRate": "24p",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 390367,
+        "key": "/library/parts/390367/1797630442/file.mp4",
+        "duration": 5040014,
+        "file": "/media/redacted/file.mkv",
+        "size": 1860501036,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "The Nights Before Christmas",
+      "type": "coverPoster",
+      "url": "/library/metadata/255102/thumb/1797631175"
+     },
+     {
+      "alt": "The Nights Before Christmas",
+      "type": "background",
+      "url": "/library/metadata/255102/art/1797631175"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "12323f",
+     "topRight": "9e332f",
+     "bottomRight": "782823",
+     "bottomLeft": "631417"
+    },
+    "Genre": [
+     {
+      "tag": "Romantik"
+     },
+     {
+      "tag": "Komedie"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "United States of America"
+     },
+     {
+      "tag": "Canada"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Lucie Guest"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Russell Hainline"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Tyler Hynes"
+     },
+     {
+      "tag": "Laci J. Mailey"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "librarySectionID": 3,
+    "librarySectionTitle": "Film",
+    "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+    "ratingKey": "255095",
+    "key": "/library/metadata/255095",
+    "guid": "plex://movie/68d7210d595271a1d396b424",
+    "slug": "chor-nikal-ke-bhaga-2-2026",
+    "studio": "Maddock Films",
+    "type": "movie",
+    "title": "चोर निकल के भागा २",
+    "originalTitle": "चोर निकल के भागा २",
+    "contentRating": "R",
+    "summary": "On a cruise ship, an invaluable crown becomes the center of a dangerous game of deception as characters navigate the ultimate heist at sea.",
+    "audienceRating": 6.5,
+    "year": 2026,
+    "thumb": "/library/metadata/255095/thumb/1797625516",
+    "art": "/library/metadata/255095/art/1797625516",
+    "duration": 6770581,
+    "originallyAvailableAt": "2026-12-17",
+    "addedAt": 1797625515,
+    "updatedAt": 1797625516,
+    "audienceRatingImage": "imdb://image.rating",
+    "Media": [
+     {
+      "id": 318099,
+      "duration": 6770581,
+      "bitrate": 2948,
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.78,
+      "audioChannels": 6,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mp4",
+      "videoFrameRate": "24p",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 390360,
+        "key": "/library/parts/390360/1797624935/file.mp4",
+        "duration": 6770581,
+        "file": "/media/redacted/file.mkv",
+        "size": 2499699043,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "चोर निकल के भागा २",
+      "type": "coverPoster",
+      "url": "/library/metadata/255095/thumb/1797625516"
+     },
+     {
+      "alt": "चोर निकल के भागा २",
+      "type": "background",
+      "url": "/library/metadata/255095/art/1797625516"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "132d55",
+     "topRight": "933f3f",
+     "bottomRight": "923f44",
+     "bottomLeft": "132947"
+    },
+    "Genre": [
+     {
+      "tag": "Kriminalitet"
+     },
+     {
+      "tag": "Thriller"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "India"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Ajay Singh"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Siraj Ahmed"
+     },
+     {
+      "tag": "Aditya Suhas Jambhale"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Yami Gautam Dhar"
+     },
+     {
+      "tag": "Sunny Kaushal"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "librarySectionID": 4,
+    "librarySectionTitle": "Serier",
+    "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+    "ratingKey": "255079",
+    "key": "/library/metadata/255079/children",
+    "parentRatingKey": "255078",
+    "guid": "plex://season/68e1b19e48b3f9565423f8f1",
+    "parentGuid": "plex://show/68daf21895cc2c217fd91f05",
+    "parentSlug": "a-tale-of-two-cities-2026",
+    "parentStudio": "Federation Stories",
+    "type": "season",
+    "title": "Miniseries",
+    "parentKey": "/library/metadata/255078",
+    "parentTitle": "A Tale of Two Cities (2026)",
+    "parentSummary": "A pair of lookalikes, one a former French aristocrat and the other an alcoholic English lawyer, fall in love with the same woman amidst the turmoil of the French Revolution.",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "parentYear": 2026,
+    "thumb": "/library/metadata/255079/thumb/1797610904",
+    "art": "/library/metadata/255078/art/1797610904",
+    "parentThumb": "/library/metadata/255078/thumb/1797610904",
+    "leafCount": 4,
+    "viewedLeafCount": 0,
+    "addedAt": 1797610902,
+    "updatedAt": 1797610904,
+    "Image": [
+     {
+      "alt": "Miniseries",
+      "type": "coverPoster",
+      "url": "/library/metadata/255079/thumb/1797610904"
+     },
+     {
+      "alt": "Miniseries",
+      "type": "background",
+      "url": "/library/metadata/255078/art/1797610904"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "081f2a",
+     "topRight": "6c262a",
+     "bottomRight": "5f2528",
+     "bottomLeft": "183e4f"
+    }
+   },
+   {
+    "allowSync": true,
+    "librarySectionID": 3,
+    "librarySectionTitle": "Film",
+    "librarySectionUUID": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+    "ratingKey": "255093",
+    "key": "/library/metadata/255093",
+    "guid": "plex://movie/633321b469bd400d38f757c4",
+    "slug": "chor-nikal-ke-bhaga-2023",
+    "studio": "Maddock Films",
+    "type": "movie",
+    "title": "चोर निकल के भागा",
+    "originalTitle": "चोर निकल के भागा",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 15,
+    "summary": "A flight attendant and her business partner on a mission to steal diamonds and free themselves from the clutches of a loan shark.At 40,000 feet in the air, the heist goes horribly wrong and turns into a hostage situation.",
+    "audienceRating": 7.2,
+    "year": 2023,
+    "tagline": "The perfect couple with a perfect plan, what could go wrong? Everything.",
+    "thumb": "/library/metadata/255093/thumb/1797623621",
+    "art": "/library/metadata/255093/art/1797623621",
+    "duration": 6633557,
+    "originallyAvailableAt": "2023-03-14",
+    "addedAt": 1797623619,
+    "updatedAt": 1797623621,
+    "audienceRatingImage": "imdb://image.rating",
+    "Media": [
+     {
+      "id": 318097,
+      "duration": 6633557,
+      "bitrate": 2946,
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.78,
+      "audioChannels": 6,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mp4",
+      "videoFrameRate": "24p",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 390358,
+        "key": "/library/parts/390358/1797623112/file.mp4",
+        "duration": 6633557,
+        "file": "/media/redacted/file.mkv",
+        "size": 2447299708,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "चोर निकल के भागा",
+      "type": "coverPoster",
+      "url": "/library/metadata/255093/thumb/1797623621"
+     },
+     {
+      "alt": "चोर निकल के भागा",
+      "type": "background",
+      "url": "/library/metadata/255093/art/1797623621"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "4b1e19",
+     "topRight": "682e26",
+     "bottomRight": "20436c",
+     "bottomLeft": "2f6094"
+    },
+    "Genre": [
+     {
+      "tag": "Kriminalitet"
+     },
+     {
+      "tag": "Drama"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "India"
+     }
+    ],
+    "Director": [
+     {
+      "tag": "Ajay Singh"
+     }
+    ],
+    "Writer": [
+     {
+      "tag": "Siraj Ahmed"
+     },
+     {
+      "tag": "Raj Kumar Gupta"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Yami Gautam Dhar"
+     },
+     {
+      "tag": "Sunny Kaushal"
+     }
+    ]
+   }
+  ]
+ }
+}

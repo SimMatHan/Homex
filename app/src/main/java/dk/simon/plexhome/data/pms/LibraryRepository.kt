@@ -1,0 +1,96 @@
+package dk.simon.plexhome.data.pms
+
+import dk.simon.plexhome.PlexLog
+import dk.simon.plexhome.data.session.ServerConfig
+import dk.simon.plexhome.domain.Library
+import dk.simon.plexhome.domain.LibraryType
+import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
+import dk.simon.plexhome.domain.Season
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+
+/** Creates (and caches) a [PmsApi] bound to the currently selected server connection. */
+class PmsApiProvider(
+    private val okHttp: OkHttpClient,
+    private val json: Json,
+) {
+    private var cached: Pair<String, PmsApi>? = null
+
+    @Synchronized
+    fun forServer(server: ServerConfig): PmsApi {
+        cached?.let { (uri, api) -> if (uri == server.uri) return api }
+        val api = Retrofit.Builder()
+            .baseUrl(server.uri.trimEnd('/') + "/")
+            .client(okHttp)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(PmsApi::class.java)
+        cached = server.uri to api
+        return api
+    }
+}
+
+/** Library browsing for the home and detail screens. */
+class LibraryRepository(private val api: PmsApi) {
+
+    suspend fun continueWatching(limit: Int = 30): List<MediaItem> = try {
+        api.continueWatching(limit).mediaContainer.hubs.flatMap { it.metadata }.map { it.toMediaItem() }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        PlexLog.w("hubs/continueWatching failed, falling back to library/onDeck", e)
+        api.onDeck(limit).mediaContainer.metadata.map { it.toMediaItem() }
+    }
+
+    suspend fun recentlyAdded(limit: Int = 30): List<MediaItem> =
+        api.recentlyAdded(size = limit).mediaContainer.metadata.map { it.toMediaItem() }
+
+    /** Movie and show libraries only (music/photos are out of scope). */
+    suspend fun libraries(): List<Library> =
+        api.sections().mediaContainer.directories
+            .filter { it.hidden != 1 }
+            .map { it.toLibrary() }
+            .filter { it.type != LibraryType.OTHER }
+
+    suspend fun libraryItems(libraryId: String, start: Int = 0, size: Int = 30): Page<MediaItem> {
+        val container = api.sectionItems(libraryId, start = start, size = size).mediaContainer
+        return Page(
+            items = container.metadata.map { it.toMediaItem() },
+            start = container.offset ?: start,
+            totalSize = container.totalSize ?: container.size,
+        )
+    }
+
+    /** Full metadata; shows include the next episode to watch as [MediaItem.onDeck]. */
+    suspend fun item(ratingKey: String): MediaItem? =
+        // includeOnDeck is ignored for non-shows (verified: identical movie response).
+        api.metadata(ratingKey, includeOnDeck = 1).mediaContainer.metadata.firstOrNull()?.toMediaItem()
+
+    suspend fun seasons(showRatingKey: String): List<Season> =
+        api.children(showRatingKey).mediaContainer.metadata
+            .filter { it.type == "season" }
+            .map { it.toSeason() }
+
+    suspend fun episodes(seasonRatingKey: String): List<MediaItem> =
+        api.children(seasonRatingKey).mediaContainer.metadata
+            .filter { it.type == "episode" }
+            .map { it.toMediaItem() }
+}
+
+data class Page<T>(val items: List<T>, val start: Int, val totalSize: Int) {
+    val hasMore: Boolean get() = start + items.size < totalSize
+}
+
+/**
+ * The episode to highlight on a show page: Plex's on-deck episode if present,
+ * otherwise the first episode that has not been watched to the end.
+ */
+fun nextEpisode(show: MediaItem, episodes: List<MediaItem>): MediaItem? {
+    show.onDeck?.let { onDeck -> return episodes.firstOrNull { it.ratingKey == onDeck.ratingKey } ?: onDeck }
+    return episodes.firstOrNull { it.type == MediaType.EPISODE && (it.viewCount == 0 || it.progress != null) }
+}

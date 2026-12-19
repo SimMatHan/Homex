@@ -19,8 +19,10 @@ mdns_addr() { # $1 = service type, e.g. _adb-tls-connect._tcp
 
 serial() {
   local addr
-  addr="$(mdns_addr _adb-tls-connect._tcp)"
-  [[ -n "$addr" ]] || { echo "TV not found via mDNS. Is wireless debugging enabled on the TV?" >&2; exit 1; }
+  # Prefer a device that is already connected (mDNS adverts can stop while the TV dozes).
+  addr="$("$ADB" devices | awk 'NR > 1 && $2 == "device" && $1 ~ /:[0-9]+$/ { print $1; exit }')"
+  [[ -n "$addr" ]] || addr="$(mdns_addr _adb-tls-connect._tcp)"
+  [[ -n "$addr" ]] || { echo "TV not found. Is wireless debugging enabled on the TV?" >&2; exit 1; }
   echo "$addr"
 }
 

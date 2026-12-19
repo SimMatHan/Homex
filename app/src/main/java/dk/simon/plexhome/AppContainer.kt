@@ -9,8 +9,18 @@ import dk.simon.plexhome.data.plextv.PinLogin
 import dk.simon.plexhome.data.plextv.PlexAccountRepository
 import dk.simon.plexhome.data.plextv.PlexTvApi
 import dk.simon.plexhome.data.plextv.ServerConnectionSelector
+import coil3.ImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.crossfade
+import dk.simon.plexhome.data.pms.ImageUrls
+import dk.simon.plexhome.data.pms.LibraryRepository
+import dk.simon.plexhome.data.pms.PmsApiProvider
 import dk.simon.plexhome.data.pms.PmsProbe
+import dk.simon.plexhome.data.session.ServerConfig
 import dk.simon.plexhome.data.session.Session
+import okio.Path.Companion.toOkioPath
 import dk.simon.plexhome.data.session.SessionStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -70,7 +80,8 @@ class AppContainer(context: Context) {
         .apply {
             if (BuildConfig.DEBUG) {
                 addInterceptor(
-                    HttpLoggingInterceptor { PlexLog.d(it) }.apply {
+                    // Image requests are too chatty to log one by one.
+                    HttpLoggingInterceptor { if ("/photo/:/transcode" !in it) PlexLog.d(it) }.apply {
                         level = HttpLoggingInterceptor.Level.BASIC
                         redactHeader(PlexHeadersInterceptor.TOKEN_HEADER)
                         redactQueryParams(PlexHeadersInterceptor.TOKEN_HEADER)
@@ -90,6 +101,28 @@ class AppContainer(context: Context) {
     val accountRepository = PlexAccountRepository(plexTvApi)
     val pmsProbe = PmsProbe(okHttp, json)
     val connectionSelector = ServerConnectionSelector(pmsProbe)
+    private val pmsApiProvider = PmsApiProvider(okHttp, json)
 
     fun newPinLogin() = PinLogin(plexTvApi)
+
+    /** Repository for the currently selected server. Only call while logged in. */
+    fun libraryRepository(): LibraryRepository =
+        LibraryRepository(pmsApiProvider.forServer(requireServer()))
+
+    fun imageUrls(): ImageUrls = ImageUrls(requireServer().uri)
+
+    private fun requireServer(): ServerConfig =
+        checkNotNull(session.value?.server) { "No server selected" }
+
+    fun imageLoader(context: Context): ImageLoader = ImageLoader.Builder(context)
+        .components { add(OkHttpNetworkFetcherFactory(callFactory = { okHttp })) }
+        .crossfade(150)
+        .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.25).build() }
+        .diskCache {
+            DiskCache.Builder()
+                .directory(context.cacheDir.resolve("image_cache").toOkioPath())
+                .maxSizeBytes(150L * 1024 * 1024)
+                .build()
+        }
+        .build()
 }

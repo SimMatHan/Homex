@@ -1,0 +1,328 @@
+{
+ "MediaContainer": {
+  "size": 8,
+  "totalSize": 8,
+  "offset": 0,
+  "allowSync": false,
+  "title1": "Plex Library",
+  "Directory": [
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "8",
+    "type": "movie",
+    "title": "Biograf Film - Optaget i biografen og kan mangle undertekster",
+    "agent": "tv.plex.agents.movie",
+    "scanner": "Plex Movie",
+    "language": "da-DK",
+    "metadataAgentProviderGroupId": 1,
+    "uuid": "3678225e-541c-4d0a-af15-4319371d873c",
+    "updatedAt": 1797672099,
+    "createdAt": 1688623330,
+    "scannedAt": 1797672035,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100004462,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 60,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 42,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "1",
+    "type": "movie",
+    "title": "Danske Film",
+    "agent": "tv.plex.agents.movie",
+    "scanner": "Plex Movie",
+    "language": "da-DK",
+    "metadataAgentProviderGroupId": 1,
+    "uuid": "87a6767f-7457-4b9f-8905-31e542ce8e8f",
+    "updatedAt": 1797672101,
+    "createdAt": 1677846576,
+    "scannedAt": 1797672046,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100016999,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 70,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "3",
+    "type": "movie",
+    "title": "Film",
+    "agent": "tv.plex.agents.movie",
+    "scanner": "Plex Movie",
+    "language": "da-DK",
+    "metadataAgentProviderGroupId": 1,
+    "uuid": "dce90f38-9871-4ebe-8071-c68fbde1ddbb",
+    "updatedAt": 1797672775,
+    "createdAt": 1677921702,
+    "scannedAt": 1797672720,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100077324,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 67,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 59,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 54,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 51,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 50,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 38,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 30,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 5,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 9,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 11,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 12,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 58,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "2",
+    "type": "movie",
+    "title": "Stand Up & Show",
+    "agent": "tv.plex.agents.movie",
+    "scanner": "Plex Movie",
+    "language": "da-DK",
+    "uuid": "e316909e-3d97-44e8-bc79-3e861da2c6d1",
+    "updatedAt": 1797673481,
+    "createdAt": 1677852243,
+    "scannedAt": 1797673418,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100002992,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 35,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "7",
+    "type": "movie",
+    "title": "Tegnefilm",
+    "agent": "tv.plex.agents.movie",
+    "scanner": "Plex Movie",
+    "language": "da-DK",
+    "metadataAgentProviderGroupId": 1,
+    "uuid": "18f2c037-3e66-426f-9943-d9826776a37a",
+    "updatedAt": 1797673579,
+    "createdAt": 1678272303,
+    "scannedAt": 1797673524,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 99811429,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 71,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "6",
+    "type": "show",
+    "title": "Børne Serier",
+    "agent": "tv.plex.agents.series",
+    "scanner": "Plex TV Series",
+    "language": "da-DK",
+    "uuid": "4d6c0a09-3dfc-409d-9452-60aa31b122bf",
+    "updatedAt": 1797672099,
+    "createdAt": 1678052942,
+    "scannedAt": 1797672035,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 99997323,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 40,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "5",
+    "type": "show",
+    "title": "Julekalender",
+    "agent": "tv.plex.agents.series",
+    "scanner": "Plex TV Series",
+    "language": "da-DK",
+    "uuid": "f6d95911-2eab-477c-8870-458a5d1dc275",
+    "updatedAt": 1797672979,
+    "createdAt": 1678052901,
+    "scannedAt": 1797672919,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100100935,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 39,
+      "path": "/media/redacted"
+     }
+    ]
+   },
+   {
+    "allowSync": true,
+    "filters": true,
+    "refreshing": false,
+    "key": "4",
+    "type": "show",
+    "title": "Serier",
+    "agent": "tv.plex.agents.series",
+    "scanner": "Plex TV Series",
+    "language": "da-DK",
+    "metadataAgentProviderGroupId": 2,
+    "uuid": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+    "updatedAt": 1797673481,
+    "createdAt": 1677944358,
+    "scannedAt": 1797673411,
+    "content": true,
+    "directory": true,
+    "contentChangedAt": 100110442,
+    "hidden": 0,
+    "Location": [
+     {
+      "id": 66,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 65,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 61,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 55,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 48,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 47,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 45,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 44,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 31,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 29,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 14,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 16,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 17,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 22,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 23,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 24,
+      "path": "/media/redacted"
+     },
+     {
+      "id": 57,
+      "path": "/media/redacted"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -10,7 +10,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 
 - [x] Phase 0 – environment and "Hello TV"
 - [x] Phase 1 – Plex login and server connection
-- [ ] Phase 2 – home and detail screens
+- [x] Phase 2 – home and detail screens
 - [ ] Phase 3 – hand-off to the Plex app
 - [ ] Phase 4 – internal player
 - [ ] Phase 5 – recommendations

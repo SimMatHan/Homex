@@ -1,0 +1,469 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "Hub": [
+   {
+    "hubKey": "/library/metadata/11724,220194,250741,42255,221210,246990,221161,55905,218355,215759",
+    "key": "/hubs/continueWatching/items",
+    "title": "Continue Watching",
+    "type": "mixed",
+    "hubIdentifier": "continueWatching",
+    "context": "hub.continueWatching",
+    "size": 3,
+    "more": false,
+    "style": "hero",
+    "Metadata": [
+     {
+      "ratingKey": "11724",
+      "key": "/library/metadata/11724",
+      "parentRatingKey": "11719",
+      "grandparentRatingKey": "11687",
+      "guid": "plex://episode/5d9c0fccba2e21001f1aa16c",
+      "parentGuid": "plex://season/602e622a43c158002dd8ec4a",
+      "grandparentGuid": "plex://show/5d9c0835ffd9ef001e98f97b",
+      "grandparentSlug": "silicon-valley",
+      "type": "episode",
+      "title": "The Blood Boy",
+      "titleSort": "Blood Boy",
+      "grandparentKey": "/library/metadata/11687",
+      "parentKey": "/library/metadata/11719",
+      "librarySectionTitle": "Serier",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "Silicon Valley",
+      "parentTitle": "Sæson 4",
+      "contentRating": "TV-MA",
+      "summary": "Richard håndterer en uventet påtrængende person. Dinesh søger efter en udvej. Monica overvejer sine muligheder.",
+      "index": 5,
+      "parentIndex": 4,
+      "audienceRating": 8.0,
+      "lastViewedAt": 1797353447,
+      "includedAt": 1797353447,
+      "year": 2017,
+      "thumb": "/library/metadata/11724/thumb/1790929119",
+      "art": "/library/metadata/11687/art/1791360389",
+      "parentThumb": "/library/metadata/11719/thumb/1790929119",
+      "grandparentThumb": "/library/metadata/11687/thumb/1791360389",
+      "grandparentArt": "/library/metadata/11687/art/1791360389",
+      "grandparentTheme": "/library/metadata/11687/theme/1791360389",
+      "duration": 1662976,
+      "originallyAvailableAt": "2017-05-21",
+      "addedAt": 1495581465,
+      "updatedAt": 1790929119,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Media": [
+       {
+        "id": 153468,
+        "duration": 1662976,
+        "bitrate": 2956,
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": 1.78,
+        "audioChannels": 6,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "videoResolution": "1080",
+        "container": "mp4",
+        "videoFrameRate": "PAL",
+        "optimizedForStreaming": 0,
+        "audioProfile": "lc",
+        "has64bitOffsets": false,
+        "videoProfile": "main",
+        "hasVoiceActivity": false,
+        "Part": [
+         {
+          "id": 220917,
+          "key": "/library/parts/220917/1713490068/file.mp4",
+          "duration": 1662976,
+          "file": "/media/redacted/file.mkv",
+          "size": 614368882,
+          "audioProfile": "lc",
+          "container": "mp4",
+          "has64bitOffsets": false,
+          "optimizedForStreaming": false,
+          "videoProfile": "main",
+          "Stream": [
+           {
+            "id": 463195,
+            "streamType": 1,
+            "default": true,
+            "codec": "h264",
+            "index": 0,
+            "bitrate": 2500,
+            "bitDepth": 8,
+            "chromaLocation": "left",
+            "chromaSubsampling": "4:2:0",
+            "codedHeight": 1088,
+            "codedWidth": 1920,
+            "colorPrimaries": "bt709",
+            "colorRange": "tv",
+            "colorSpace": "bt709",
+            "colorTrc": "bt709",
+            "frameRate": 25.0,
+            "hasScalingMatrix": false,
+            "height": 1080,
+            "level": 40,
+            "profile": "main",
+            "refFrames": 4,
+            "scanType": "progressive",
+            "streamIdentifier": "1",
+            "width": 1920,
+            "displayTitle": "1080p",
+            "extendedDisplayTitle": "1080p (H.264)"
+           },
+           {
+            "id": 463196,
+            "streamType": 2,
+            "selected": true,
+            "default": true,
+            "codec": "aac",
+            "index": 1,
+            "channels": 6,
+            "bitrate": 449,
+            "language": "English",
+            "languageTag": "en",
+            "languageCode": "eng",
+            "audioChannelLayout": "5.1",
+            "profile": "lc",
+            "samplingRate": 48000,
+            "streamIdentifier": "2",
+            "displayTitle": "English (AAC 5.1)",
+            "extendedDisplayTitle": "English (AAC 5.1)"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "Image": [
+       {
+        "alt": "The Blood Boy",
+        "type": "coverPoster",
+        "url": "/library/metadata/11687/thumb/1791360389"
+       },
+       {
+        "alt": "The Blood Boy",
+        "type": "snapshot",
+        "url": "/library/metadata/11724/thumb/1790929119"
+       }
+      ],
+      "UltraBlurColors": {
+       "topLeft": "352152",
+       "topRight": "8f3b68",
+       "bottomRight": "20648a",
+       "bottomLeft": "914422"
+      },
+      "Guid": [
+       {
+        "id": "imdb://tt6267506"
+       },
+       {
+        "id": "tmdb://1306139"
+       },
+       {
+        "id": "tvdb://6056602"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 8.0,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 8.0,
+        "type": "audience"
+       }
+      ],
+      "Director": [
+       {
+        "id": 203988,
+        "filter": "director=203988",
+        "tag": "Tim Roche",
+        "tagKey": "5de4ac06d84a6c001e793f4a",
+        "thumb": "https://metadata-static.plex.tv/e/people/e0b39e12dac4078f2021fbab2530fe36.jpg"
+       }
+      ],
+      "Writer": [
+       {
+        "id": 121791,
+        "filter": "writer=121791",
+        "tag": "Adam Countee",
+        "tagKey": "5e163ed4cd0850003b768125",
+        "thumb": "https://metadata-static.plex.tv/7/people/7afb0436e21fb7e4f75402698b246535.jpg"
+       }
+      ],
+      "Role": [
+       {
+        "id": 12199,
+        "filter": "actor=12199",
+        "tag": "Thomas Middleditch",
+        "tagKey": "5d77684f61141d001fb184c6",
+        "role": "Richard Hendricks",
+        "thumb": "https://metadata-static.plex.tv/a/people/a3eda67357324db43eb4fd35a4c419d3.jpg"
+       },
+       {
+        "id": 24402,
+        "filter": "actor=24402",
+        "tag": "T.J. Miller",
+        "tagKey": "5d77683154c0f0001f302fea",
+        "role": "Erlich Bachman",
+        "thumb": "https://metadata-static.plex.tv/4/people/456f27a0a88148b6f920526e20c615c1.jpg"
+       }
+      ],
+      "Producer": [
+       {
+        "id": 949003,
+        "filter": "producer=949003",
+        "tag": "Alonzo Nevarez",
+        "tagKey": "5f3fe0901ae7100041ff735c"
+       }
+      ]
+     },
+     {
+      "ratingKey": "250741",
+      "key": "/library/metadata/250741",
+      "guid": "plex://movie/5d7769957a53e9001e6ea3b8",
+      "slug": "the-hunger-games-mockingjay-part-2-2015",
+      "studio": "Lionsgate",
+      "type": "movie",
+      "title": "The Hunger Games: Mockingjay - Part 2",
+      "titleSort": "Hunger Games: Mockingjay - Part 2",
+      "librarySectionTitle": "Film",
+      "librarySectionID": 3,
+      "librarySectionKey": "/library/sections/3",
+      "originalTitle": "The Hunger Games: Mockingjay - Part 2",
+      "contentRating": "dk/11",
+      "contentRatingAge": 14,
+      "summary": "Oprørerne er nu i åben krig med styret. Dødsensfarlige fjender og svære moralske valg venter Katniss, da hun sammen med Gale, Finnick og den psykisk ustabile Peeta drager mod den krigshærgede hovedstad for at befri landets indbyggere og likvidere den tyranniske præsident Snow.",
+      "audienceRating": 6.6,
+      "viewOffset": 320539,
+      "lastViewedAt": 1796158022,
+      "includedAt": 1796158022,
+      "year": 2015,
+      "tagline": "The fire will burn forever.",
+      "thumb": "/library/metadata/250741/thumb/1796076168",
+      "art": "/library/metadata/250741/art/1796076168",
+      "duration": 7879210,
+      "originallyAvailableAt": "2015-11-18",
+      "addedAt": 1795798778,
+      "updatedAt": 1796076168,
+      "audienceRatingImage": "imdb://image.rating",
+      "primaryExtraKey": "/library/metadata/251960",
+      "Media": [
+       {
+        "id": 313189,
+        "duration": 7879210,
+        "bitrate": 2948,
+        "width": 1920,
+        "height": 800,
+        "aspectRatio": 2.35,
+        "audioChannels": 6,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "videoResolution": "1080",
+        "container": "mp4",
+        "videoFrameRate": "PAL",
+        "optimizedForStreaming": 0,
+        "audioProfile": "lc",
+        "has64bitOffsets": false,
+        "videoProfile": "main",
+        "hasVoiceActivity": false,
+        "Part": [
+         {
+          "id": 385450,
+          "key": "/library/parts/385450/1795794815/file.mp4",
+          "duration": 7879210,
+          "file": "/media/redacted/file.mkv",
+          "size": 2909764570,
+          "audioProfile": "lc",
+          "container": "mp4",
+          "has64bitOffsets": false,
+          "optimizedForStreaming": false,
+          "videoProfile": "main"
+         }
+        ]
+       }
+      ],
+      "Image": [
+       {
+        "alt": "The Hunger Games: Mockingjay - Part 2",
+        "type": "coverPoster",
+        "url": "/library/metadata/250741/thumb/1796076168"
+       },
+       {
+        "alt": "The Hunger Games: Mockingjay - Part 2",
+        "type": "background",
+        "url": "/library/metadata/250741/art/1796076168"
+       }
+      ],
+      "UltraBlurColors": {
+       "topLeft": "0d333d",
+       "topRight": "183e50",
+       "bottomRight": "074a73",
+       "bottomLeft": "0b3c48"
+      },
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Eventyr"
+       }
+      ],
+      "Country": [
+       {
+        "tag": "Germany"
+       },
+       {
+        "tag": "United States of America"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Francis Lawrence"
+       }
+      ],
+      "Writer": [
+       {
+        "tag": "Suzanne Collins"
+       },
+       {
+        "tag": "Danny Strong"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jennifer Lawrence"
+       },
+       {
+        "tag": "Josh Hutcherson"
+       }
+      ]
+     },
+     {
+      "ratingKey": "42255",
+      "key": "/library/metadata/42255",
+      "parentRatingKey": "42243",
+      "grandparentRatingKey": "42229",
+      "guid": "plex://episode/5d9c0c4b1cae62001f75bbbd",
+      "parentGuid": "plex://season/602e5b12d88d7e002c6a56dd",
+      "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+      "grandparentSlug": "sex-and-the-city",
+      "studio": "Darren Star Productions",
+      "type": "episode",
+      "title": "La Douleur Exquise!",
+      "titleSort": "Douleur Exquise!",
+      "grandparentKey": "/library/metadata/42229",
+      "parentKey": "/library/metadata/42243",
+      "librarySectionTitle": "Serier",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "Sex & the City",
+      "parentTitle": "Sæson 2",
+      "originalTitle": "Sex and the City",
+      "contentRating": "TV-MA",
+      "summary": "Carrie og mr Bigs forhold tager en ny drejning, da mr Big pludselig skal rejse. Miranda ser en ny fyr, der gerne vil beskues, mens de har sex. Charlotte får et nyt fodbekendtskab, og Samantha tager veninderne med på S&M-restaurant.",
+      "index": 12,
+      "parentIndex": 2,
+      "audienceRating": 6.7,
+      "viewOffset": 1479000,
+      "lastViewedAt": 1795709460,
+      "includedAt": 1795709460,
+      "year": 1999,
+      "thumb": "/library/metadata/42255/thumb/1790929021",
+      "art": "/library/metadata/42229/art/1458736976",
+      "parentThumb": "/library/metadata/42243/thumb/1790929021",
+      "grandparentThumb": "/library/metadata/42229/thumb/1458736976",
+      "grandparentArt": "/library/metadata/42229/art/1458736976",
+      "grandparentTheme": "/library/metadata/42229/theme/1458736976",
+      "duration": 1693995,
+      "originallyAvailableAt": "1999-08-22",
+      "addedAt": 1458736976,
+      "updatedAt": 1790929021,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Media": [
+       {
+        "id": 116997,
+        "duration": 1693995,
+        "bitrate": 2450,
+        "width": 720,
+        "height": 576,
+        "aspectRatio": 1.33,
+        "audioChannels": 2,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "videoResolution": "576",
+        "container": "mp4",
+        "videoFrameRate": "PAL",
+        "optimizedForStreaming": 0,
+        "audioProfile": "lc",
+        "has64bitOffsets": false,
+        "videoProfile": "main",
+        "hasVoiceActivity": false,
+        "Part": [
+         {
+          "id": 161270,
+          "key": "/library/parts/161270/1458736976/file.mp4",
+          "duration": 1693995,
+          "file": "/media/redacted/file.mkv",
+          "size": 518716696,
+          "audioProfile": "lc",
+          "container": "mp4",
+          "has64bitOffsets": false,
+          "optimizedForStreaming": false,
+          "videoProfile": "main"
+         }
+        ]
+       }
+      ],
+      "Image": [
+       {
+        "alt": "La Douleur Exquise!",
+        "type": "coverPoster",
+        "url": "/library/metadata/42229/thumb/1458736976"
+       },
+       {
+        "alt": "La Douleur Exquise!",
+        "type": "snapshot",
+        "url": "/library/metadata/42255/thumb/1790929021"
+       }
+      ],
+      "UltraBlurColors": {
+       "topLeft": "4c1a27",
+       "topRight": "a22b40",
+       "bottomRight": "9d323f",
+       "bottomLeft": "943e3f"
+      },
+      "Director": [
+       {
+        "tag": "Allison Anders"
+       }
+      ],
+      "Writer": [
+       {
+        "tag": "Michael Patrick King"
+       },
+       {
+        "tag": "Ollie Levy"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Sarah Jessica Parker"
+       },
+       {
+        "tag": "Kim Cattrall"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

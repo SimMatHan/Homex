@@ -1,0 +1,307 @@
+{
+ "MediaContainer": {
+  "size": 7,
+  "totalSize": 6,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/library/metadata/42229/art/1790929019",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "42229",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Sex & the City",
+  "parentYear": 1998,
+  "summary": "Denne komedieserie giver et nyt og morsomt blik på sex- og dating-livet i New York City. Darren Star (Beverly Hills 90210 og Melrose Place) har skabt serien baseret på Candace Bushnells bestseller af samme navn. Sarah Jessica Parker har hovedrollen som skribenten Carrie Bradshaw, som bruger sine førstehåndserfaringer i New Yorks single-miljø som inspiration til sin avisklumme \"Sex and the City\".",
+  "theme": "/library/metadata/42229/theme/1790929019",
+  "thumb": "/library/metadata/42229/thumb/1790929019",
+  "title1": "Serier",
+  "title2": "Sex & the City",
+  "viewGroup": "season",
+  "viewMode": 65593,
+  "Directory": [
+   {
+    "leafCount": 94,
+    "thumb": "/library/metadata/42229/thumb/1790929019",
+    "viewedLeafCount": 22,
+    "key": "/library/metadata/42229/allLeaves",
+    "title": "All episodes"
+   }
+  ],
+  "Metadata": [
+   {
+    "ratingKey": "42230",
+    "key": "/library/metadata/42230/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b10d88d7e002c6a56d5",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 1",
+    "titleSort": "Seson 1",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "Sexklummeskribenten Carrie Bradshaw beder veninderne Miranda, Charlotte og Samantha om gode råd om kærligheden og sexlivet i New York City.",
+    "index": 1,
+    "parentIndex": 1,
+    "viewCount": 12,
+    "skipCount": 1,
+    "lastViewedAt": 1793525559,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42230/thumb/1790929020",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 12,
+    "viewedLeafCount": 12,
+    "addedAt": 1458736913,
+    "updatedAt": 1790929020,
+    "Image": [
+     {
+      "alt": "Sæson 1",
+      "type": "coverPoster",
+      "url": "/library/metadata/42230/thumb/1790929020"
+     },
+     {
+      "alt": "Sæson 1",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "4b1e1a",
+     "topRight": "893524",
+     "bottomRight": "a32e28",
+     "bottomLeft": "973e22"
+    }
+   },
+   {
+    "ratingKey": "42243",
+    "key": "/library/metadata/42243/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b12d88d7e002c6a56dd",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 2",
+    "titleSort": "Seson 2",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "Carrie begins dating again in the wake of her break-up with Mr. Big while Samantha, Charlotte and Miranda continue to provide fodder for her column.",
+    "index": 2,
+    "parentIndex": 1,
+    "viewCount": 12,
+    "lastViewedAt": 1795954253,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42243/thumb/1790929021",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 18,
+    "viewedLeafCount": 10,
+    "addedAt": 1458736914,
+    "updatedAt": 1790929021,
+    "Image": [
+     {
+      "alt": "Sæson 2",
+      "type": "coverPoster",
+      "url": "/library/metadata/42243/thumb/1790929021"
+     },
+     {
+      "alt": "Sæson 2",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "530d2f",
+     "topRight": "1c465e",
+     "bottomRight": "046393",
+     "bottomLeft": "0a436d"
+    }
+   },
+   {
+    "ratingKey": "42262",
+    "key": "/library/metadata/42262/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b13d88d7e002c6a56e4",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 3",
+    "titleSort": "Seson 3",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42262/thumb/1790929023",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 18,
+    "viewedLeafCount": 0,
+    "addedAt": 1458736804,
+    "updatedAt": 1790929023,
+    "Image": [
+     {
+      "alt": "Sæson 3",
+      "type": "coverPoster",
+      "url": "/library/metadata/42262/thumb/1790929023"
+     },
+     {
+      "alt": "Sæson 3",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "560d20",
+     "topRight": "2b040d",
+     "bottomRight": "70222f",
+     "bottomLeft": "2a6966"
+    }
+   },
+   {
+    "ratingKey": "42281",
+    "key": "/library/metadata/42281/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b15d88d7e002c6a56ed",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 4",
+    "titleSort": "Seson 4",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42281/thumb/1790929024",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 18,
+    "viewedLeafCount": 0,
+    "addedAt": 1458736790,
+    "updatedAt": 1790929024,
+    "Image": [
+     {
+      "alt": "Sæson 4",
+      "type": "coverPoster",
+      "url": "/library/metadata/42281/thumb/1790929024"
+     },
+     {
+      "alt": "Sæson 4",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "4e1a1d",
+     "topRight": "8b393e",
+     "bottomRight": "3f3b37",
+     "bottomLeft": "240f2f"
+    }
+   },
+   {
+    "ratingKey": "42300",
+    "key": "/library/metadata/42300/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b16d88d7e002c6a56f4",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 5",
+    "titleSort": "Seson 5",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42300/thumb/1790929025",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 8,
+    "viewedLeafCount": 0,
+    "addedAt": 1458736968,
+    "updatedAt": 1790929025,
+    "Image": [
+     {
+      "alt": "Sæson 5",
+      "type": "coverPoster",
+      "url": "/library/metadata/42300/thumb/1790929025"
+     },
+     {
+      "alt": "Sæson 5",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "3c040f",
+     "topRight": "150403",
+     "bottomRight": "a31003",
+     "bottomLeft": "87211b"
+    }
+   },
+   {
+    "ratingKey": "42309",
+    "key": "/library/metadata/42309/children",
+    "parentRatingKey": "42229",
+    "guid": "plex://season/602e5b17d88d7e002c6a56fd",
+    "parentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "parentSlug": "sex-and-the-city",
+    "parentStudio": "Darren Star Productions",
+    "type": "season",
+    "title": "Sæson 6",
+    "titleSort": "Seson 6",
+    "parentKey": "/library/metadata/42229",
+    "parentTitle": "Sex & the City",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "thumb": "/library/metadata/42309/thumb/1790929026",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42229/thumb/1790929019",
+    "parentTheme": "/library/metadata/42229/theme/1790929019",
+    "leafCount": 20,
+    "viewedLeafCount": 0,
+    "addedAt": 1458736918,
+    "updatedAt": 1790929026,
+    "Image": [
+     {
+      "alt": "Sæson 6",
+      "type": "coverPoster",
+      "url": "/library/metadata/42309/thumb/1790929026"
+     },
+     {
+      "alt": "Sæson 6",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "4c1c1d",
+     "topRight": "92403b",
+     "bottomRight": "7a4527",
+     "bottomLeft": "090d10"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "MediaContainer": {
+  "size": 4,
+  "totalSize": 5684,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "thumb": "/:/resources/show.png",
+  "title1": "Serier",
+  "title2": "All Shows",
+  "viewGroup": "show",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "255078",
+    "key": "/library/metadata/255078/children",
+    "guid": "plex://show/68daf21895cc2c217fd91f05",
+    "slug": "a-tale-of-two-cities-2026",
+    "studio": "Federation Stories",
+    "type": "show",
+    "title": "A Tale of Two Cities (2026)",
+    "titleSort": "Tale of Two Cities (2026)",
+    "contentRating": "TV-MA",
+    "summary": "A pair of lookalikes, one a former French aristocrat and the other an alcoholic English lawyer, fall in love with the same woman amidst the turmoil of the French Revolution.",
+    "index": 1,
+    "audienceRating": 7.1,
+    "year": 2026,
+    "thumb": "/library/metadata/255078/thumb/1797610904",
+    "art": "/library/metadata/255078/art/1797610904",
+    "duration": 3120000,
+    "originallyAvailableAt": "2026-09-06",
+    "leafCount": 4,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1797610902,
+    "updatedAt": 1797610904,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/255081",
+    "Image": [
+     {
+      "alt": "A Tale of Two Cities (2026)",
+      "type": "coverPoster",
+      "url": "/library/metadata/255078/thumb/1797610904"
+     },
+     {
+      "alt": "A Tale of Two Cities (2026)",
+      "type": "background",
+      "url": "/library/metadata/255078/art/1797610904"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "0f2e3a",
+     "topRight": "6f272c",
+     "bottomRight": "4d1f1a",
+     "bottomLeft": "163a49"
+    },
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Historie "
+     }
+    ],
+    "Country": [
+     {
+      "tag": "United States of America"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "François Civil"
+     },
+     {
+      "tag": "Mirren Mack"
+     }
+    ]
+   },
+   {
+    "ratingKey": "255067",
+    "key": "/library/metadata/255067/children",
+    "guid": "plex://show/6aedc6d979317eb0aa1c22f6",
+    "slug": "oobah-scams-for-a-better-tomorrow",
+    "studio": "A24",
+    "type": "show",
+    "title": "Oobah: Scams for a Better Tomorrow",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 14,
+    "summary": "Oobah Butler sets his sights on the world’s biggest industries and most powerful institutions. To infiltrate the worlds of wine, wellness, royalty, and more, Oobah hatches elaborate and increasingly audacious schemes by gaming online reviews, assuming made-up personas, and launching fake companies with entirely bogus backstories.",
+    "index": 1,
+    "audienceRating": 6.2,
+    "year": 2026,
+    "thumb": "/library/metadata/255067/thumb/1797602105",
+    "art": "/library/metadata/255067/art/1797602105",
+    "duration": 1800000,
+    "originallyAvailableAt": "2026-11-22",
+    "leafCount": 4,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1797602103,
+    "updatedAt": 1797602105,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/255071",
+    "Image": [
+     {
+      "alt": "Oobah: Scams for a Better Tomorrow",
+      "type": "coverPoster",
+      "url": "/library/metadata/255067/thumb/1797602105"
+     },
+     {
+      "alt": "Oobah: Scams for a Better Tomorrow",
+      "type": "background",
+      "url": "/library/metadata/255067/art/1797602105"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "0e1514",
+     "topRight": "040404",
+     "bottomRight": "030403",
+     "bottomLeft": "192223"
+    },
+    "Genre": [
+     {
+      "tag": "Komedie"
+     },
+     {
+      "tag": "Documentary"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "United States of America"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Oobah Butler"
+     }
+    ]
+   },
+   {
+    "ratingKey": "254853",
+    "key": "/library/metadata/254853/children",
+    "guid": "plex://show/69ee04bbebc5e0acf1688466",
+    "slug": "sonra-gozler-gorur",
+    "studio": "Ay Yapım",
+    "type": "show",
+    "title": "Sonra Gözler Görür",
+    "titleSort": "Sonra Gozler Gorur",
+    "contentRating": "TV-MA",
+    "summary": "When a murder lands on a fearless journalist's desk, a sleepy small town's tangled bonds and buried secrets come undone, one devastating truth at a time.",
+    "index": 1,
+    "audienceRating": 6.0,
+    "year": 2026,
+    "thumb": "/library/metadata/254853/thumb/1797652392",
+    "art": "/library/metadata/254853/art/1797652392",
+    "duration": 3000000,
+    "originallyAvailableAt": "2026-12-17",
+    "leafCount": 8,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1797573730,
+    "updatedAt": 1797652392,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Image": [
+     {
+      "alt": "Sonra Gözler Görür",
+      "type": "coverPoster",
+      "url": "/library/metadata/254853/thumb/1797652392"
+     },
+     {
+      "alt": "Sonra Gözler Görür",
+      "type": "background",
+      "url": "/library/metadata/254853/art/1797652392"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "45240c",
+     "topRight": "76431c",
+     "bottomRight": "805024",
+     "bottomLeft": "136e54"
+    },
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "Turkey"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Şevval Sam"
+     },
+     {
+      "tag": "Okan Yalabık"
+     }
+    ]
+   },
+   {
+    "ratingKey": "254821",
+    "key": "/library/metadata/254821/children",
+    "guid": "plex://show/68094bfa45fb3bf4ec4fc29c",
+    "slug": "unaccustomed-earth",
+    "studio": "John Wells Productions",
+    "type": "show",
+    "title": "Unaccustomed Earth",
+    "contentRating": "TV-MA",
+    "summary": "Da helbredsproblemer tvinger en mor og hendes familie tilbage til USA, konfronterer hun fortrængte følelser, der skaber røre i det indisk-amerikanske miljø.",
+    "index": 1,
+    "audienceRating": 5.8,
+    "year": 2026,
+    "thumb": "/library/metadata/254821/thumb/1797652391",
+    "art": "/library/metadata/254821/art/1797652391",
+    "duration": 2700000,
+    "originallyAvailableAt": "2026-12-17",
+    "leafCount": 8,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1797537104,
+    "updatedAt": 1797652391,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/254824",
+    "Image": [
+     {
+      "alt": "Unaccustomed Earth",
+      "type": "coverPoster",
+      "url": "/library/metadata/254821/thumb/1797652391"
+     },
+     {
+      "alt": "Unaccustomed Earth",
+      "type": "background",
+      "url": "/library/metadata/254821/art/1797652391"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "332f09",
+     "topRight": "63351e",
+     "bottomRight": "675f1e",
+     "bottomLeft": "666018"
+    },
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Familie"
+     }
+    ],
+    "Country": [
+     {
+      "tag": "United States of America"
+     }
+    ],
+    "Role": [
+     {
+      "tag": "Freida Pinto"
+     },
+     {
+      "tag": "Siddharth"
+     }
+    ]
+   }
+  ]
+ }
+}

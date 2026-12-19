@@ -4,7 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import android.widget.Toast
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
@@ -13,6 +16,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -20,6 +25,12 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import dk.simon.plexhome.AppContainer
+import dk.simon.plexhome.PlexLog
+import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
+import dk.simon.plexhome.ui.detail.DetailScreen
+import dk.simon.plexhome.ui.detail.DetailViewModel
+import dk.simon.plexhome.ui.home.HomeViewModel
 import dk.simon.plexhome.ui.debug.DebugScreen
 import dk.simon.plexhome.ui.debug.DebugViewModel
 import dk.simon.plexhome.ui.home.HomeScreen
@@ -34,6 +45,8 @@ private object Routes {
     const val MANUAL_SETUP = "manual-setup"
     const val HOME = "home"
     const val DEBUG = "debug"
+    const val DETAIL = "detail/{ratingKey}?season={season}"
+    fun detail(ratingKey: String, season: Int?) = "detail/$ratingKey" + (season?.let { "?season=$it" } ?: "")
     val loggedOutRoutes = setOf(LOGIN, MANUAL_SETUP)
 }
 
@@ -89,10 +102,45 @@ fun AppNavigation(container: AppContainer) {
         composable(Routes.HOME) {
             val server = session?.server
             if (server != null) {
+                val vm: HomeViewModel = viewModel(
+                    factory = viewModelFactory { initializer { HomeViewModel(container.libraryRepository()) } },
+                )
                 HomeScreen(
-                    server = server,
+                    viewModel = vm,
+                    imageUrls = remember(server.uri) { container.imageUrls() },
+                    serverName = server.name,
+                    onOpenItem = { item -> nav.navigate(detailRouteFor(item)) },
                     onOpenDebug = { nav.navigate(Routes.DEBUG) },
                     onLogout = { container.appScope.launch { container.sessionStore.clear() } },
+                )
+            }
+        }
+        composable(
+            Routes.DETAIL,
+            arguments = listOf(
+                navArgument("ratingKey") { type = NavType.StringType },
+                navArgument("season") { type = NavType.IntType; defaultValue = -1 },
+            ),
+        ) { entry ->
+            val server = session?.server
+            val ratingKey = entry.arguments?.getString("ratingKey")
+            if (server != null && ratingKey != null) {
+                val season = entry.arguments?.getInt("season")?.takeIf { it >= 0 }
+                val vm: DetailViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer { DetailViewModel(ratingKey, season, container.libraryRepository()) }
+                    },
+                )
+                val context = LocalContext.current
+                DetailScreen(
+                    viewModel = vm,
+                    imageUrls = remember(server.uri) { container.imageUrls() },
+                    // Playback hand-off arrives in phase 3.
+                    onPlay = { item, fromStart ->
+                        PlexLog.i("Play requested: ${item.type} ${item.ratingKey} fromStart=$fromStart")
+                        Toast.makeText(context, "Afspilning kommer i Fase 3", Toast.LENGTH_SHORT).show()
+                    },
+                    onBack = { nav.popBackStack() },
                 )
             }
         }
@@ -105,6 +153,13 @@ fun AppNavigation(container: AppContainer) {
             DebugScreen(vm, onBack = { nav.popBackStack() })
         }
     }
+}
+
+/** Episodes and seasons open their show, scrolled to the right season. */
+private fun detailRouteFor(item: MediaItem): String = when (item.type) {
+    MediaType.EPISODE, MediaType.SEASON ->
+        item.showRatingKey?.let { Routes.detail(it, item.seasonNumber) } ?: Routes.detail(item.ratingKey, null)
+    else -> Routes.detail(item.ratingKey, null)
 }
 
 private fun NavHostController.resetTo(route: String) {

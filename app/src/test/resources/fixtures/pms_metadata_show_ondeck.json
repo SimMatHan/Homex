@@ -1,0 +1,377 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "42229",
+    "key": "/library/metadata/42229/children",
+    "guid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "slug": "sex-and-the-city",
+    "studio": "Darren Star Productions",
+    "type": "show",
+    "title": "Sex & the City",
+    "librarySectionTitle": "Serier",
+    "librarySectionID": 4,
+    "librarySectionKey": "/library/sections/4",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "contentRatingAge": 16,
+    "summary": "Denne komedieserie giver et nyt og morsomt blik på sex- og dating-livet i New York City. Darren Star (Beverly Hills 90210 og Melrose Place) har skabt serien baseret på Candace Bushnells bestseller af samme navn. Sarah Jessica Parker har hovedrollen som skribenten Carrie Bradshaw, som bruger sine førstehåndserfaringer i New Yorks single-miljø som inspiration til sin avisklumme \"Sex and the City\".",
+    "index": 1,
+    "audienceRating": 7.3,
+    "viewCount": 24,
+    "skipCount": 1,
+    "lastViewedAt": 1795954253,
+    "year": 1998,
+    "tagline": "The next best thing to being there.",
+    "thumb": "/library/metadata/42229/thumb/1790929019",
+    "art": "/library/metadata/42229/art/1790929019",
+    "theme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1800000,
+    "originallyAvailableAt": "1998-05-06",
+    "leafCount": 94,
+    "viewedLeafCount": 22,
+    "childCount": 6,
+    "addedAt": 1458736790,
+    "updatedAt": 1790929019,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/75488",
+    "Image": [
+     {
+      "alt": "Sex & the City",
+      "type": "coverPoster",
+      "url": "/library/metadata/42229/thumb/1790929019"
+     },
+     {
+      "alt": "Sex & the City",
+      "type": "background",
+      "url": "/library/metadata/42229/art/1790929019"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "0d0202",
+     "topRight": "0f0202",
+     "bottomRight": "070d0e",
+     "bottomLeft": "040c03"
+    },
+    "Genre": [
+     {
+      "id": 6,
+      "filter": "genre=6",
+      "tag": "Komedie"
+     },
+     {
+      "id": 5,
+      "filter": "genre=5",
+      "tag": "Drama"
+     },
+     {
+      "id": 221,
+      "filter": "genre=221",
+      "tag": "Romantik"
+     }
+    ],
+    "Country": [
+     {
+      "id": 2451,
+      "filter": "country=2451",
+      "tag": "United States of America"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt0159206"
+     },
+     {
+      "id": "tmdb://105"
+     },
+     {
+      "id": "tvdb://76648"
+     }
+    ],
+    "Rating": [
+     {
+      "image": "imdb://image.rating",
+      "value": 7.4,
+      "type": "audience"
+     },
+     {
+      "image": "rottentomatoes://image.rating.ripe",
+      "value": 7.0,
+      "type": "critic"
+     }
+    ],
+    "Role": [
+     {
+      "id": 29875,
+      "filter": "actor=29875",
+      "tag": "Sarah Jessica Parker",
+      "tagKey": "5d7768255af944001f1f63ce",
+      "role": "Carrie Bradshaw",
+      "thumb": "https://metadata-static.plex.tv/2/people/28d7e748d8762eb0e1ee9e972a57b6c8.jpg"
+     },
+     {
+      "id": 53058,
+      "filter": "actor=53058",
+      "tag": "Kim Cattrall",
+      "tagKey": "5d77682654c0f0001f301d69",
+      "role": "Samantha Jones",
+      "thumb": "https://metadata-static.plex.tv/2/people/26b8dd1c5b63bdfe000728708e2577d0.jpg"
+     }
+    ],
+    "CommonSenseMedia": [
+     {
+      "id": 730513,
+      "oneLiner": "Smart, sassy, sexy -- and for mature viewers only.",
+      "AgeRating": [
+       {
+        "type": "official",
+        "rating": 4,
+        "age": 16
+       }
+      ]
+     }
+    ],
+    "Location": [
+     {
+      "path": "/media/redacted"
+     }
+    ],
+    "OnDeck": {
+     "Metadata": {
+      "ratingKey": "42255",
+      "key": "/library/metadata/42255",
+      "parentRatingKey": "42243",
+      "grandparentRatingKey": "42229",
+      "guid": "plex://episode/5d9c0c4b1cae62001f75bbbd",
+      "parentGuid": "plex://season/602e5b12d88d7e002c6a56dd",
+      "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+      "grandparentSlug": "sex-and-the-city",
+      "type": "episode",
+      "title": "La Douleur Exquise!",
+      "titleSort": "Douleur Exquise!",
+      "grandparentKey": "/library/metadata/42229",
+      "parentKey": "/library/metadata/42243",
+      "librarySectionTitle": "Serier",
+      "librarySectionID": 4,
+      "librarySectionKey": "/library/sections/4",
+      "grandparentTitle": "Sex & the City",
+      "parentTitle": "Sæson 2",
+      "originalTitle": "Sex and the City",
+      "contentRating": "TV-MA",
+      "summary": "Carrie og mr Bigs forhold tager en ny drejning, da mr Big pludselig skal rejse. Miranda ser en ny fyr, der gerne vil beskues, mens de har sex. Charlotte får et nyt fodbekendtskab, og Samantha tager veninderne med på S&M-restaurant.",
+      "index": 12,
+      "parentIndex": 2,
+      "audienceRating": 6.7,
+      "viewOffset": 1479000,
+      "lastViewedAt": 1795709460,
+      "year": 1999,
+      "thumb": "/library/metadata/42255/thumb/1790929021",
+      "art": "/library/metadata/42229/art/1790929019",
+      "parentThumb": "/library/metadata/42243/thumb/1790929021",
+      "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+      "grandparentArt": "/library/metadata/42229/art/1790929019",
+      "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+      "duration": 1693995,
+      "originallyAvailableAt": "1999-08-22",
+      "addedAt": 1458736976,
+      "updatedAt": 1790929021,
+      "audienceRatingImage": "themoviedb://image.rating",
+      "Media": [
+       {
+        "id": 116997,
+        "duration": 1693995,
+        "bitrate": 2450,
+        "width": 720,
+        "height": 576,
+        "aspectRatio": 1.33,
+        "audioChannels": 2,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "videoResolution": "576",
+        "container": "mp4",
+        "videoFrameRate": "PAL",
+        "optimizedForStreaming": 0,
+        "audioProfile": "lc",
+        "has64bitOffsets": false,
+        "videoProfile": "main",
+        "hasVoiceActivity": false,
+        "Part": [
+         {
+          "id": 161270,
+          "key": "/library/parts/161270/1458736976/file.mp4",
+          "duration": 1693995,
+          "file": "/media/redacted/file.mkv",
+          "size": 518716696,
+          "audioProfile": "lc",
+          "container": "mp4",
+          "has64bitOffsets": false,
+          "optimizedForStreaming": false,
+          "videoProfile": "main",
+          "Stream": [
+           {
+            "id": 338709,
+            "streamType": 1,
+            "default": true,
+            "codec": "h264",
+            "index": 0,
+            "bitrate": 2317,
+            "anamorphic": true,
+            "bitDepth": 8,
+            "chromaLocation": "left",
+            "chromaSubsampling": "4:2:0",
+            "codedHeight": 576,
+            "codedWidth": 720,
+            "colorPrimaries": "bt470bg",
+            "colorRange": "tv",
+            "colorSpace": "smpte170m",
+            "colorTrc": "bt709",
+            "frameRate": 25.0,
+            "hasScalingMatrix": false,
+            "height": 576,
+            "level": 40,
+            "pixelAspectRatio": "16:15",
+            "profile": "main",
+            "refFrames": 5,
+            "scanType": "progressive",
+            "streamIdentifier": "1",
+            "width": 720,
+            "displayTitle": "480p",
+            "extendedDisplayTitle": "480p (H.264)"
+           },
+           {
+            "id": 338710,
+            "streamType": 2,
+            "selected": true,
+            "default": true,
+            "codec": "aac",
+            "index": 1,
+            "channels": 2,
+            "bitrate": 128,
+            "language": "English",
+            "languageTag": "en",
+            "languageCode": "eng",
+            "audioChannelLayout": "stereo",
+            "profile": "lc",
+            "samplingRate": 48000,
+            "streamIdentifier": "2",
+            "displayTitle": "English (AAC Stereo)",
+            "extendedDisplayTitle": "English (AAC Stereo)"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "Image": [
+       {
+        "alt": "La Douleur Exquise!",
+        "type": "coverPoster",
+        "url": "/library/metadata/42229/thumb/1790929019"
+       },
+       {
+        "alt": "La Douleur Exquise!",
+        "type": "snapshot",
+        "url": "/library/metadata/42255/thumb/1790929021"
+       }
+      ],
+      "UltraBlurColors": {
+       "topLeft": "4c1a27",
+       "topRight": "a22b40",
+       "bottomRight": "9d323f",
+       "bottomLeft": "943e3f"
+      },
+      "Guid": [
+       {
+        "id": "imdb://tt0698645"
+       },
+       {
+        "id": "tmdb://1011321"
+       },
+       {
+        "id": "tvdb://205771"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 7.8,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.7,
+        "type": "audience"
+       }
+      ],
+      "Director": [
+       {
+        "id": 135582,
+        "filter": "director=135582",
+        "tag": "Allison Anders",
+        "tagKey": "5d7768256f4521001ea9898c",
+        "thumb": "https://metadata-static.plex.tv/d/people/d33e1181305ab72fb9f51dc687bd399b.jpg"
+       }
+      ],
+      "Writer": [
+       {
+        "id": 136465,
+        "filter": "writer=136465",
+        "tag": "Michael Patrick King",
+        "tagKey": "5d77682e5af944001f1f86d8",
+        "thumb": "https://metadata-static.plex.tv/4/people/4e2fd598ccdd0f07a1746a8b41913b87.jpg"
+       },
+       {
+        "id": 962104,
+        "filter": "writer=962104",
+        "tag": "Ollie Levy",
+        "tagKey": "5f3faafe04a865004095313e"
+       }
+      ],
+      "Role": [
+       {
+        "id": 29875,
+        "filter": "actor=29875",
+        "tag": "Sarah Jessica Parker",
+        "tagKey": "5d7768255af944001f1f63ce",
+        "role": "Carrie Bradshaw",
+        "thumb": "https://metadata-static.plex.tv/2/people/28d7e748d8762eb0e1ee9e972a57b6c8.jpg"
+       },
+       {
+        "id": 53058,
+        "filter": "actor=53058",
+        "tag": "Kim Cattrall",
+        "tagKey": "5d77682654c0f0001f301d69",
+        "role": "Samantha Jones",
+        "thumb": "https://metadata-static.plex.tv/2/people/26b8dd1c5b63bdfe000728708e2577d0.jpg"
+       }
+      ],
+      "Producer": [
+       {
+        "id": 962095,
+        "filter": "producer=962095",
+        "tag": "Jenny Bicks",
+        "tagKey": "5d776836f59e580021898c21"
+       },
+       {
+        "id": 782841,
+        "filter": "producer=782841",
+        "tag": "Antonia Ellis",
+        "tagKey": "5dcd42baf6c44a00201a231b"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
