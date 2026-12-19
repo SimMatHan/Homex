@@ -1,0 +1,24 @@
+# Gradle / build output
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local machine config and secrets (sdk.dir, ANTHROPIC_API_KEY, Plex tokens) – never commit
+local.properties
+*.env
+secrets.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Signing
+*.jks
+*.keystore
+
+# Logs
+*.log

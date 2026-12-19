@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plex Home</string>
+    <string name="hello_title">Plex Home 👋</string>
+    <string name="hello_subtitle">Brug D-pad\'en til at flytte fokus mellem knapperne</string>
+    <string name="hello_button_primary">Test fokus</string>
+    <string name="hello_button_secondary">Og her</string>
+    <string name="hello_click_count">Tryk registreret: %1$d</string>
+</resources>
