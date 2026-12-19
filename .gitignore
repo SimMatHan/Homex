@@ -22,3 +22,6 @@ secrets.properties
 
 # Logs
 *.log
+
+# Local dev secrets (Plex token for recording fixtures)
+.dev/

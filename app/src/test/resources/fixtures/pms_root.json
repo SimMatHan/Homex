@@ -1,0 +1,15 @@
+{
+  "MediaContainer": {
+    "size": 25,
+    "apiVersion": "1.2.2",
+    "friendlyName": "Friends Server",
+    "machineIdentifier": "0123456789abcdef0123456789abcdef01234567",
+    "version": "1.43.3.10896-cb3ebc72d",
+    "platform": "Windows",
+    "platformVersion": "10.0 (Build 19045)",
+    "myPlex": true,
+    "multiuser": true,
+    "transcoderVideo": true,
+    "allowSync": true
+  }
+}

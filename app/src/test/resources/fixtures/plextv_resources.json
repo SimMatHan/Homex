@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Friends Server",
+    "product": "Plex Media Server",
+    "productVersion": "1.43.0.0000-abcdef123",
+    "platform": "Windows",
+    "platformVersion": "10.0 (Build 26100)",
+    "device": "PC",
+    "clientIdentifier": "0123456789abcdef0123456789abcdef01234567",
+    "provides": "server",
+    "ownerId": 87654321,
+    "sourceTitle": "friend_user",
+    "publicAddress": "203.0.113.10",
+    "accessToken": "FAKE_SERVER_TOKEN",
+    "searchEnabled": true,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "lastSeenAt": "2026-12-19T09:00:00Z",
+    "owned": false,
+    "home": false,
+    "synced": false,
+    "relay": true,
+    "presence": true,
+    "httpsRequired": false,
+    "publicAddressMatches": false,
+    "dnsRebindingProtection": false,
+    "natLoopbackSupported": true,
+    "connections": [
+      {
+        "protocol": "https",
+        "address": "192.168.1.20",
+        "port": 32400,
+        "uri": "https://192-168-1-20.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "203.0.113.10",
+        "port": 46637,
+        "uri": "https://203-0-113-10.0123456789abcdef0123456789abcdef.plex.direct:46637",
+        "local": false,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "198.51.100.7",
+        "port": 8443,
+        "uri": "https://198-51-100-7.0123456789abcdef0123456789abcdef.plex.direct:8443",
+        "local": false,
+        "relay": true,
+        "IPv6": false
+      }
+    ]
+  }
+]

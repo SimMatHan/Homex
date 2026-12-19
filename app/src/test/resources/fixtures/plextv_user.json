@@ -1,0 +1,34 @@
+{
+  "id": 12345678,
+  "uuid": "abcdef0123456789",
+  "username": "plexhome_user",
+  "title": "plexhome_user",
+  "friendlyName": "Example User",
+  "email": "user@example.com",
+  "thumb": "https://plex.tv/users/abcdef0123456789/avatar",
+  "authToken": "FAKE_ACCOUNT_TOKEN",
+  "locale": null,
+  "country": "DK",
+  "confirmed": true,
+  "home": false,
+  "guest": false,
+  "restricted": false,
+  "protected": false,
+  "homeAdmin": false,
+  "subscription": {
+    "active": false,
+    "subscribedAt": null,
+    "status": "Inactive",
+    "paymentService": null,
+    "plan": null,
+    "features": []
+  },
+  "roles": [],
+  "entitlements": [],
+  "services": [],
+  "profile": {
+    "autoSelectAudio": true,
+    "defaultAudioLanguage": "da",
+    "defaultSubtitleLanguage": "da"
+  }
+}

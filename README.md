@@ -9,7 +9,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 ## Status
 
 - [x] Phase 0 – environment and "Hello TV"
-- [ ] Phase 1 – Plex login and server connection
+- [x] Phase 1 – Plex login and server connection
 - [ ] Phase 2 – home and detail screens
 - [ ] Phase 3 – hand-off to the Plex app
 - [ ] Phase 4 – internal player
@@ -80,3 +80,10 @@ adb logcat -s PlexHome
 
 - `tools/make_banner.swift` regenerates the 320×180 dp launcher banner:
   `swift tools/make_banner.swift app/src/main/res/drawable-xhdpi/banner.png`
+
+## Recording fixtures
+
+API code is written against recorded responses in `app/src/test/resources/fixtures/`, anonymised
+before commit (no tokens, IPs, machine ids, names or e-mails). For recording, a dev login token lives in
+`.dev/token` (git-ignored). Create one by POSTing to `https://plex.tv/api/v2/pins`, linking the code on
+plex.tv/link and polling `GET /api/v2/pins/{id}` until `authToken` is set.
