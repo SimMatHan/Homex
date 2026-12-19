@@ -37,10 +37,11 @@ import dk.simon.plexhome.ui.debug.HandoffTestViewModel
 import dk.simon.plexhome.ui.settings.SettingsScreen
 import dk.simon.plexhome.ui.shell.MainScaffold
 import dk.simon.plexhome.ui.shell.MainTab
+import dk.simon.plexhome.data.pms.BrowseRepository
+import dk.simon.plexhome.ui.browse.BrowseScreen
 import dk.simon.plexhome.ui.browse.BrowseViewModel
 import dk.simon.plexhome.ui.browse.SearchScreen
 import dk.simon.plexhome.ui.browse.SearchViewModel
-import dk.simon.plexhome.ui.home.BrowseLayout
 import dk.simon.plexhome.domain.LibraryType
 import dk.simon.plexhome.ui.player.PlayerScreen
 import dk.simon.plexhome.ui.player.PlayerViewModel
@@ -161,20 +162,11 @@ fun AppNavigation(container: AppContainer) {
                             val type = if (tab == MainTab.MOVIES) LibraryType.MOVIE else LibraryType.SHOW
                             val vm: BrowseViewModel = viewModel(
                                 key = "browse-$type",
-                                factory = viewModelFactory { initializer { BrowseViewModel(container.libraryRepository(), type) } },
+                                factory = viewModelFactory {
+                                    initializer { BrowseViewModel(container.libraryRepository(), BrowseRepository(container.pmsApi()), type) }
+                                },
                             )
-                            val state by vm.state.collectAsStateWithLifecycle()
-                            Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
-                                BrowseLayout(
-                                    rows = state.rows,
-                                    featured = state.featured,
-                                    imageUrls = imageUrls,
-                                    restoreTarget = vm.lastFocused,
-                                    onRememberFocus = { vm.lastFocused = it },
-                                    onOpenItem = openItem,
-                                    onPlay = play,
-                                )
-                            }
+                            BrowseScreen(vm, imageUrls, openItem)
                         }
                         MainTab.SEARCH -> {
                             val vm: SearchViewModel = viewModel(

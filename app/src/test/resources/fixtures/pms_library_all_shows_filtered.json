@@ -1,0 +1,115 @@
+{
+ "MediaContainer": {
+  "size": 5,
+  "totalSize": 6017,
+  "offset": 0,
+  "allowSync": false,
+  "identifier": "com.plexapp.plugins.library",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "220725",
+    "key": "/library/metadata/220725/children",
+    "guid": "plex://show/6682f332abbadae2185d745a",
+    "slug": "east-of-eden-2026",
+    "studio": "Fifth Season",
+    "type": "show",
+    "title": "Øst for paradis",
+    "titleSort": "0st for paradis",
+    "librarySectionTitle": "Serier",
+    "librarySectionID": 4,
+    "librarySectionKey": "/library/sections/4",
+    "originalTitle": "East of Eden (2026)",
+    "contentRating": "TV-MA",
+    "index": 1,
+    "audienceRating": 7.9,
+    "year": 2026,
+    "tagline": "You are what you choose.",
+    "thumb": "/library/metadata/220725/thumb/1792980012",
+    "art": "/library/metadata/220725/art/1792980012",
+    "duration": 3600000,
+    "originallyAvailableAt": "2026-10-01",
+    "leafCount": 7,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1791021725,
+    "updatedAt": 1792980012,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "primaryExtraKey": "/library/metadata/220735",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ]
+   },
+   {
+    "ratingKey": "220226",
+    "key": "/library/metadata/220226/children",
+    "guid": "plex://show/69610c8fdcc84156a0cc7d7e",
+    "slug": "4-blocks-zero",
+    "studio": "HBO Max",
+    "type": "show",
+    "title": "4 Blocks Zero",
+    "librarySectionTitle": "Serier",
+    "librarySectionID": 4,
+    "librarySectionKey": "/library/sections/4",
+    "contentRating": "TV-MA",
+    "index": 1,
+    "audienceRating": 5.7,
+    "year": 2026,
+    "thumb": "/library/metadata/220226/thumb/1794972617",
+    "art": "/library/metadata/220226/art/1794972617",
+    "duration": 3000000,
+    "originallyAvailableAt": "2026-09-25",
+    "leafCount": 8,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1790538277,
+    "updatedAt": 1794972617,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Drama"
+     },
+     {
+      "tag": "Kriminalitet"
+     }
+    ]
+   },
+   {
+    "ratingKey": "218621",
+    "key": "/library/metadata/218621/children",
+    "guid": "plex://show/699d8f6afa283bed972e70d2",
+    "slug": "9-11-days-that-shocked-the-world",
+    "studio": "BriteSpark Films",
+    "type": "show",
+    "title": "9/11: Days that Shocked the World",
+    "librarySectionTitle": "Serier",
+    "librarySectionID": 4,
+    "librarySectionKey": "/library/sections/4",
+    "index": 1,
+    "audienceRating": 6.5,
+    "year": 2026,
+    "thumb": "/library/metadata/218621/thumb/1790045394",
+    "art": "/library/metadata/218621/art/1790045394",
+    "duration": 2820000,
+    "originallyAvailableAt": "2026-09-02",
+    "leafCount": 2,
+    "viewedLeafCount": 0,
+    "childCount": 1,
+    "addedAt": 1789194550,
+    "updatedAt": 1790045394,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Genre": [
+     {
+      "tag": "Documentary"
+     }
+    ]
+   }
+  ]
+ }
+}

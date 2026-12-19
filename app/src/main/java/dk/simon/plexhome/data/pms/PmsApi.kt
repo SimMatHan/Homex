@@ -63,6 +63,19 @@ interface PmsApi {
     @GET("library/all")
     suspend fun itemsByGuid(@Query("guid") guid: String): MediaContainerResponse
 
+    /** All libraries of one type (1 = movie, 2 = show) with Plex filters; ~5 s unfiltered on a 19k library. */
+    @GET("library/all")
+    suspend fun allItems(
+        @Query("type") type: Int,
+        @QueryMap filters: Map<String, String>,
+        @Header(CONTAINER_START) start: Int = 0,
+        @Header(CONTAINER_SIZE) size: Int = 60,
+    ): MediaContainerResponse
+
+    /** Genres used in a library; keys are global tag ids and can be OR-combined: genre=606,1036913. */
+    @GET("library/sections/{sectionId}/genre")
+    suspend fun sectionGenres(@Path("sectionId") sectionId: String): MediaContainerResponse
+
     /** Server-wide search; results grouped in hubs by type (movie, show, episode, …). */
     @GET("hubs/search")
     suspend fun search(@Query("query") query: String, @Query("limit") limit: Int = 5): MediaContainerResponse

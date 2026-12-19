@@ -33,7 +33,31 @@ object Genres {
         "talk show" to "talk",
         "biografi" to "biography",
         "tv film" to "tv movie",
+        "action og eventyr" to "action",
+        "action/eventyr" to "action",
+        "comedia" to "comedy",
+        "sæbe" to "soap",
+        "snakke" to "talk",
+        "nyhed" to "news",
+        "krig & politik" to "war",
     )
+
+    /** Danish labels for the filter menu; unknown genres keep their own (trimmed) name. */
+    private val danishLabels: Map<String, String> = mapOf(
+        "action" to "Action", "adventure" to "Eventyr", "animation" to "Animation", "comedy" to "Komedie",
+        "crime" to "Krimi", "documentary" to "Dokumentar", "drama" to "Drama", "family" to "Familie",
+        "fantasy" to "Fantasy", "horror" to "Gyser", "history" to "Historie", "kids" to "Børn",
+        "music" to "Musik", "mystery" to "Mysterium", "reality" to "Reality", "romance" to "Romantik",
+        "scifi" to "Sci-fi", "thriller" to "Thriller", "war" to "Krig", "western" to "Western",
+        "sport" to "Sport", "biography" to "Biografi", "talk" to "Talkshow", "soap" to "Sæbeopera",
+        "news" to "Nyheder", "game show" to "Gameshow", "tv movie" to "TV-film", "short" to "Kortfilm",
+        "suspense" to "Spænding", "travel" to "Rejser", "food" to "Mad", "indie" to "Indie",
+        "mini-series" to "Miniserie", "martial arts" to "Kampsport", "home and garden" to "Hus og have",
+        "awards show" to "Prisuddeling", "film-noir" to "Film noir", "podcast" to "Podcast",
+    )
+
+    fun danishLabel(canonical: String, fallback: String): String =
+        danishLabels[canonical] ?: fallback.trim().replaceFirstChar { it.uppercase() }
 
     fun canonical(tag: String): String {
         val key = tag.trim().lowercase()

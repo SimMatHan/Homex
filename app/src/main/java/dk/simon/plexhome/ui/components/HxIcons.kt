@@ -41,6 +41,14 @@ object HxIcons {
         moveTo(15.5f, 15.5f); lineTo(20.5f, 20.5f)
     }
 
+    val ChevronDown = icon("chevron-down") {
+        moveTo(6f, 9f); lineTo(12f, 15f); lineTo(18f, 9f)
+    }
+
+    val Check = icon("check") {
+        moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 7f)
+    }
+
     val Movie = icon("movie") {
         moveTo(4f, 6f); lineTo(20f, 6f); lineTo(20f, 19f); lineTo(4f, 19f); close()
         moveTo(4f, 10f); lineTo(20f, 10f)

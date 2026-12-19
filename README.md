@@ -18,6 +18,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 5 – recommendations (5a rule-based; 5b Claude API postponed)
 - [x] Phase 6 – Google TV Watch Next (experimental: published, but not shown for a sideloaded app)
 - [x] UI overhaul: Homex brand, side menu, billboard, Top 10 row, new detail page, search
+- [x] Film/Serier: search, filters and sorting over the whole library (paged grid)
 - [ ] Phase 7 – polish
 
 ## Toolchain (macOS, no Android Studio)
@@ -105,6 +106,7 @@ Measured with `tools/jank.sh` (scripted D-pad navigation, `dumpsys gfxinfo`):
 | Homex redesign (billboard, menu, Top 10) as first built | 37 % | 61 ms |
 | … filled instead of stroked Top 10 numbers | 32 % | 53 ms |
 | … smaller backdrop, no hero cross-fade while scrolling | 22 % | 44 ms |
+| Film tab: scrolling 14 rows down the poster grid (incl. loading page 2) | 9 % | 31 ms |
 
 Lessons: always test release builds on the TV; avoid full-screen overdraw (stacked full-screen
 gradients over artwork) and offscreen masks over scrolling lists.
@@ -190,3 +192,27 @@ Rule-based, from the user's own history, no external services (`recommend/`):
   announced the legacy API loses support in 2H 2027; its successor (Engage SDK) requires
   allow-listing by Google. The code stays in place and is harmless; the rest of the app is
   unaffected.
+
+## Film and Serier – search, filters, sorting
+
+The two tabs are browse pages: a filter bar on top and a 7-column poster grid that loads 60 titles
+at a time as you scroll (`BrowseRepository`, `BrowseViewModel`, `BrowseScreen`).
+
+| Control | Plex parameter (verified with curl) |
+|---|---|
+| Search ("Søg i film") | `title=<substring>` (debounced 400 ms) |
+| Bibliotek | `library/sections/{id}/all`; "Alle biblioteker" uses `library/all?type=1\|2` |
+| Genre | `genre=<key>[,<key>…]` – comma = OR; Danish/English duplicates ("Adventure"/"Eventyr") are merged |
+| Årti | `decade=1990` |
+| Sortér | `sort=addedAt:desc`, `year:desc`, `titleSort`, `audienceRating:desc` |
+| Kun usete | `unwatched=1` |
+
+The default library is the biggest one: `library/all` without filters takes ~5 s on this server,
+a single section or any filter is well under a second.
+
+On Google TV the keyboard opens as soon as a text field gets focus, so the search pill is a plain
+button while you move around with the D-pad; OK turns it into a text field.
+
+**Back** works like in the streaming apps: it first undoes the page's own state (search text,
+filters, an open choice panel), then moves focus to the side menu, then goes to "Hjem"; only Back
+on the "Hjem" menu item leaves the app.

@@ -1,0 +1,339 @@
+{
+ "MediaContainer": {
+  "size": 53,
+  "totalSize": 53,
+  "offset": 0,
+  "allowSync": false,
+  "art": "/:/resources/show-fanart.jpg",
+  "content": "secondary",
+  "identifier": "com.plexapp.plugins.library",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "nocache": true,
+  "thumb": "/:/resources/show.png",
+  "title1": "Serier",
+  "title2": "By Genre",
+  "viewGroup": "secondary",
+  "viewMode": 65592,
+  "Directory": [
+   {
+    "fastKey": "/library/sections/4/all?genre=606",
+    "key": "606",
+    "title": "Action",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036913",
+    "key": "1036913",
+    "title": "Action og eventyr",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=203325",
+    "key": "203325",
+    "title": "Action/Eventyr",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=787",
+    "key": "787",
+    "title": "Adventure",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1660",
+    "key": "1660",
+    "title": "Animation",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=35780",
+    "key": "35780",
+    "title": "Anime",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=394908",
+    "key": "394908",
+    "title": "Awards Show",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=187",
+    "key": "187",
+    "title": "Biography",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1037055",
+    "key": "1037055",
+    "title": "Børn",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=3991",
+    "key": "3991",
+    "title": "Children",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=522672",
+    "key": "522672",
+    "title": "Comedia",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=186",
+    "key": "186",
+    "title": "Documentary",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=5",
+    "key": "5",
+    "title": "Drama",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036192",
+    "key": "1036192",
+    "title": "Eventyr",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=123",
+    "key": "123",
+    "title": "Familie",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=788",
+    "key": "788",
+    "title": "Fantasy",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=275962",
+    "key": "275962",
+    "title": "Food",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=220141",
+    "key": "220141",
+    "title": "Game Show",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1424",
+    "key": "1424",
+    "title": "Gyser",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=199",
+    "key": "199",
+    "title": "Historie ",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=159073",
+    "key": "159073",
+    "title": "Home and Garden",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=6244",
+    "key": "6244",
+    "title": "Indie",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=6",
+    "key": "6",
+    "title": "Komedie",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=55",
+    "key": "55",
+    "title": "Krig",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036910",
+    "key": "1036910",
+    "title": "Krig & Politik",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=159",
+    "key": "159",
+    "title": "Kriminalitet",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=40833",
+    "key": "40833",
+    "title": "Martial Arts",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=191628",
+    "key": "191628",
+    "title": "Mini-Series",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1026",
+    "key": "1026",
+    "title": "Musical",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=188",
+    "key": "188",
+    "title": "Musik",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1425",
+    "key": "1425",
+    "title": "Mysterium",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=14622",
+    "key": "14622",
+    "title": "News",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036764",
+    "key": "1036764",
+    "title": "Nyhed",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=436558",
+    "key": "436558",
+    "title": "Podcast",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=2620",
+    "key": "2620",
+    "title": "Reality",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=522673",
+    "key": "522673",
+    "title": "Romance",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=221",
+    "key": "221",
+    "title": "Romantik",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1038643",
+    "key": "1038643",
+    "title": "Sæbe",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=529",
+    "key": "529",
+    "title": "Sci-fi",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=192992",
+    "key": "192992",
+    "title": "Sci-Fi & Fantasy",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036909",
+    "key": "1036909",
+    "title": "Sci-fi og Fantasy",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1661",
+    "key": "1661",
+    "title": "Short",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036974",
+    "key": "1036974",
+    "title": "Snakke",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=246128",
+    "key": "246128",
+    "title": "Soap",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=2934",
+    "key": "2934",
+    "title": "Sport",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=17373",
+    "key": "17373",
+    "title": "Suspense",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=239998",
+    "key": "239998",
+    "title": "Talk",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=12064",
+    "key": "12064",
+    "title": "Talk Show",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=106",
+    "key": "106",
+    "title": "Thriller",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=22520",
+    "key": "22520",
+    "title": "Travel",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=1036912",
+    "key": "1036912",
+    "title": "Virkelighed ",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=195652",
+    "key": "195652",
+    "title": "War & Politics",
+    "type": "genre"
+   },
+   {
+    "fastKey": "/library/sections/4/all?genre=5588",
+    "key": "5588",
+    "title": "Western",
+    "type": "genre"
+   }
+  ]
+ }
+}

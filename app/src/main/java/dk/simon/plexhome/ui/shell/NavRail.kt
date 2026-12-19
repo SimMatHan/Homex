@@ -67,10 +67,11 @@ fun NavRail(
     selected: MainTab,
     onSelect: (MainTab) -> Unit,
     modifier: Modifier = Modifier,
+    selectedRequester: FocusRequester = remember { FocusRequester() },
+    onFocusedChange: (Boolean) -> Unit = {},
 ) {
     var expanded by remember { mutableStateOf(false) }
     val width by animateDpAsState(if (expanded) RailExpandedWidth else RailCollapsedWidth, tween(180), label = "rail")
-    val selectedRequester = remember { FocusRequester() }
     // Entering the menu always lands on the current tab (not on whichever item is nearest).
     LaunchedEffect(expanded) { if (expanded) selectedRequester.tryRequestFocus() }
 
@@ -85,7 +86,10 @@ fun NavRail(
                     Brush.horizontalGradient(listOf(Homex.Background.copy(alpha = 0.85f), Color.Transparent))
                 },
             )
-            .onFocusChanged { expanded = it.hasFocus },
+            .onFocusChanged {
+                expanded = it.hasFocus
+                onFocusedChange(it.hasFocus)
+            },
     ) {
         Column(
             Modifier

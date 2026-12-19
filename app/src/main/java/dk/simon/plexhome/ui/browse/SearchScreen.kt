@@ -1,5 +1,6 @@
 package dk.simon.plexhome.ui.browse
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,6 +106,11 @@ fun SearchScreen(viewModel: SearchViewModel, imageUrls: ImageUrls, onOpenItem: (
     val state by viewModel.state.collectAsStateWithLifecycle()
     val fieldFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { fieldFocus.tryRequestFocus() }
+    // Back undoes the search before it leaves the page.
+    BackHandler(enabled = viewModel.query.text.isNotEmpty()) {
+        viewModel.query.edit { replace(0, length, "") }
+        fieldFocus.tryRequestFocus()
+    }
 
     Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
         Column(Modifier.fillMaxSize().padding(start = ContentStart, top = 48.dp, end = 64.dp)) {
