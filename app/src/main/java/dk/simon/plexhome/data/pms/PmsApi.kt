@@ -4,6 +4,7 @@ import dk.simon.plexhome.data.model.MediaContainerResponse
 import okhttp3.ResponseBody
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.QueryMap
@@ -115,6 +116,13 @@ interface PmsApi {
         @Query("key") ratingKey: String,
         @Query("identifier") identifier: String = LIBRARY_IDENTIFIER,
     ): ResponseBody
+
+    /**
+     * Hides an item from "Fortsæt med at se" (Plex keeps the watch state). The path is the one the
+     * Plex app itself uses (found in its bundle); PUT as in Plex Web.
+     */
+    @PUT("actions/removeFromContinueWatching")
+    suspend fun removeFromContinueWatching(@Query("ratingKey") ratingKey: String): ResponseBody
 
     @GET("video/:/transcode/universal/stop")
     suspend fun stopTranscode(@Query("session") session: String): ResponseBody

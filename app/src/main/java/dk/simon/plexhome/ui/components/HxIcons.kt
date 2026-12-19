@@ -45,6 +45,18 @@ object HxIcons {
         moveTo(6f, 9f); lineTo(12f, 15f); lineTo(18f, 9f)
     }
 
+    val Close = icon("close") {
+        moveTo(6f, 6f); lineTo(18f, 18f)
+        moveTo(18f, 6f); lineTo(6f, 18f)
+    }
+
+    /** Circle with a minus: "Fjern fra …". */
+    val Remove = icon("remove") {
+        moveTo(12f, 3f)
+        arcTo(9f, 9f, 0f, true, true, 11.99f, 3f)
+        moveTo(8f, 12f); lineTo(16f, 12f)
+    }
+
     val Check = icon("check") {
         moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 7f)
     }

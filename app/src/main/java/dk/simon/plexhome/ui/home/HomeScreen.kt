@@ -54,6 +54,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import dk.simon.plexhome.data.pms.ImageUrls
 import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.ui.components.ArtworkBackdrop
 import dk.simon.plexhome.ui.components.HeroText
 import dk.simon.plexhome.ui.components.HxButton
@@ -99,17 +100,55 @@ fun HomeScreen(
             HomeError(error, onRetry = viewModel::retry, onOpenSettings = onOpenSettings)
             return@Surface
         }
-        BrowseLayout(
-            rows = state.rows,
-            featured = state.featured,
-            imageUrls = imageUrls,
-            restoreTarget = viewModel.lastFocused,
-            onRememberFocus = { viewModel.lastFocused = it },
-            onOpenItem = onOpenItem,
-            onPlay = onPlay,
-        )
+        var actionsFor by remember { mutableStateOf<MediaItem?>(null) }
+        val continueRow = remember { FocusRequester() }
+        var refocusContinue by remember { mutableIntStateOf(0) }
+        // After the menu closes, focus goes back to the "Fortsæt med at se" row (the card that was
+        // removed is gone, so the row's focus restorer picks its neighbour).
+        LaunchedEffect(refocusContinue) {
+            if (refocusContinue == 0) return@LaunchedEffect
+            repeat(10) {
+                delay(32)
+                if (continueRow.tryRequestFocus()) return@LaunchedEffect
+            }
+        }
+        Box(Modifier.fillMaxSize()) {
+            BrowseLayout(
+                rows = state.rows,
+                featured = state.featured,
+                imageUrls = imageUrls,
+                restoreTarget = viewModel.lastFocused,
+                onRememberFocus = { viewModel.lastFocused = it },
+                onOpenItem = onOpenItem,
+                onPlay = onPlay,
+                continueActions = ContinueRowActions(onLongPress = { actionsFor = it }, rowRequester = continueRow),
+            )
+            NoticeToast(
+                state.notice,
+                onShown = viewModel::clearNotice,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 36.dp),
+            )
+            actionsFor?.let { item ->
+                ItemActionsDialog(
+                    item = item,
+                    actions = listOf(
+                        ItemAction("Fortsæt afspilning", HxIcons.Play) { onPlay(item) },
+                        ItemAction("Fjern fra Fortsæt med at se", HxIcons.Remove) { viewModel.removeFromContinueWatching(item) },
+                        ItemAction("Markér som set", HxIcons.Check) { viewModel.markWatched(item) },
+                        ItemAction(if (item.type == MediaType.EPISODE) "Gå til serien" else "Mere info", HxIcons.Info) { onOpenItem(item) },
+                    ),
+                    onDismiss = {
+                        actionsFor = null
+                        refocusContinue++
+                    },
+                )
+            }
+        }
     }
 }
+
+/** Long-press support for the "Fortsæt med at se" row. */
+class ContinueRowActions(val onLongPress: (MediaItem) -> Unit, val rowRequester: FocusRequester)
 
 /**
  * Netflix/Viaplay-style page: full-bleed artwork, a billboard with buttons on top, rows below.
@@ -125,6 +164,7 @@ fun BrowseLayout(
     onRememberFocus: (FocusTarget?) -> Unit,
     onOpenItem: (MediaItem) -> Unit,
     onPlay: (MediaItem) -> Unit,
+    continueActions: ContinueRowActions? = null,
 ) {
     var focusedCard by remember { mutableStateOf<MediaItem?>(null) }
     var focusedRowId by remember { mutableStateOf(restoreTarget?.rowId) }
@@ -198,6 +238,7 @@ fun BrowseLayout(
                     focusedRowId = null
                     onRememberFocus(null)
                 },
+                continueActions = continueActions,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -271,6 +312,7 @@ fun RowsList(
     onFocusItem: (rowId: String, item: MediaItem) -> Unit,
     onFocusLeftRows: () -> Unit,
     modifier: Modifier = Modifier,
+    continueActions: ContinueRowActions? = null,
 ) {
     // Coming back from a detail page: focus the card that had focus before.
     val requester = remember { FocusRequester() }
@@ -325,6 +367,7 @@ fun RowsList(
                             },
                             focusKey = restoreTarget?.takeIf { it.rowId == row.id }?.ratingKey,
                             requester = requester,
+                            continueActions = continueActions.takeIf { row.kind == RowKind.CONTINUE_WATCHING },
                         )
                     }
                 }
@@ -341,6 +384,7 @@ private fun RowBody(
     onFocusItem: (MediaItem) -> Unit,
     focusKey: String?,
     requester: FocusRequester,
+    continueActions: ContinueRowActions? = null,
 ) {
     val landscape = row.kind == RowKind.CONTINUE_WATCHING
     // Small left padding lets the first card zoom without being clipped.
@@ -405,13 +449,16 @@ private fun RowBody(
             val startIndex = focusKey?.let { key -> content.items.indexOfFirst { it.ratingKey == key } }?.coerceAtLeast(0) ?: 0
             LazyRow(
                 state = rememberLazyListState(initialFirstVisibleItemIndex = startIndex),
-                modifier = Modifier.focusRestorer(),
+                modifier = (continueActions?.let { Modifier.focusRequester(it.rowRequester) } ?: Modifier).focusRestorer(),
                 contentPadding = rowPadding,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 itemsIndexed(content.items, key = { _, it -> it.ratingKey }) { _, item ->
                     if (landscape) {
-                        LandscapeCard(item, imageUrls.landscape(item.landscapePath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
+                        LandscapeCard(
+                            item, imageUrls.landscape(item.landscapePath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey),
+                            onLongClick = continueActions?.let { actions -> { actions.onLongPress(item) } },
+                        )
                     } else {
                         PosterCard(item, imageUrls.poster(item.posterPath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
                     }
@@ -483,6 +530,16 @@ private fun RowHeader(row: HomeRow, modifier: Modifier = Modifier) {
             Text(row.title, style = RowTitleStyle)
             Spacer(Modifier.width(12.dp))
             HxBadge("PERSONLIGT", highlight = true)
+        }
+        row.kind == RowKind.CONTINUE_WATCHING -> Row(modifier, verticalAlignment = Alignment.Bottom) {
+            Text(row.title, style = RowTitleStyle)
+            Spacer(Modifier.width(14.dp))
+            Text(
+                "Hold OK nede for flere valg",
+                style = MaterialTheme.typography.labelMedium,
+                color = Homex.TextTertiary,
+                modifier = Modifier.padding(bottom = 3.dp),
+            )
         }
         else -> Text(row.title, style = RowTitleStyle, modifier = modifier)
     }

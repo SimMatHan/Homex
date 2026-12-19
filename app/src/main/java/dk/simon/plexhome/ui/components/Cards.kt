@@ -104,10 +104,12 @@ private fun MediaCard(
     onClick: () -> Unit,
     onFocused: () -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
     overlay: @Composable () -> Unit = {},
 ) {
     Card(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
             .width(width)
             .aspectRatio(aspectRatio)
@@ -241,6 +243,8 @@ fun LandscapeCard(
     onClick: () -> Unit,
     onFocused: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Long press on OK: more actions ("Fjern fra Fortsæt med at se", …). */
+    onLongClick: (() -> Unit)? = null,
 ) {
     Column(Modifier.width(LandscapeWidth)) {
         MediaCard(
@@ -251,6 +255,7 @@ fun LandscapeCard(
             onClick = onClick,
             onFocused = onFocused,
             modifier = modifier,
+            onLongClick = onLongClick,
             overlay = {
                 Box(Modifier.fillMaxSize()) {
                     Box(

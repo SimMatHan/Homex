@@ -232,6 +232,19 @@ A dry run against the server (Dec 2026) found 25–48 unwatched titles per servi
 is full. The best-rated lists are cached for a week, the popular-now lists for a day, matches
 for 30 days (misses 7 days).
 
+## Long press on "Fortsæt med at se"
+
+Holding OK on a card in "Fortsæt med at se" opens a menu: *Fortsæt afspilning*, *Fjern fra
+Fortsæt med at se*, *Markér som set*, *Gå til serien / Mere info*, *Annuller*.
+
+- **Fjern** calls `PUT /actions/removeFromContinueWatching?ratingKey=…`. The path is the one the
+  Plex app itself uses (found in its JS bundle); the method is PUT as in Plex Web. A request
+  with a non-existent id returns 404 just like an unknown route, so the call could not be
+  verified without removing a real title. The card disappears at once and comes back with a
+  message if the server refuses. Plex keeps the watch progress.
+- **Markér som set** uses the verified `:/scrobble`; for an episode the next one then appears.
+- Google TV's own "Continue watching" row is updated as well.
+
 ## Google TV "Continue watching" (phase 6, experimental)
 
 - In-progress titles (>1 min, <90 %) are published with the legacy Watch Next API

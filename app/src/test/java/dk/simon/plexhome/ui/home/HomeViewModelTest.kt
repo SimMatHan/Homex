@@ -57,6 +57,13 @@ class HomeViewModelTest {
         override suspend fun allItems(type: Int, filters: Map<String, String>, start: Int, size: Int) = error("unused")
         override suspend fun sectionGenres(sectionId: String) = error("unused")
         override suspend fun related(ratingKey: String, count: Int) = error("unused")
+        val removed = mutableListOf<String>()
+        var refuseRemove = false
+        override suspend fun removeFromContinueWatching(ratingKey: String): okhttp3.ResponseBody {
+            if (refuseRemove) throw IOException("HTTP 404")
+            removed += ratingKey
+            return okhttp3.ResponseBody.EMPTY
+        }
         override suspend fun stopTranscode(session: String) = error("unused")
         override suspend fun children(ratingKey: String) = error("unused")
     }
@@ -101,5 +108,40 @@ class HomeViewModelTest {
         advanceUntilIdle()
         assertNull(vm.state.value.error)
         assertEquals(11, vm.state.value.rows.size)
+    }
+
+    @Test
+    fun `removing from continue watching hides the card and syncs Google TV`() = runTest(dispatcher) {
+        val api = FakeApi(this@HomeViewModelTest)
+        val synced = mutableListOf<List<String>>()
+        val vm = HomeViewModel(LibraryRepository(api), onContinueWatching = { items -> synced += items.map { it.ratingKey } })
+        advanceUntilIdle()
+        val row = vm.state.value.rows.first { it.kind == RowKind.CONTINUE_WATCHING }
+        val target = (row.content as RowContent.Loaded).items.first()
+
+        vm.removeFromContinueWatching(target)
+        // Gone at once, before the server has answered.
+        val now = (vm.state.value.rows.first { it.kind == RowKind.CONTINUE_WATCHING }.content as RowContent.Loaded).items
+        assertTrue(now.none { it.ratingKey == target.ratingKey })
+        advanceUntilIdle()
+
+        assertEquals(listOf(target.ratingKey), api.removed)
+        assertTrue(synced.last().none { it == target.ratingKey })
+        assertTrue(vm.state.value.notice!!.contains("fjernet"))
+    }
+
+    @Test
+    fun `a refused removal puts the card back and says so`() = runTest(dispatcher) {
+        val api = FakeApi(this@HomeViewModelTest).apply { refuseRemove = true }
+        val vm = HomeViewModel(LibraryRepository(api))
+        advanceUntilIdle()
+        val before = (vm.state.value.rows.first { it.kind == RowKind.CONTINUE_WATCHING }.content as RowContent.Loaded).items
+
+        vm.removeFromContinueWatching(before.first())
+        advanceUntilIdle()
+
+        val after = (vm.state.value.rows.first { it.kind == RowKind.CONTINUE_WATCHING }.content as RowContent.Loaded).items
+        assertEquals(before, after)
+        assertTrue(vm.state.value.notice!!.startsWith("Kunne ikke"))
     }
 }

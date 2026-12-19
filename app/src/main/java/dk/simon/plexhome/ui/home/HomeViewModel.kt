@@ -50,6 +50,8 @@ data class HomeUiState(
     val rows: List<HomeRow> = emptyList(),
     /** Set when nothing at all could be loaded (server offline, token revoked, …). */
     val error: String? = null,
+    /** Short confirmation or error shown for a few seconds ("… er fjernet fra Fortsæt med at se"). */
+    val notice: String? = null,
 ) {
     /**
      * Billboard titles: the best recommendations with artwork, else what's in progress, else new.
@@ -108,15 +110,60 @@ class HomeViewModel(
         viewModelScope.launch { refreshContinueWatching() }
     }
 
+    /**
+     * Long-press action: hides [item] from "Fortsæt med at se". The card disappears at once and
+     * comes back if the server refuses.
+     */
+    fun removeFromContinueWatching(item: MediaItem) {
+        val before = continueItems() ?: return
+        setContinueItems(before.filterNot { it.ratingKey == item.ratingKey })
+        viewModelScope.launch {
+            val ok = runCatchingNonCancel { repository.removeFromContinueWatching(item.ratingKey) } != null
+            if (ok) {
+                onContinueWatching(continueItems().orEmpty())
+                notify("${item.title} er fjernet fra Fortsæt med at se")
+            } else {
+                setContinueItems(before)
+                notify("Kunne ikke fjerne ${item.title}. Prøv igen.")
+            }
+        }
+    }
+
+    /** Long-press action: marks [item] as watched; for an episode the next one takes its place. */
+    fun markWatched(item: MediaItem) {
+        val before = continueItems() ?: return
+        setContinueItems(before.filterNot { it.ratingKey == item.ratingKey })
+        viewModelScope.launch {
+            val ok = runCatchingNonCancel { repository.markWatched(item.ratingKey) } != null
+            if (ok) {
+                notify("${item.episodeLabel?.let { "$it af " } ?: ""}${item.title} er markeret som set")
+                refreshContinueWatching()
+            } else {
+                setContinueItems(before)
+                notify("Kunne ikke markere ${item.title} som set. Prøv igen.")
+            }
+        }
+    }
+
+    fun clearNotice() = _state.update { it.copy(notice = null) }
+
+    private fun notify(message: String) = _state.update { it.copy(notice = message) }
+
+    private fun continueItems(): List<MediaItem>? =
+        (_state.value.rows.firstOrNull { it.id == CONTINUE_ID }?.content as? RowContent.Loaded)?.items
+
+    /** Replaces the row's cards; an empty row disappears, a restored row comes back first. */
+    private fun setContinueItems(items: List<MediaItem>) = _state.update { state ->
+        val others = state.rows.filterNot { it.id == CONTINUE_ID }
+        val row = HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loaded(items))
+        state.copy(rows = if (items.isEmpty()) others else listOf(row) + others)
+    }
+
     /** Quietly reloads only "continue watching" (e.g. after watching in the Plex app). */
     internal suspend fun refreshContinueWatching() {
         val items = runCatchingNonCancel { repository.continueWatching() } ?: return
         onContinueWatching(items)
-        _state.update { state ->
-            val row = HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loaded(items))
-            val others = state.rows.filterNot { it.id == CONTINUE_ID }
-            state.copy(rows = if (items.isEmpty()) others else listOf(row) + others)
-        }
+        setContinueItems(items)
         PlexLog.i("Continue watching refreshed (${items.size} items)")
     }
 
