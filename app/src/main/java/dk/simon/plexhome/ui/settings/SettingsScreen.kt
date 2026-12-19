@@ -28,13 +28,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import dk.simon.plexhome.BuildConfig
 import dk.simon.plexhome.data.settings.SettingsStore
 import dk.simon.plexhome.playback.PlaybackStrategy
+import dk.simon.plexhome.ui.components.HxButton
 import dk.simon.plexhome.ui.components.focusOnHover
+import dk.simon.plexhome.ui.home.ContentStart
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import kotlinx.coroutines.launch
 
@@ -43,21 +47,28 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     settings: SettingsStore,
     onOpenHandoffTest: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
+    serverName: String? = null,
+    onOpenDebug: (() -> Unit)? = null,
+    onLogout: (() -> Unit)? = null,
+    autoFocus: Boolean = true,
 ) {
     val preferred by settings.preferredPlayback.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
     val focus = remember { FocusRequester() }
-    LaunchedEffect(preferred != null) { if (preferred != null) focus.tryRequestFocus() }
+    LaunchedEffect(preferred != null) { if (preferred != null && autoFocus) focus.tryRequestFocus() }
 
     Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 64.dp, vertical = 40.dp)
+                .padding(start = ContentStart, end = 64.dp, top = 40.dp, bottom = 40.dp)
                 .verticalScroll(rememberScrollState()),
         ) {
-            Text("Indstillinger", style = MaterialTheme.typography.headlineLarge)
+            Text("Indstillinger", style = MaterialTheme.typography.displaySmall)
+            serverName?.let {
+                Text("Forbundet til $it", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Spacer(Modifier.height(24.dp))
             Text("Foretrukken afspilning", style = MaterialTheme.typography.titleLarge)
             Text(
@@ -81,13 +92,22 @@ fun SettingsScreen(
                 }
             }
             Spacer(Modifier.height(24.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                OutlinedButton(onClick = onOpenHandoffTest, modifier = Modifier.focusOnHover()) { Text("Hand-off test") }
-                OutlinedButton(onClick = onBack, modifier = Modifier.focusOnHover()) { Text("Tilbage") }
+            Text("Værktøjer", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                HxButton("Hand-off test", onClick = onOpenHandoffTest)
+                onOpenDebug?.let { HxButton("Forbindelse (debug)", onClick = it) }
+                onLogout?.let { logout ->
+                    // Two-step logout: the first press only arms the button for a few seconds.
+                    var armed by remember { mutableStateOf(false) }
+                    LaunchedEffect(armed) { if (armed) { delay(4_000); armed = false } }
+                    HxButton(if (armed) "Tryk igen for at logge ud" else "Log ud", onClick = { if (armed) logout() else armed = true })
+                }
+                onBack?.let { HxButton("Tilbage", onClick = it) }
             }
             Spacer(Modifier.height(24.dp))
             Text(
-                "Plex Home ${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TYPE})",
+                "Homex ${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TYPE})",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

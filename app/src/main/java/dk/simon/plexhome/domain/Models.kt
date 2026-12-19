@@ -35,6 +35,8 @@ data class MediaItem(
     val landscapePath: String? = null,
     /** Full-screen backdrop. */
     val backdropPath: String? = null,
+    /** Transparent title logo (Plex "clearLogo"), when the server has one. */
+    val logoPath: String? = null,
     val durationMillis: Long? = null,
     val viewOffsetMillis: Long? = null,
     val viewCount: Int = 0,

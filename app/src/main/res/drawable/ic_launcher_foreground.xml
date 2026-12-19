@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Simple original mark: a rounded play triangle inside a house outline. -->
+<!-- Homex mark: a rounded "H" whose crossbar is a play triangle, in the brand gradient. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M34,52 L54,34 L74,52 L74,74 L34,74 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="4" />
-    <path
-        android:fillColor="#FFE5A00D"
-        android:pathData="M49,52 L61,59 L49,66 Z"
-        android:strokeColor="#FFE5A00D"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2" />
+    <path android:pathData="M36,32 L44,32 L44,76 L36,76 Z M64,32 L72,32 L72,76 L64,76 Z M47,46 L62,54 L47,62 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="36"
+                android:startY="32"
+                android:endX="72"
+                android:endY="76">
+                <item android:offset="0" android:color="#FF8B5CF6" />
+                <item android:offset="1" android:color="#FFEC4899" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

@@ -110,7 +110,13 @@ class PopularityRecommender(
                     .maxBy { sourceWeight(it.source) * rankScore(it.rank) }
                 val tasteReason = if (profile.isEmpty) null else RuleBasedScorer.reason(rec.item, profile, uses)
                 val similar = tasteReason?.removePrefix("Fordi du så ")?.takeIf { it != tasteReason }
-                rec.copy(reason = best.reason + (similar?.let { " · minder om $it" } ?: ""))
+                val top10 = byItem.getValue(rec.item.ratingKey).map { it.popular }
+                    .filter { it.source == PopularSource.NETFLIX_TOP10 }.minOfOrNull { it.rank }
+                rec.copy(
+                    reason = best.reason + (similar?.let { " · minder om $it" } ?: ""),
+                    badge = if (best.source == PopularSource.NETFLIX_TOP10) "TOP ${best.rank}" else best.source.label,
+                    top10Rank = top10,
+                )
             }
         }
 

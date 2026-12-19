@@ -90,7 +90,7 @@ class AppContainer(context: Context) {
         PlexClientInfo(
             // Read once on a background (OkHttp) thread; DataStore is fast after first access.
             clientIdentifier = runBlocking { sessionStore.clientIdentifier() },
-            product = "Plex Home",
+            product = "Homex",
             version = BuildConfig.VERSION_NAME,
             platform = "Android",
             device = Build.MODEL ?: "Android TV",

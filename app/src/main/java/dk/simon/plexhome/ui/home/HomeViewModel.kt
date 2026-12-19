@@ -6,6 +6,7 @@ import dk.simon.plexhome.PlexLog
 import dk.simon.plexhome.data.pms.LibraryRepository
 import dk.simon.plexhome.domain.Library
 import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.recommend.Recommendation
 import dk.simon.plexhome.recommend.Recommender
 import kotlinx.coroutines.CancellationException
@@ -18,7 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class RowKind { CONTINUE_WATCHING, FOR_YOU, RECENTLY_ADDED, LIBRARY }
+enum class RowKind { CONTINUE_WATCHING, TOP10, FOR_YOU, RECENTLY_ADDED, LIBRARY }
 
 sealed interface RowContent {
     data object Loading : RowContent
@@ -27,6 +28,8 @@ sealed interface RowContent {
     /** A message instead of cards (e.g. not enough history yet). */
     data class Placeholder(val message: String) : RowContent
     data class Recommended(val recommendations: List<Recommendation>) : RowContent
+    /** Netflix-style ranked row: (rank, item). */
+    data class Ranked(val entries: List<Pair<Int, MediaItem>>) : RowContent
 }
 
 data class HomeRow(
@@ -43,7 +46,22 @@ data class HomeUiState(
     val rows: List<HomeRow> = emptyList(),
     /** Set when nothing at all could be loaded (server offline, token revoked, …). */
     val error: String? = null,
-)
+) {
+    /**
+     * Billboard titles: the best recommendations with artwork, else what's in progress, else new.
+     * Episodes/seasons are skipped (the billboard shows whole titles).
+     */
+    val featured: List<MediaItem>
+        get() {
+            fun row(id: String) = rows.firstOrNull { it.id == id }?.content
+            val recommended = (row(HomeViewModel.FOR_YOU_ID) as? RowContent.Recommended)?.recommendations?.map { it.item }
+            val recent = (row(HomeViewModel.RECENT_ID) as? RowContent.Loaded)?.items
+            return (recommended.orEmpty() + recent.orEmpty())
+                .filter { it.backdropPath != null && (it.type == MediaType.MOVIE || it.type == MediaType.SHOW) }
+                .distinctBy { it.ratingKey }
+                .take(6)
+        }
+}
 
 /**
  * Loads the home rows in parallel and publishes each row as soon as it arrives,
@@ -134,7 +152,7 @@ class HomeViewModel(
         HomeRow(CONTINUE_ID, "Fortsæt med at se", RowKind.CONTINUE_WATCHING, RowContent.Loading),
         HomeRow(
             FOR_YOU_ID,
-            "Til dig – populært i Danmark og på din smag",
+            "Til dig",
             RowKind.FOR_YOU,
             if (recommender != null) RowContent.Loading else RowContent.Placeholder("Anbefalinger er slået fra."),
         ),
@@ -150,7 +168,25 @@ class HomeViewModel(
             else -> RowContent.Recommended(recs)
         }
         _state.update { state ->
-            state.copy(rows = state.rows.map { if (it.id == FOR_YOU_ID) it.copy(content = content) else it })
+            val rows = state.rows.map { if (it.id == FOR_YOU_ID) it.copy(content = content) else it }
+            // Netflix publishes separate Top 10s for films and TV, so they get separate ranked rows.
+            val inTop10 = recs.orEmpty().filter { it.top10Rank != null }
+            fun ranked(type: MediaType) = inTop10.filter { it.item.type == type }.map { it.top10Rank!! to it.item }.sortedBy { it.first }
+            val extraRows = listOfNotNull(
+                ranked(MediaType.MOVIE).takeIf { it.size >= 2 }?.let {
+                    HomeRow(TOP10_ID + "-movies", "Top 10 film på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
+                },
+                ranked(MediaType.SHOW).takeIf { it.size >= 2 }?.let {
+                    HomeRow(TOP10_ID + "-shows", "Top 10 serier på Netflix i Danmark – og hos dig", RowKind.TOP10, RowContent.Ranked(it))
+                },
+            ).filter { extra -> rows.none { it.id == extra.id } }
+            val withTop10 = if (extraRows.isNotEmpty()) {
+                val at = rows.indexOfFirst { it.id == FOR_YOU_ID }.coerceAtLeast(0)
+                rows.toMutableList().apply { addAll(at, extraRows) }
+            } else {
+                rows
+            }
+            state.copy(rows = withTop10)
         }
     }
 
@@ -190,6 +226,7 @@ class HomeViewModel(
         const val CONTINUE_ID = "continue"
         const val FOR_YOU_ID = "for-you"
         const val RECENT_ID = "recent"
+        const val TOP10_ID = "top10"
         const val RECOMMENDATIONS = 20
         fun libraryRowId(library: Library) = "library-${library.id}"
     }

@@ -36,6 +36,9 @@ class ImageUrls(private val serverUri: String) {
     fun landscape(path: String?) = transcode(path, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT)
     fun backdrop(path: String?) = transcode(path, BACKDROP_WIDTH, BACKDROP_HEIGHT)
 
+    /** Title logos keep their transparency (the transcoder returns PNG with alpha – verified). */
+    fun logo(path: String?) = transcode(path, LOGO_WIDTH, LOGO_HEIGHT)
+
     companion object {
         // Pixel sizes for a 1080p screen at 2.0 density (cards are 100 dp / 172 dp wide).
         const val POSTER_WIDTH = 200
@@ -44,5 +47,7 @@ class ImageUrls(private val serverUri: String) {
         const val LANDSCAPE_HEIGHT = 194
         const val BACKDROP_WIDTH = 960
         const val BACKDROP_HEIGHT = 540
+        const val LOGO_WIDTH = 640
+        const val LOGO_HEIGHT = 240
     }
 }

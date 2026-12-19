@@ -7,6 +7,10 @@ data class Recommendation(
     val score: Double,
     /** Short Danish reason shown on the card, e.g. "Fordi du så Severance". */
     val reason: String,
+    /** Small badge on the poster, e.g. "TOP 3" or "HBO Max"; null for taste-only picks. */
+    val badge: String? = null,
+    /** Rank in Netflix's Danish Top 10, when the title is in it. */
+    val top10Rank: Int? = null,
 )
 
 /**

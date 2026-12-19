@@ -1,4 +1,6 @@
-# Plex Home
+# Homex
+
+*(formerly "Plex Home"; package id `dk.simon.plexhome` kept so installs update in place)*
 
 A personal, sideloaded Google TV app that acts as a custom home screen on top of a Plex Media Server.
 It browses the library, recommends titles from watch history, and hands playback off to the official
@@ -15,6 +17,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 4 – internal player (default playback)
 - [x] Phase 5 – recommendations (5a rule-based; 5b Claude API postponed)
 - [x] Phase 6 – Google TV Watch Next (experimental: published, but not shown for a sideloaded app)
+- [x] UI overhaul: Homex brand, side menu, billboard, Top 10 row, new detail page, search
 - [ ] Phase 7 – polish
 
 ## Toolchain (macOS, no Android Studio)
@@ -99,6 +102,9 @@ Measured with `tools/jank.sh` (scripted D-pad navigation, `dumpsys gfxinfo`):
 | Release build with R8 | 76 % | 85 ms |
 | Backdrop drawn into an offscreen layer, smaller artwork | 12 % | 40 ms |
 | Smaller cards (more on screen) + focused row pinned to top | 17 % | 42 ms |
+| Homex redesign (billboard, menu, Top 10) as first built | 37 % | 61 ms |
+| … filled instead of stroked Top 10 numbers | 32 % | 53 ms |
+| … smaller backdrop, no hero cross-fade while scrolling | 22 % | 44 ms |
 
 Lessons: always test release builds on the TV; avoid full-screen overdraw (stacked full-screen
 gradients over artwork) and offscreen masks over scrolling lists.

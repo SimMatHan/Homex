@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import dk.simon.plexhome.ui.AppNavigation
-import dk.simon.plexhome.ui.theme.PlexHomeTheme
+import dk.simon.plexhome.ui.theme.HomexTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         val container = appContainer
         container.handleIntentUri(intent?.data)
         setContent {
-            PlexHomeTheme {
+            HomexTheme {
                 AppNavigation(container)
             }
         }

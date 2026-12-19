@@ -35,6 +35,13 @@ import dk.simon.plexhome.ui.debug.DebugViewModel
 import dk.simon.plexhome.ui.debug.HandoffTestScreen
 import dk.simon.plexhome.ui.debug.HandoffTestViewModel
 import dk.simon.plexhome.ui.settings.SettingsScreen
+import dk.simon.plexhome.ui.shell.MainScaffold
+import dk.simon.plexhome.ui.shell.MainTab
+import dk.simon.plexhome.ui.browse.BrowseViewModel
+import dk.simon.plexhome.ui.browse.SearchScreen
+import dk.simon.plexhome.ui.browse.SearchViewModel
+import dk.simon.plexhome.ui.home.BrowseLayout
+import dk.simon.plexhome.domain.LibraryType
 import dk.simon.plexhome.ui.player.PlayerScreen
 import dk.simon.plexhome.ui.player.PlayerViewModel
 import dk.simon.plexhome.playback.PlaybackStrategy
@@ -130,29 +137,66 @@ fun AppNavigation(container: AppContainer) {
         composable(Routes.HOME) {
             val server = session?.server
             if (server != null) {
-                val vm: HomeViewModel = viewModel(
-                    factory = viewModelFactory {
-                        initializer {
-                            HomeViewModel(
-                                container.libraryRepository(),
-                                container.recommender,
-                                onContinueWatching = container::publishContinueWatching,
+                val imageUrls = remember(server.uri) { container.imageUrls() }
+                val openItem: (MediaItem) -> Unit = { item -> nav.navigate(detailRouteFor(item)) }
+                val play: (MediaItem) -> Unit = { item -> playback.play(item, fromStart = false) }
+                MainScaffold { tab, selectTab ->
+                    when (tab) {
+                        MainTab.HOME -> {
+                            val vm: HomeViewModel = viewModel(
+                                key = "home",
+                                factory = viewModelFactory {
+                                    initializer {
+                                        HomeViewModel(
+                                            container.libraryRepository(),
+                                            container.recommender,
+                                            onContinueWatching = container::publishContinueWatching,
+                                        )
+                                    }
+                                },
                             )
+                            HomeScreen(vm, imageUrls, openItem, play, onOpenSettings = { selectTab(MainTab.SETTINGS) })
                         }
-                    },
-                )
-                HomeScreen(
-                    viewModel = vm,
-                    imageUrls = remember(server.uri) { container.imageUrls() },
-                    serverName = server.name,
-                    onOpenItem = { item -> nav.navigate(detailRouteFor(item)) },
-                    onOpenDebug = { nav.navigate(Routes.DEBUG) },
-                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
-                    onLogout = {
-                        container.resetRecommendations()
-                        container.appScope.launch { container.sessionStore.clear() }
-                    },
-                )
+                        MainTab.MOVIES, MainTab.SHOWS -> {
+                            val type = if (tab == MainTab.MOVIES) LibraryType.MOVIE else LibraryType.SHOW
+                            val vm: BrowseViewModel = viewModel(
+                                key = "browse-$type",
+                                factory = viewModelFactory { initializer { BrowseViewModel(container.libraryRepository(), type) } },
+                            )
+                            val state by vm.state.collectAsStateWithLifecycle()
+                            Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
+                                BrowseLayout(
+                                    rows = state.rows,
+                                    featured = state.featured,
+                                    imageUrls = imageUrls,
+                                    restoreTarget = vm.lastFocused,
+                                    onRememberFocus = { vm.lastFocused = it },
+                                    onOpenItem = openItem,
+                                    onPlay = play,
+                                )
+                            }
+                        }
+                        MainTab.SEARCH -> {
+                            val vm: SearchViewModel = viewModel(
+                                key = "search",
+                                factory = viewModelFactory { initializer { SearchViewModel(container::pmsApi) } },
+                            )
+                            SearchScreen(vm, imageUrls, openItem)
+                        }
+                        MainTab.SETTINGS -> SettingsScreen(
+                            settings = container.settingsStore,
+                            onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) },
+                            onBack = null,
+                            serverName = server.name,
+                            onOpenDebug = { nav.navigate(Routes.DEBUG) },
+                            onLogout = {
+                                container.resetRecommendations()
+                                container.appScope.launch { container.sessionStore.clear() }
+                            },
+                            autoFocus = false,
+                        )
+                    }
+                }
             }
         }
         composable(

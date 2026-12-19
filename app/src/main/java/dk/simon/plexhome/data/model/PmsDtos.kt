@@ -116,9 +116,14 @@ data class MetadataDto(
     @SerialName("Guid") val guids: List<GuidDto> = emptyList(),
     @SerialName("Media") val media: List<MediaDto> = emptyList(),
     @SerialName("OnDeck") val onDeck: OnDeckDto? = null,
+    /** Artwork by type: coverPoster, background, clearLogo (transparent title logo), snapshot, … */
+    @SerialName("Image") val images: List<ImageDto> = emptyList(),
     /** Only with includeMarkers=1: intro and credits ranges. */
     @SerialName("Marker") val markers: List<MarkerDto> = emptyList(),
 )
+
+@Serializable
+data class ImageDto(val type: String? = null, val url: String? = null)
 
 @Serializable
 data class MarkerDto(

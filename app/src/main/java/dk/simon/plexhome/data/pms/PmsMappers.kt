@@ -56,6 +56,7 @@ internal fun MetadataDto.toMediaItem(): MediaItem {
             else -> art
         },
         backdropPath = art ?: grandparentArt,
+        logoPath = images.firstOrNull { it.type == "clearLogo" }?.url,
         durationMillis = duration ?: media.firstOrNull()?.duration,
         viewOffsetMillis = viewOffset,
         viewCount = viewCount ?: 0,

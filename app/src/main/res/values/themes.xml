@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#FF101216</color>
-    <color name="accent">#FFE5A00D</color>
+    <color name="background">#FF09090D</color>
+    <color name="accent">#FF8B5CF6</color>
+    <color name="brand_pink">#FFEC4899</color>
 
     <style name="Theme.PlexHome" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>

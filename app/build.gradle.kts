@@ -21,8 +21,8 @@ android {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
         }
         buildConfigField("String", "TMDB_API_KEY", "\"${localProperties.getProperty("TMDB_API_KEY", "")}\"")
-        versionCode = 10
-        versionName = "0.9.0"
+        versionCode = 11
+        versionName = "1.0.0"
     }
 
     buildTypes {
