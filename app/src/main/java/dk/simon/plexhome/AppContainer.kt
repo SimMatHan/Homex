@@ -33,6 +33,12 @@ import dk.simon.plexhome.playback.WatchPlexLinkLauncher
 import dk.simon.plexhome.recommend.PlexRecommendationSource
 import dk.simon.plexhome.recommend.RuleBasedRecommender
 import dk.simon.plexhome.recommend.popular.CachedPopularList
+import dk.simon.plexhome.recommend.popular.DanishService
+import dk.simon.plexhome.recommend.popular.PopularList
+import dk.simon.plexhome.recommend.popular.PopularType
+import dk.simon.plexhome.recommend.popular.TmdbApi
+import dk.simon.plexhome.recommend.popular.TmdbIdentified
+import dk.simon.plexhome.recommend.popular.TmdbServiceList
 import dk.simon.plexhome.recommend.popular.FileMatchCache
 import dk.simon.plexhome.recommend.popular.LibraryMatcher
 import dk.simon.plexhome.recommend.popular.NetflixTop10Source
@@ -156,6 +162,24 @@ class AppContainer(context: Context) {
 
     fun serverUri(): String = requireServer().uri
 
+    /** Null when no TMDB_API_KEY is set in local.properties; then only Netflix Top 10 is used. */
+    private val tmdbApi: TmdbApi? = BuildConfig.TMDB_API_KEY.takeIf { it.isNotBlank() }?.let { key ->
+        Retrofit.Builder()
+            .baseUrl(TmdbApi.BASE_URL)
+            .client(
+                // Separate client: Plex headers/tokens must not go to TMDB.
+                OkHttpClient.Builder()
+                    .addInterceptor { chain ->
+                        val url = chain.request().url.newBuilder().addQueryParameter("api_key", key).build()
+                        chain.proceed(chain.request().newBuilder().url(url).build())
+                    }
+                    .build(),
+            )
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(TmdbApi::class.java)
+    }
+
     private val recommendationSource = PlexRecommendationSource(::libraryRepository)
     private val tasteRecommender = RuleBasedRecommender(recommendationSource)
     private val cacheDir = context.cacheDir
@@ -166,14 +190,29 @@ class AppContainer(context: Context) {
      */
     val recommender = PopularityRecommender(
         lists = buildList {
+            val netflixTop10 = PopularList { NetflixTop10Source(okHttp).fetch("DK") }
             add(
                 CachedPopularList(
                     file = cacheDir.resolve("popular_netflix_top10_dk.json"),
                     json = json,
                     maxAgeMillis = 3L * 24 * 60 * 60 * 1000, // Netflix publishes weekly
-                    delegate = { NetflixTop10Source(okHttp).fetch("DK") },
+                    delegate = tmdbApi?.let { TmdbIdentified(it, netflixTop10) } ?: netflixTop10,
                 ),
             )
+            tmdbApi?.let { tmdb ->
+                for (service in DanishService.entries) {
+                    for (type in PopularType.entries) {
+                        add(
+                            CachedPopularList(
+                                file = cacheDir.resolve("popular_tmdb_${service.name}_${type.name}.json".lowercase()),
+                                json = json,
+                                maxAgeMillis = 24L * 60 * 60 * 1000,
+                                delegate = TmdbServiceList(tmdb, service, type),
+                            ),
+                        )
+                    }
+                }
+            }
         },
         matcher = LibraryMatcher(
             provider = metadataProviderApi,

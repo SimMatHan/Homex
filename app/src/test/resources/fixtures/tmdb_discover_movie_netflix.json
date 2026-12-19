@@ -1,0 +1,130 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 969681,
+   "title": "Spider-Man: Brand New Day",
+   "original_language": "en",
+   "original_title": "Spider-Man: Brand New Day",
+   "overview": "At bekæmpe kriminalitet på fuld tid som Spider-Man i en verden, der ikke husker ham – og presset ved at se hans gamle venner komme videre uden ham – udløser en forandring i Peter Parker, som han måske ikke har magten til at kontrollere. Men den transformation kan også være det eneste, der kan stoppe en chokerende ny trussel mod byen og dem, han elsker – en magtfuld skurk, som ingen engang kan se.",
+   "popularity": 236.581,
+   "poster_path": "/qPoexdASfZYpmhc4jYDq5bfEIbz.jpg",
+   "release_date": "2026-07-29",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.411,
+   "vote_count": 7693
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+   "genre_ids": [
+    9648,
+    53,
+    80
+   ],
+   "id": 1623160,
+   "title": "En nombre de otro",
+   "original_language": "es",
+   "original_title": "En nombre de otro",
+   "overview": "",
+   "popularity": 168.873,
+   "poster_path": "/wCPh8HMAxXkcfvE5os2CR92qM2k.jpg",
+   "release_date": "2026-12-11",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.9,
+   "vote_count": 207
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
+   "genre_ids": [
+    35
+   ],
+   "id": 1515392,
+   "title": "Bad Day",
+   "original_language": "en",
+   "original_title": "Bad Day",
+   "overview": "På en af de værste og vildeste dage i sit liv kæmper alenemoren Joy for at holde et lille løfte til sin datter i denne komedie med Cameron Diaz.",
+   "popularity": 141.2734,
+   "poster_path": "/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg",
+   "release_date": "2026-12-11",
+   "softcore": false,
+   "video": false,
+   "vote_average": 6.124,
+   "vote_count": 186
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
+   "genre_ids": [
+    16,
+    878,
+    80,
+    9648
+   ],
+   "id": 940009,
+   "title": "Ray Gunn",
+   "original_language": "en",
+   "original_title": "Ray Gunn",
+   "overview": "",
+   "popularity": 89.3376,
+   "poster_path": "/p4WzRXC6vPYqUaEiewuPLSl1e53.jpg",
+   "release_date": "2026-12-02",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.0,
+   "vote_count": 59
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
+   "genre_ids": [
+    35,
+    53
+   ],
+   "id": 1402181,
+   "title": "சீன்",
+   "original_language": "ta",
+   "original_title": "சீன்",
+   "overview": "",
+   "popularity": 46.2774,
+   "poster_path": "/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+   "release_date": "2026-11-05",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.755,
+   "vote_count": 49
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
+   "genre_ids": [
+    28,
+    35
+   ],
+   "id": 1625106,
+   "title": "Permafrost",
+   "original_language": "sv",
+   "original_title": "Permafrost",
+   "overview": "",
+   "popularity": 28.9273,
+   "poster_path": "/mNZaZeP0CDPDPxrtfyuoAVzLltb.jpg",
+   "release_date": "2026-12-10",
+   "softcore": false,
+   "video": false,
+   "vote_average": 6.6,
+   "vote_count": 47
+  }
+ ],
+ "total_pages": 15,
+ "total_results": 287
+}

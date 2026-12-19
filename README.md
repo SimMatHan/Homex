@@ -160,5 +160,12 @@ Rule-based, from the user's own history, no external services (`recommend/`):
 - **Ranking**: 55 % popularity (rank, list type, several services) + 45 % the taste profile from
   phase 5a; reason e.g. "Nr. 3 på Netflix · minder om Slow Horses". Topped up with the taste-only
   recommendations. First run ~36 s on the Chromecast (download + matching), then ~4 s from cache.
-- **TMDB** (popular per streaming service in DK) is added when `TMDB_API_KEY` is set in
-  `local.properties`.
+- **TMDB** (free key in `local.properties` as `TMDB_API_KEY`, compiled into BuildConfig; the
+  file is git-ignored): "popular now" per Danish service via `discover` with
+  `watch_region=DK&with_watch_providers=…&with_watch_monetization_types=flatrate`. Provider ids
+  (verified): Netflix 8, Prime Video 119, HBO Max 1899, Viaplay 76, TV 2 383, DRTV 620. Plain
+  popularity returns evergreen catalogue titles, so movies are limited to the last 18 months and
+  shows to premieres in the last 2 years (no kids/news/soap). Lists cached 24 h; Netflix Top 10
+  titles get TMDB ids via `search/multi` for precise matching. TMDB requests use a separate HTTP
+  client so Plex headers/tokens never reach TMDB.
+- On the Chromecast: 153 popular titles from 13 lists, 110 found on the server, 8.4 s first run.

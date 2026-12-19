@@ -12,7 +12,7 @@ enum class PopularSource(val label: String) {
     HBO("HBO Max"),
     VIAPLAY("Viaplay"),
     TV2_PLAY("TV 2 Play"),
-    DR_TV("DR TV"),
+    DR_TV("DRTV"),
     TRENDING("Trending i Danmark"),
 }
 

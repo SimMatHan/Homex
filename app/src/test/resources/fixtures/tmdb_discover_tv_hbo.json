@@ -1,0 +1,141 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/7Sgo1XdCrIpJpiNsTPMi9vwKSuC.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 250307,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Pitt",
+   "overview": "Personalet på Pittsburghs Trauma Medical Center arbejder døgnet rundt for at redde liv på en overfyldt og underfinansieret akutafdeling.",
+   "popularity": 63.8493,
+   "poster_path": "/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+   "first_air_date": "2025-01-09",
+   "softcore": false,
+   "name": "The Pitt",
+   "vote_average": 8.707,
+   "vote_count": 1129
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/fgcSUbheJ2nml1g7y5QNvR4s16d.jpg",
+   "genre_ids": [
+    10765,
+    10759,
+    16
+   ],
+   "id": 231003,
+   "origin_country": [
+    "JP",
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Lazarus",
+   "overview": "År 2052. Et mirakelmiddel bliver dødeligt, og menneskeheden står over for udryddelse. De lovløse, der kalder sig Lazarus, må redde verden.",
+   "popularity": 33.4129,
+   "poster_path": "/8ViqUWPWh6aPZGQA57FMRVmaXZ1.jpg",
+   "first_air_date": "2025-04-06",
+   "softcore": false,
+   "name": "Lazarus",
+   "vote_average": 7.5,
+   "vote_count": 148
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/7mkUu1F2hVUNgz24xO8HPx0D6mK.jpg",
+   "genre_ids": [
+    18,
+    10765,
+    10759
+   ],
+   "id": 224372,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "A Knight of the Seven Kingdoms",
+   "overview": "Et århundrede før begivenhederne i ”Game of Thrones” fandt sted, følger vi Ser Duncan den Høje og hans væbner, Egg.",
+   "popularity": 27.6814,
+   "poster_path": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
+   "first_air_date": "2026-01-18",
+   "softcore": false,
+   "name": "A Knight of the Seven Kingdoms",
+   "vote_average": 8.404,
+   "vote_count": 1345
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/wJjnJbVUwPz0GADAgpFt9nWtzUu.jpg",
+   "genre_ids": [
+    18,
+    9648,
+    10765
+   ],
+   "id": 95350,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Lanterns",
+   "overview": "Serien følger den nye rekrut John Stewart og Lantern-legenden Hal Jordan, to intergalaktiske betjente, der involveres i et mørkt mysterium på Jorden.",
+   "popularity": 24.1236,
+   "poster_path": "/23JHczmoLS41U760uaBNKZ3mLst.jpg",
+   "first_air_date": "2026-08-16",
+   "softcore": false,
+   "name": "Lanterns",
+   "vote_average": 8.131,
+   "vote_count": 937
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/2fOKVDoc2O3eZmBZesWPuE5kgPN.jpg",
+   "genre_ids": [
+    18,
+    9648
+   ],
+   "id": 200875,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "IT: Welcome to Derry",
+   "overview": "Denne skræmmende prequel-serie foregår i 1962 og sporer oprindelsen til det morderiske, formskiftende væsen, der er kendt som klovnen Pennywise.",
+   "popularity": 21.9999,
+   "poster_path": "/nyy3BITeIjviv6PFIXtqvc8i6xi.jpg",
+   "first_air_date": "2025-10-26",
+   "softcore": false,
+   "name": "IT: Welcome to Derry",
+   "vote_average": 8.261,
+   "vote_count": 1842
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3vuBfAuAltIR6UdANUQ1lLXOeia.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 301507,
+   "origin_country": [
+    "CA"
+   ],
+   "original_language": "en",
+   "original_name": "Heated Rivalry",
+   "overview": "To hockeystjerner indleder et hemmeligt kærlighedsforhold, der står på flere i år, mens de jagter berømmelse og kæmper med kærligheden.",
+   "popularity": 20.2601,
+   "poster_path": "/3YCKbtAkYWCMDLHvkUjGhG7eWoS.jpg",
+   "first_air_date": "2025-11-28",
+   "softcore": false,
+   "name": "Heated Rivalry",
+   "vote_average": 8.696,
+   "vote_count": 668
+  }
+ ],
+ "total_pages": 4,
+ "total_results": 75
+}
