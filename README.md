@@ -48,18 +48,25 @@ The APK ends up in `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Install on the TV
 
-1. Enable developer options on the TV: *Settings → System → About* → click *Android TV OS build* 7 times.
-2. Enable *Settings → System → Developer options → USB debugging*.
-3. Connect over Wi-Fi:
+Target device: Chromecast with Google TV (4K, `sabrina`), Android TV OS 14 (API 34).
+It uses **wireless debugging** (pairing code), not the classic `adb connect <ip>:5555`.
+
+One-time setup:
+
+1. *Settings → System → About* → click *Android TV OS build* 7 times.
+2. *Settings → System → Developer options → Wireless debugging* → **Enabled**
+   (tick "Always allow on this network").
+3. Choose *Pair device with pairing code*, keep the dialog open and run:
    ```bash
-   adb connect <TV-IP>:5555
+   tools/tv.sh pair <6-digit code>
    ```
-   Accept the dialog on the TV. If that fails, use *Wireless debugging → Pair device with pairing code*
-   and `adb pair <IP>:<pair-port>` followed by `adb connect <IP>:<port>`.
-4. Install or update:
-   ```bash
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
-   ```
+
+Day to day (the connect port changes after a reboot; the script finds it via mDNS):
+
+```bash
+tools/tv.sh install   # build, install and launch
+tools/tv.sh logs      # adb logcat -s PlexHome
+```
 
 ## Logs
 
