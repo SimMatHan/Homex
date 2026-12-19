@@ -5,6 +5,10 @@ import dk.simon.plexhome.domain.MediaItem
 
 /** Ways to start playback. Order of declaration is the default fallback order. */
 enum class PlaybackStrategy(val label: String, val description: String) {
+    INTERNAL_PLAYER(
+        "Indbygget afspiller",
+        "Afspiller i Plex Home – du bliver i appen, og seerstatus synkroniseres med Plex.",
+    ),
     PLEX_DEEP_LINK(
         "Plex-app (deep link)",
         "plex://watch/video?uri=server://… – starter afspilning direkte fra rigtig position.",
@@ -12,10 +16,6 @@ enum class PlaybackStrategy(val label: String, val description: String) {
     WATCH_LINK(
         "Plex-app (watch-link)",
         "https://watch.plex.tv/… – åbner titlens side i Plex, uden at starte afspilning.",
-    ),
-    INTERNAL_PLAYER(
-        "Indbygget afspiller",
-        "Afspiller direkte i Plex Home (kommer i Fase 4).",
     ),
     PLEX_LEGACY_INTENT(
         "Plex-app (gammelt intent)",
@@ -25,10 +25,11 @@ enum class PlaybackStrategy(val label: String, val description: String) {
 
     companion object {
         /**
-         * Chosen from the hand-off test on the Chromecast (Plex app 2026.24.1):
-         * only the deep link starts the right title at the right position.
+         * Internal player first (stay in the app, chosen by the user after phase 3); the Plex app
+         * deep link is the fallback – it was the only Plex strategy that starts the right title at
+         * the right position in the hand-off test (Plex app 2026.24.1).
          */
-        val DefaultOrder = listOf(PLEX_DEEP_LINK, WATCH_LINK, INTERNAL_PLAYER)
+        val DefaultOrder = listOf(INTERNAL_PLAYER, PLEX_DEEP_LINK, WATCH_LINK)
 
         /**
          * The legacy intent "succeeds" (no exception) while Plex ignores it, so it would stop the

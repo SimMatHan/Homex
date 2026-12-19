@@ -16,6 +16,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import dk.simon.plexhome.data.pms.ImageUrls
 import dk.simon.plexhome.data.pms.LibraryRepository
+import dk.simon.plexhome.data.pms.PmsApi
 import dk.simon.plexhome.data.pms.PmsApiProvider
 import dk.simon.plexhome.data.pms.PmsProbe
 import dk.simon.plexhome.data.session.ServerConfig
@@ -24,6 +25,7 @@ import dk.simon.plexhome.playback.AndroidIntentStarter
 import dk.simon.plexhome.playback.InternalPlayerLauncher
 import dk.simon.plexhome.playback.MetadataProviderApi
 import dk.simon.plexhome.playback.PlaybackService
+import dk.simon.plexhome.playback.PlayerRequest
 import dk.simon.plexhome.playback.PlexDeepLinkLauncher
 import dk.simon.plexhome.playback.PlexLegacyIntentLauncher
 import dk.simon.plexhome.playback.WatchLinkResolver
@@ -34,6 +36,7 @@ import dk.simon.plexhome.data.session.SessionStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -131,7 +134,7 @@ class AppContainer(context: Context) {
             WatchPlexLinkLauncher(intentStarter, watchLinkResolver) { showKey ->
                 libraryRepository().item(showKey)?.guids.orEmpty()
             },
-            InternalPlayerLauncher(),
+            InternalPlayerLauncher { request -> playerRequests.tryEmit(request) },
             PlexLegacyIntentLauncher(intentStarter),
         ).associateBy { it.strategy },
         repository = ::libraryRepository,
@@ -139,8 +142,14 @@ class AppContainer(context: Context) {
     )
 
     /** Repository for the currently selected server. Only call while logged in. */
-    fun libraryRepository(): LibraryRepository =
-        LibraryRepository(pmsApiProvider.forServer(requireServer()))
+    fun libraryRepository(): LibraryRepository = LibraryRepository(pmsApi())
+
+    fun pmsApi(): PmsApi = pmsApiProvider.forServer(requireServer())
+
+    fun serverUri(): String = requireServer().uri
+
+    /** Requests to open the internal player; collected by AppNavigation. */
+    val playerRequests = MutableSharedFlow<PlayerRequest>(extraBufferCapacity = 1)
 
     fun imageUrls(): ImageUrls = ImageUrls(requireServer().uri)
 

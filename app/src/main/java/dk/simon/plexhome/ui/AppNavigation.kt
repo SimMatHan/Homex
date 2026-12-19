@@ -35,6 +35,9 @@ import dk.simon.plexhome.ui.debug.DebugViewModel
 import dk.simon.plexhome.ui.debug.HandoffTestScreen
 import dk.simon.plexhome.ui.debug.HandoffTestViewModel
 import dk.simon.plexhome.ui.settings.SettingsScreen
+import dk.simon.plexhome.ui.player.PlayerScreen
+import dk.simon.plexhome.ui.player.PlayerViewModel
+import dk.simon.plexhome.playback.PlaybackStrategy
 import dk.simon.plexhome.ui.home.HomeScreen
 import dk.simon.plexhome.ui.login.LoginScreen
 import dk.simon.plexhome.ui.login.LoginViewModel
@@ -49,6 +52,8 @@ private object Routes {
     const val DEBUG = "debug"
     const val SETTINGS = "settings"
     const val HANDOFF_TEST = "handoff-test"
+    const val PLAYER = "player/{ratingKey}?start={start}"
+    fun player(ratingKey: String, startMillis: Long) = "player/$ratingKey?start=$startMillis"
     const val DETAIL = "detail/{ratingKey}?season={season}"
     fun detail(ratingKey: String, season: Int?) = "detail/$ratingKey" + (season?.let { "?season=$it" } ?: "")
     val loggedOutRoutes = setOf(LOGIN, MANUAL_SETUP)
@@ -74,6 +79,13 @@ fun AppNavigation(container: AppContainer) {
     val context = LocalContext.current
     val uiScope = rememberCoroutineScope()
     val playback = remember(container) { PlaybackController(container, uiScope, context) }
+
+    // The internal player launcher asks for the player screen through this flow.
+    LaunchedEffect(container) {
+        container.playerRequests.collect { request ->
+            nav.navigate(Routes.player(request.ratingKey, request.startMillis))
+        }
+    }
 
     // React to login/logout regardless of which screen triggered it.
     LaunchedEffect(loggedIn) {
@@ -154,6 +166,42 @@ fun AppNavigation(container: AppContainer) {
                 },
             )
             DebugScreen(vm, onOpenHandoffTest = { nav.navigate(Routes.HANDOFF_TEST) }, onBack = { nav.popBackStack() })
+        }
+        composable(
+            Routes.PLAYER,
+            arguments = listOf(
+                navArgument("ratingKey") { type = NavType.StringType },
+                navArgument("start") { type = NavType.LongType; defaultValue = 0L },
+            ),
+        ) { entry ->
+            val ratingKey = entry.arguments?.getString("ratingKey")
+            if (session?.server != null && ratingKey != null) {
+                val start = entry.arguments?.getLong("start") ?: 0L
+                val vm: PlayerViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer {
+                            PlayerViewModel(
+                                context = context,
+                                initialRatingKey = ratingKey,
+                                initialStartMillis = start,
+                                repository = container.libraryRepository(),
+                                api = container.pmsApi(),
+                                okHttp = container.okHttp,
+                                serverUri = container.serverUri(),
+                                appScope = container.appScope,
+                                handOffToPlex = { item ->
+                                    container.playbackService.play(
+                                        item,
+                                        fromStart = false,
+                                        chain = listOf(PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.WATCH_LINK),
+                                    ).launched != null
+                                },
+                            )
+                        }
+                    },
+                )
+                PlayerScreen(vm, onExit = { nav.popBackStack() })
+            }
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(

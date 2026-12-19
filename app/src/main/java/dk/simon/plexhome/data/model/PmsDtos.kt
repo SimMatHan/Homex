@@ -116,6 +116,16 @@ data class MetadataDto(
     @SerialName("Guid") val guids: List<GuidDto> = emptyList(),
     @SerialName("Media") val media: List<MediaDto> = emptyList(),
     @SerialName("OnDeck") val onDeck: OnDeckDto? = null,
+    /** Only with includeMarkers=1: intro and credits ranges. */
+    @SerialName("Marker") val markers: List<MarkerDto> = emptyList(),
+)
+
+@Serializable
+data class MarkerDto(
+    val type: String,
+    val startTimeOffset: Long,
+    val endTimeOffset: Long,
+    val final: Boolean? = null,
 )
 
 @Serializable
@@ -144,6 +154,25 @@ data class PartDto(
     val key: String? = null,
     val duration: Long? = null,
     val container: String? = null,
+    /** Only in single-item metadata. */
+    @SerialName("Stream") val streams: List<StreamDto> = emptyList(),
+)
+
+/** streamType: 1 = video, 2 = audio, 3 = subtitle. Sidecar subtitles have a `key`. */
+@Serializable
+data class StreamDto(
+    val id: Long,
+    val streamType: Int,
+    val codec: String? = null,
+    val languageCode: String? = null,
+    val languageTag: String? = null,
+    val displayTitle: String? = null,
+    val extendedDisplayTitle: String? = null,
+    val title: String? = null,
+    val selected: Boolean? = null,
+    val default: Boolean? = null,
+    val forced: Boolean? = null,
+    val key: String? = null,
 )
 
 /** Plex sometimes sends ids as numbers and sometimes as strings (e.g. grandparentRatingKey). */

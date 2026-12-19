@@ -1,6 +1,7 @@
 package dk.simon.plexhome.data.pms
 
 import dk.simon.plexhome.data.model.MediaContainerResponse
+import okhttp3.ResponseBody
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Path
@@ -49,6 +50,34 @@ interface PmsApi {
         @Query("includeOnDeck") includeOnDeck: Int? = null,
     ): MediaContainerResponse
 
+    /** Single item with streams (always present here) and intro/credits markers. */
+    @GET("library/metadata/{ratingKey}")
+    suspend fun playbackMetadata(
+        @Path("ratingKey") ratingKey: String,
+        @Query("includeMarkers") includeMarkers: Int = 1,
+    ): MediaContainerResponse
+
+    /** Reports playback position so "continue watching" stays in sync everywhere. */
+    @GET(":/timeline")
+    suspend fun timeline(
+        @Query("ratingKey") ratingKey: String,
+        @Query("key") key: String,
+        @Query("state") state: String,
+        @Query("time") timeMillis: Long,
+        @Query("duration") durationMillis: Long,
+        @Query("identifier") identifier: String = LIBRARY_IDENTIFIER,
+    ): ResponseBody
+
+    /** Marks as watched. */
+    @GET(":/scrobble")
+    suspend fun scrobble(
+        @Query("key") ratingKey: String,
+        @Query("identifier") identifier: String = LIBRARY_IDENTIFIER,
+    ): ResponseBody
+
+    @GET("video/:/transcode/universal/stop")
+    suspend fun stopTranscode(@Query("session") session: String): ResponseBody
+
     /** Show → seasons, season → episodes. */
     @GET("library/metadata/{ratingKey}/children")
     suspend fun children(@Path("ratingKey") ratingKey: String): MediaContainerResponse
@@ -56,5 +85,6 @@ interface PmsApi {
     companion object {
         const val CONTAINER_START = "X-Plex-Container-Start"
         const val CONTAINER_SIZE = "X-Plex-Container-Size"
+        const val LIBRARY_IDENTIFIER = "com.plexapp.plugins.library"
     }
 }

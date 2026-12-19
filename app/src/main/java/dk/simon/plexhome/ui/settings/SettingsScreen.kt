@@ -129,6 +129,7 @@ private fun StrategyOption(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(Modifier.width(20.dp))
             Text(
                 position?.let { "#$it" } ?: "kun valgt",
                 style = MaterialTheme.typography.labelLarge,

@@ -48,6 +48,10 @@ class HomeViewModelTest {
             owner.fixture(if (sectionId in setOf("4", "5", "6")) "pms_section_all_shows.json" else "pms_section_all_movies.json")
         }
         override suspend fun metadata(ratingKey: String, includeOnDeck: Int?) = error("unused")
+        override suspend fun playbackMetadata(ratingKey: String, includeMarkers: Int) = error("unused")
+        override suspend fun timeline(ratingKey: String, key: String, state: String, timeMillis: Long, durationMillis: Long, identifier: String) = error("unused")
+        override suspend fun scrobble(ratingKey: String, identifier: String) = error("unused")
+        override suspend fun stopTranscode(session: String) = error("unused")
         override suspend fun children(ratingKey: String) = error("unused")
     }
 

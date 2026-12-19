@@ -55,15 +55,19 @@ class LaunchersTest {
     }
 
     @Test
-    fun `internal player is not available before phase 4`() = runTest {
-        assertTrue(InternalPlayerLauncher().launch(PlayRequest(movie, false), server) is LaunchResult.Unavailable)
+    fun `internal player opens the player screen at the resume position`() = runTest {
+        val opened = mutableListOf<PlayerRequest>()
+        val result = InternalPlayerLauncher { opened += it; true }.launch(PlayRequest(movie, false), server)
+
+        assertTrue(result is LaunchResult.Launched)
+        assertEquals(listOf(PlayerRequest("250741", 320_000)), opened)
     }
 
     @Test
-    fun `default chain never falls through to the legacy intent`() {
-        val chain = PlaybackStrategy.chainFor(PlaybackStrategy.PLEX_DEEP_LINK)
+    fun `default chain starts with the internal player and never reaches the legacy intent`() {
+        val chain = PlaybackStrategy.chainFor(PlaybackStrategy.DefaultOrder.first())
         assertEquals(
-            listOf(PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.WATCH_LINK, PlaybackStrategy.INTERNAL_PLAYER),
+            listOf(PlaybackStrategy.INTERNAL_PLAYER, PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.WATCH_LINK),
             chain,
         )
         assertFalse(PlaybackStrategy.PLEX_LEGACY_INTENT in chain)
@@ -72,7 +76,7 @@ class LaunchersTest {
     @Test
     fun `chosen strategy goes first`() {
         assertEquals(
-            listOf(PlaybackStrategy.WATCH_LINK, PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.INTERNAL_PLAYER),
+            listOf(PlaybackStrategy.WATCH_LINK, PlaybackStrategy.INTERNAL_PLAYER, PlaybackStrategy.PLEX_DEEP_LINK),
             PlaybackStrategy.chainFor(PlaybackStrategy.WATCH_LINK),
         )
         assertEquals(PlaybackStrategy.PLEX_LEGACY_INTENT, PlaybackStrategy.chainFor(PlaybackStrategy.PLEX_LEGACY_INTENT).first())

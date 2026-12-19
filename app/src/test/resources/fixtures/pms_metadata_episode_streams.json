@@ -1,0 +1,153 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 4,
+  "librarySectionTitle": "Serier",
+  "librarySectionUUID": "09899b12-5fb2-4a29-9d78-e751a6fb6ad7",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "42255",
+    "key": "/library/metadata/42255",
+    "parentRatingKey": "42243",
+    "grandparentRatingKey": "42229",
+    "guid": "plex://episode/5d9c0c4b1cae62001f75bbbd",
+    "parentGuid": "plex://season/602e5b12d88d7e002c6a56dd",
+    "grandparentGuid": "plex://show/5d9c07ffe98e47001eb04d6f",
+    "grandparentSlug": "sex-and-the-city",
+    "type": "episode",
+    "title": "La Douleur Exquise!",
+    "titleSort": "Douleur Exquise!",
+    "grandparentKey": "/library/metadata/42229",
+    "parentKey": "/library/metadata/42243",
+    "librarySectionTitle": "Serier",
+    "librarySectionID": 4,
+    "librarySectionKey": "/library/sections/4",
+    "grandparentTitle": "Sex & the City",
+    "parentTitle": "Sæson 2",
+    "originalTitle": "Sex and the City",
+    "contentRating": "TV-MA",
+    "summary": "Carrie og mr Bigs forhold tager en ny drejning, da mr Big pludselig skal rejse. Miranda ser en ny fyr, der gerne vil beskues, mens de har sex. Charlotte får et nyt fodbekendtskab, og Samantha tager veninderne med på S&M-restaurant.",
+    "index": 12,
+    "parentIndex": 2,
+    "audienceRating": 6.7,
+    "viewOffset": 1480149,
+    "lastViewedAt": 1797677849,
+    "year": 1999,
+    "thumb": "/library/metadata/42255/thumb/1790929021",
+    "art": "/library/metadata/42229/art/1790929019",
+    "parentThumb": "/library/metadata/42243/thumb/1790929021",
+    "grandparentThumb": "/library/metadata/42229/thumb/1790929019",
+    "grandparentArt": "/library/metadata/42229/art/1790929019",
+    "grandparentTheme": "/library/metadata/42229/theme/1790929019",
+    "duration": 1693995,
+    "originallyAvailableAt": "1999-08-22",
+    "addedAt": 1458736976,
+    "updatedAt": 1790929021,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "Media": [
+     {
+      "id": 116997,
+      "duration": 1693995,
+      "bitrate": 2450,
+      "width": 720,
+      "height": 576,
+      "aspectRatio": 1.33,
+      "audioChannels": 2,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "576",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 161270,
+        "key": "/library/parts/161270/1458736976/file.mp4",
+        "duration": 1693995,
+        "file": "/media/redacted/file.mp4",
+        "size": 518716696,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main",
+        "Stream": [
+         {
+          "id": 338709,
+          "streamType": 1,
+          "default": true,
+          "codec": "h264",
+          "index": 0,
+          "bitrate": 2317,
+          "anamorphic": true,
+          "bitDepth": 8,
+          "chromaLocation": "left",
+          "chromaSubsampling": "4:2:0",
+          "codedHeight": 576,
+          "codedWidth": 720,
+          "colorPrimaries": "bt470bg",
+          "colorRange": "tv",
+          "colorSpace": "smpte170m",
+          "colorTrc": "bt709",
+          "frameRate": 25.0,
+          "hasScalingMatrix": false,
+          "height": 576,
+          "level": 40,
+          "pixelAspectRatio": "16:15",
+          "profile": "main",
+          "refFrames": 5,
+          "scanType": "progressive",
+          "streamIdentifier": "1",
+          "width": 720,
+          "displayTitle": "480p",
+          "extendedDisplayTitle": "480p (H.264)"
+         },
+         {
+          "id": 338710,
+          "streamType": 2,
+          "selected": true,
+          "default": true,
+          "codec": "aac",
+          "index": 1,
+          "channels": 2,
+          "bitrate": 128,
+          "language": "English",
+          "languageTag": "en",
+          "languageCode": "eng",
+          "audioChannelLayout": "stereo",
+          "profile": "lc",
+          "samplingRate": 48000,
+          "streamIdentifier": "2",
+          "displayTitle": "English (AAC Stereo)",
+          "extendedDisplayTitle": "English (AAC Stereo)"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt0698645"
+     },
+     {
+      "id": "tmdb://1011321"
+     },
+     {
+      "id": "tvdb://205771"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "playbackState": "progress",
+  "skipCount": 0,
+  "viewCount": 0,
+  "viewOffset": 1479000,
+  "Bandwidths": [
+   {
+    "Bandwidth": [
+     {
+      "time": 0,
+      "bandwidth": 2235,
+      "resolution": "480p"
+     }
+    ]
+   }
+  ]
+ }
+}

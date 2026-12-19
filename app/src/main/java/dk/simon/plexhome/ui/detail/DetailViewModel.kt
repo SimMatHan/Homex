@@ -45,6 +45,28 @@ class DetailViewModel(
 
     fun retry() = load()
 
+    private var resumedOnce = false
+
+    /** After watching (internal player or Plex app), refresh resume positions quietly. */
+    fun onResumed() {
+        if (!resumedOnce) {
+            resumedOnce = true
+            return
+        }
+        val current = _state.value
+        if (current.item == null) return
+        viewModelScope.launch {
+            runCatching { repository.item(ratingKey) }.getOrNull()?.let { fresh ->
+                _state.update { it.copy(item = fresh, nextEpisode = fresh.onDeck ?: it.nextEpisode) }
+            }
+            current.selectedSeason?.let { season ->
+                runCatching { repository.episodes(season.ratingKey) }.getOrNull()?.let { eps ->
+                    _state.update { it.copy(episodes = eps) }
+                }
+            }
+        }
+    }
+
     private fun load() {
         _state.value = DetailUiState()
         viewModelScope.launch {

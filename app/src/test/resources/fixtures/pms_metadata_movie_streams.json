@@ -1,0 +1,152 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 1,
+  "librarySectionTitle": "Danske Film",
+  "librarySectionUUID": "87a6767f-7457-4b9f-8905-31e542ce8e8f",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1786525906,
+  "Metadata": [
+   {
+    "ratingKey": "254724",
+    "key": "/library/metadata/254724",
+    "guid": "plex://movie/682907527a4361985ec1f299",
+    "slug": "offroad-2026-1",
+    "studio": "SF Studios Production",
+    "type": "movie",
+    "title": "Offroad",
+    "librarySectionTitle": "Danske Film",
+    "librarySectionID": 1,
+    "librarySectionKey": "/library/sections/1",
+    "contentRating": "dk/7",
+    "summary": "På en venindetur til Tenerife sender en impulsiv beslutning hende og veninderne Eva og Stine ud på et hæsblæsende og kaotisk roadtrip tværs over øen i en stjålen autocamper.  Det, der begynder som en spontan flugt fra hverdagen, udvikler sig hurtigt til et vildt opgør mod hamsterhjulet og voksenlivet.",
+    "audienceRating": 5.4,
+    "year": 2026,
+    "thumb": "/library/metadata/254724/thumb/1797475955",
+    "duration": 5254485,
+    "originallyAvailableAt": "2026-10-01",
+    "addedAt": 1797475954,
+    "updatedAt": 1797475955,
+    "audienceRatingImage": "imdb://image.rating",
+    "Media": [
+     {
+      "id": 317683,
+      "duration": 5254485,
+      "bitrate": 2696,
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.78,
+      "audioChannels": 6,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "audioProfile": "lc",
+      "has64bitOffsets": false,
+      "videoProfile": "main",
+      "hasVoiceActivity": false,
+      "Part": [
+       {
+        "id": 389944,
+        "key": "/library/parts/389944/1797475777/file.mp4",
+        "duration": 5254485,
+        "file": "/media/redacted/file.mp4",
+        "size": 1774920884,
+        "audioProfile": "lc",
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "main",
+        "Stream": [
+         {
+          "id": 842879,
+          "streamType": 1,
+          "default": true,
+          "codec": "h264",
+          "index": 0,
+          "bitrate": 2471,
+          "bitDepth": 8,
+          "chromaLocation": "left",
+          "chromaSubsampling": "4:2:0",
+          "codedHeight": 1088,
+          "codedWidth": 1920,
+          "colorPrimaries": "bt709",
+          "colorRange": "tv",
+          "colorSpace": "bt709",
+          "colorTrc": "bt709",
+          "frameRate": 25.0,
+          "hasScalingMatrix": false,
+          "height": 1080,
+          "level": 40,
+          "profile": "main",
+          "refFrames": 4,
+          "scanType": "progressive",
+          "streamIdentifier": "1",
+          "width": 1920,
+          "displayTitle": "1080p",
+          "extendedDisplayTitle": "1080p (H.264)"
+         },
+         {
+          "id": 842880,
+          "streamType": 2,
+          "selected": true,
+          "default": true,
+          "codec": "aac",
+          "index": 1,
+          "channels": 6,
+          "bitrate": 225,
+          "language": "Dansk",
+          "languageTag": "da",
+          "languageCode": "dan",
+          "audioChannelLayout": "5.1",
+          "profile": "lc",
+          "samplingRate": 48000,
+          "streamIdentifier": "2",
+          "displayTitle": "Dansk (AAC 5.1)",
+          "extendedDisplayTitle": "Dansk (AAC 5.1)"
+         },
+         {
+          "id": 842881,
+          "streamType": 3,
+          "canAutoSync": false,
+          "default": true,
+          "codec": "mov_text",
+          "index": 2,
+          "bitrate": 0,
+          "language": "Dansk",
+          "languageTag": "da",
+          "languageCode": "dan",
+          "streamIdentifier": "3",
+          "displayTitle": "Dansk",
+          "extendedDisplayTitle": "Dansk (MOV_TEXT)"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "Genre": [
+     {
+      "id": 6,
+      "filter": "genre=6",
+      "tag": "Komedie"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt36854705"
+     },
+     {
+      "id": "tmdb://1717676"
+     }
+    ]
+   }
+  ]
+ }
+}

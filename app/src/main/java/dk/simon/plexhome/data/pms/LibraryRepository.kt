@@ -7,6 +7,8 @@ import dk.simon.plexhome.domain.LibraryType
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.domain.Season
+import dk.simon.plexhome.playback.internal.PlaybackInfo
+import dk.simon.plexhome.playback.internal.toPlaybackInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -70,6 +72,22 @@ class LibraryRepository(private val api: PmsApi) {
     suspend fun item(ratingKey: String): MediaItem? =
         // includeOnDeck is ignored for non-shows (verified: identical movie response).
         api.metadata(ratingKey, includeOnDeck = 1).mediaContainer.metadata.firstOrNull()?.toMediaItem()
+
+    /** Streams, part key and markers for the internal player. */
+    suspend fun playbackInfo(ratingKey: String): PlaybackInfo? =
+        api.playbackMetadata(ratingKey).mediaContainer.metadata.firstOrNull()?.toPlaybackInfo()
+
+    /** The episode after [episode]: next in its season, else the first of the next season. */
+    suspend fun episodeAfter(episode: MediaItem): MediaItem? {
+        val seasonKey = episode.seasonRatingKey ?: return null
+        val inSeason = episodes(seasonKey)
+        val index = inSeason.indexOfFirst { it.ratingKey == episode.ratingKey }
+        if (index >= 0 && index + 1 < inSeason.size) return inSeason[index + 1]
+        val showKey = episode.showRatingKey ?: return null
+        val current = episode.seasonNumber ?: return null
+        val nextSeason = seasons(showKey).filter { it.number > current }.minByOrNull { it.number } ?: return null
+        return episodes(nextSeason.ratingKey).firstOrNull()
+    }
 
     suspend fun seasons(showRatingKey: String): List<Season> =
         api.children(showRatingKey).mediaContainer.metadata

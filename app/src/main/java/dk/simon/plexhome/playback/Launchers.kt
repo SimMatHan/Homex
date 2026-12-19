@@ -89,10 +89,22 @@ class WatchPlexLinkLauncher(
     }
 }
 
-/** Phase 4 will replace this with the Media3 player. */
-class InternalPlayerLauncher : PlaybackLauncher {
+/** A request to open the internal player screen (collected by the navigation). */
+data class PlayerRequest(val ratingKey: String, val startMillis: Long)
+
+/** Opens Plex Home's own Media3 player (ui/player). */
+class InternalPlayerLauncher(
+    private val openPlayer: (PlayerRequest) -> Boolean,
+) : PlaybackLauncher {
     override val strategy = PlaybackStrategy.INTERNAL_PLAYER
 
-    override suspend fun launch(request: PlayRequest, server: ServerConfig): LaunchResult =
-        LaunchResult.Unavailable(strategy, "Den indbyggede afspiller kommer i Fase 4")
+    override suspend fun launch(request: PlayRequest, server: ServerConfig): LaunchResult {
+        val playerRequest = PlayerRequest(request.item.ratingKey, request.offsetSeconds * 1000)
+        PlexLog.i("Hand-off [$strategy] $playerRequest")
+        return if (openPlayer(playerRequest)) {
+            LaunchResult.Launched(strategy, "intern afspiller ratingKey=${playerRequest.ratingKey} start=${request.offsetSeconds}s")
+        } else {
+            LaunchResult.Unavailable(strategy, "Afspilleren kunne ikke åbnes")
+        }
+    }
 }

@@ -54,10 +54,9 @@ fun HandoffTestScreen(viewModel: HandoffTestViewModel, onBack: () -> Unit) {
                         val label = listOfNotNull(item.title, item.episodeLabel, if (item.progress != null) "(i gang)" else null)
                             .joinToString("  ")
                         val modifier = (if (index == 0) Modifier.focusRequester(focus) else Modifier).focusOnHover()
-                        if (item == state.selected) {
-                            Button(onClick = { viewModel.select(item) }, modifier = modifier) { Text(label, maxLines = 1) }
-                        } else {
-                            OutlinedButton(onClick = { viewModel.select(item) }, modifier = modifier) { Text(label, maxLines = 1) }
+                        // Same composable for selected/unselected so focus stays put when selecting.
+                        OutlinedButton(onClick = { viewModel.select(item) }, modifier = modifier) {
+                            Text((if (item == state.selected) "● " else "○ ") + label, maxLines = 1)
                         }
                     }
                 }

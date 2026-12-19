@@ -43,6 +43,10 @@ class PlaybackServiceTest {
                 else -> empty
             }
         }
+        override suspend fun playbackMetadata(ratingKey: String, includeMarkers: Int) = error("unused")
+        override suspend fun timeline(ratingKey: String, key: String, state: String, timeMillis: Long, durationMillis: Long, identifier: String) = error("unused")
+        override suspend fun scrobble(ratingKey: String, identifier: String) = error("unused")
+        override suspend fun stopTranscode(session: String) = error("unused")
         override suspend fun children(ratingKey: String) = when (ratingKey) {
             "42229" -> fixture("pms_metadata_show_seasons.json")
             "42230" -> fixture("pms_metadata_season_episodes.json")
@@ -86,7 +90,7 @@ class PlaybackServiceTest {
         val outcome = service(FakeApi(), unavailable, watch, internal).play(
             MediaItem("250741", MediaType.MOVIE, "M"),
             fromStart = true,
-            chain = PlaybackStrategy.DefaultOrder,
+            chain = listOf(PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.WATCH_LINK, PlaybackStrategy.INTERNAL_PLAYER),
         )
 
         assertEquals(listOf(PlaybackStrategy.PLEX_DEEP_LINK, PlaybackStrategy.WATCH_LINK), outcome.attempts.map { it.strategy })

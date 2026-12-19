@@ -12,7 +12,7 @@ See `PROMPT.md` for the full project brief and phase plan.
 - [x] Phase 1 – Plex login and server connection
 - [x] Phase 2 – home and detail screens
 - [x] Phase 3 – hand-off to the Plex app (verified on the TV: all strategies behave as documented)
-- [ ] Phase 4 – internal player
+- [x] Phase 4 – internal player (default playback)
 - [ ] Phase 5 – recommendations
 - [ ] Phase 6 – Google TV Watch Next (experimental)
 - [ ] Phase 7 – polish
@@ -117,3 +117,18 @@ The deep-link form was found in the Plex app's own link handling (its JS bundle)
 so it may change with Plex updates. Use **Indstillinger → Hand-off test** to re-check after an update.
 Default chain: deep link → watch-link → internal player (phase 4). The legacy intent is only used when
 chosen explicitly, because it "succeeds" while Plex ignores it.
+
+## Internal player (phase 4, default)
+
+Media3 ExoPlayer inside Plex Home, so playback never leaves the app:
+
+- **Direct play** of the original file (`{server}{Part.key}`, HTTP range requests). The library is
+  MP4/H.264/AAC with embedded `mov_text` subtitles, which the Chromecast plays natively.
+- **HLS transcode fallback** (`/video/:/transcode/universal/start.m3u8`, `directStream=1`) if direct
+  play fails; the session is stopped again when leaving.
+- **Sync**: `/:/timeline` every 10 s and on pause/stop, `/:/scrobble` once past 90 %.
+- **Remote**: OK = play/pause (skips the intro while the intro marker is active), ◀ ▶ = ±10 s
+  (hold to speed up to 30 s / 60 s steps), ▲ = audio, subtitles and "Åbn i Plex-appen", Back = exit.
+- **Next episode**: offered at the final credits marker (or 15 s before the end) with a 10 s
+  countdown; it starts automatically unless cancelled.
+- All verified on the Chromecast; test plays were reset on the server afterwards.
