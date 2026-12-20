@@ -119,7 +119,8 @@ interface PmsApi {
 
     /**
      * Hides an item from "Fortsæt med at se" (Plex keeps the watch state). The path is the one the
-     * Plex app itself uses (found in its bundle); PUT as in Plex Web.
+     * Plex app itself uses (found in its bundle); PUT as in Plex Web. Confirmed on the TV: removed
+     * titles disappear from hubs/continueWatching.
      */
     @PUT("actions/removeFromContinueWatching")
     suspend fun removeFromContinueWatching(@Query("ratingKey") ratingKey: String): ResponseBody
