@@ -258,10 +258,10 @@ timeline for today and the next six days; OK on a programme shows its descriptio
   fixtures `tvtid_*.json`. The Plex server has no tuner (`/media/providers` lists only the library),
   so live pictures cannot come from Plex.
 - **Se live** opens the channel in its own app (read from the installed apps' intent filters):
-  DRTV `https://www.dr.dk/drtv/kanal/{slug}` (the channel itself), TV 2 Play
-  `https://play.tv2.dk/live`, Viaplay `https://viaplay.dk/kanaler`, HBO Max (Kanal 4/5, 6'eren,
-  Canal 9) is just opened. If a link does not resolve, the app is started instead. The links still
-  have to be tried on the TV.
+  DRTV `https://www.dr.dk/drtv/kanal/{slug}` starts the channel directly (tried on the TV);
+  Viaplay `https://viaplay.dk/kanaler` resolves (the app asks for a profile first); TV 2 Play and
+  HBO Max (Kanal 4/5, 6'eren, Canal 9) have no channel links, so the app is opened. Links were
+  checked with `adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d <url> <pkg>`.
 - The guide keeps working when the Plex server is offline.
 
 ## Google TV "Continue watching" (phase 6, experimental)

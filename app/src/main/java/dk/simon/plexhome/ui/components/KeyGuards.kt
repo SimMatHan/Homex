@@ -16,19 +16,27 @@ import androidx.compose.ui.input.key.type
  */
 @Composable
 fun Modifier.ignoreHeldSelectKey(): Modifier {
-    val armed = remember { booleanArrayOf(false) }
+    val guard = remember { HeldSelectGuard() }
     return onPreviewKeyEvent { event ->
         val native = event.nativeKeyEvent
-        val select = native.keyCode == NativeKeyEvent.KEYCODE_DPAD_CENTER ||
-            native.keyCode == NativeKeyEvent.KEYCODE_ENTER ||
-            native.keyCode == NativeKeyEvent.KEYCODE_NUMPAD_ENTER
-        when {
-            !select || armed[0] -> false
-            event.type == KeyEventType.KeyDown && native.repeatCount == 0 -> {
-                armed[0] = true
-                false
-            }
-            else -> true // still the held press from the long click: swallow it
+        guard.swallow(native.keyCode, event.type == KeyEventType.KeyDown, native.repeatCount)
+    }
+}
+
+/** The logic behind [ignoreHeldSelectKey], separate so it can be unit tested. */
+class HeldSelectGuard {
+    private var armed = false
+
+    /** True = swallow this key event. */
+    fun swallow(keyCode: Int, down: Boolean, repeatCount: Int): Boolean {
+        val select = keyCode == NativeKeyEvent.KEYCODE_DPAD_CENTER ||
+            keyCode == NativeKeyEvent.KEYCODE_ENTER ||
+            keyCode == NativeKeyEvent.KEYCODE_NUMPAD_ENTER
+        if (!select || armed) return false
+        if (down && repeatCount == 0) {
+            armed = true // a fresh press: from now on OK works normally
+            return false
         }
+        return true // still the held press from the long click
     }
 }

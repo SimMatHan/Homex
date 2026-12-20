@@ -15,13 +15,14 @@ data class LiveTarget(
  * where the app declares them (read from the installed apps' intent filters) and the web address
  * exists:
  * - DRTV: `https://www.dr.dk/drtv/kanal/{slug}` – opens the channel (web pages verified, 200).
- * - TV 2 Play: `https://play.tv2.dk/live` – the live overview (the app takes `*.tv2.dk`).
- * - Viaplay: `https://viaplay.dk/kanaler` – the app takes the `/kanaler` prefix.
+ * - TV 2 Play: no channel links (checked with `cmd package resolve-activity` on the TV): opened.
+ * - Viaplay: `https://viaplay.dk/kanaler` – resolves to the app (it asks for a profile first).
  * - Kanal 4/5, 6'eren, Canal 9 live in HBO Max, which has no known channel link: the app is opened.
  */
 object LiveTargets {
     private val drtv = { slug: String -> LiveTarget("DRTV", "dk.dr.tvplayer", "https://www.dr.dk/drtv/kanal/$slug") }
-    private val tv2 = LiveTarget("TV 2 Play", "dk.tv2.tv2playtv", "https://play.tv2.dk/live")
+    // TV 2 Play only accepts http://tv2play.dk/start (= its front page), so the app is just opened.
+    private val tv2 = LiveTarget("TV 2 Play", "dk.tv2.tv2playtv", null)
     private val viaplay = LiveTarget("Viaplay", "com.viaplay.android", "https://viaplay.dk/kanaler")
     private val hboMax = LiveTarget("HBO Max", "com.wbd.stream", null, altPackages = listOf("com.hbo.hbonow"))
 
