@@ -61,6 +61,8 @@ import dk.simon.plexhome.ui.components.HxButton
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.RowBleed
+import dk.simon.plexhome.ui.components.bleedStart
 import dk.simon.plexhome.ui.components.ServiceTag
 import dk.simon.plexhome.ui.components.SpotlightCard
 import dk.simon.plexhome.ui.components.serviceColor
@@ -76,7 +78,7 @@ import dk.simon.plexhome.ui.theme.RowTitleStyle
 import kotlinx.coroutines.delay
 
 /** Left edge of content, right of the collapsed menu. */
-val ContentStart = RailCollapsedWidth + 36.dp
+val ContentStart = RailCollapsedWidth + 48.dp
 
 @Composable
 fun HomeScreen(
@@ -388,17 +390,17 @@ private fun RowBody(
 ) {
     val landscape = row.kind == RowKind.CONTINUE_WATCHING
     // Small left padding lets the first card zoom without being clipped.
-    val rowPadding = PaddingValues(start = 2.dp, end = 64.dp, top = 14.dp, bottom = 14.dp)
+    val rowPadding = PaddingValues(start = RowBleed + 2.dp, end = 64.dp, top = 14.dp, bottom = 14.dp)
     fun mod(key: String) = if (key == focusKey) Modifier.focusRequester(requester) else Modifier
 
     when (val content = row.content) {
-        RowContent.Loading -> LazyRow(contentPadding = rowPadding, horizontalArrangement = Arrangement.spacedBy(14.dp), userScrollEnabled = false) {
+        RowContent.Loading -> LazyRow(modifier = Modifier.bleedStart(), contentPadding = rowPadding, horizontalArrangement = Arrangement.spacedBy(14.dp), userScrollEnabled = false) {
             items(8) { SkeletonCard(landscape) }
         }
         RowContent.Failed -> RowMessage("Kunne ikke hente denne række.")
         is RowContent.Placeholder -> RowMessage(content.message)
         is RowContent.Ranked -> LazyRow(
-            modifier = Modifier.focusRestorer(),
+            modifier = Modifier.bleedStart().focusRestorer(),
             contentPadding = rowPadding,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -408,7 +410,7 @@ private fun RowBody(
         }
         is RowContent.Recommended -> if (row.kind == RowKind.FOR_YOU) {
             LazyRow(
-                modifier = Modifier.focusRestorer(),
+                modifier = Modifier.bleedStart().focusRestorer(),
                 contentPadding = rowPadding,
                 horizontalArrangement = Arrangement.spacedBy(18.dp),
             ) {
@@ -424,7 +426,7 @@ private fun RowBody(
             }
         } else {
             LazyRow(
-                modifier = Modifier.focusRestorer(),
+                modifier = Modifier.bleedStart().focusRestorer(),
                 contentPadding = rowPadding,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
@@ -449,7 +451,7 @@ private fun RowBody(
             val startIndex = focusKey?.let { key -> content.items.indexOfFirst { it.ratingKey == key } }?.coerceAtLeast(0) ?: 0
             LazyRow(
                 state = rememberLazyListState(initialFirstVisibleItemIndex = startIndex),
-                modifier = (continueActions?.let { Modifier.focusRequester(it.rowRequester) } ?: Modifier).focusRestorer(),
+                modifier = Modifier.bleedStart().then(continueActions?.let { Modifier.focusRequester(it.rowRequester) } ?: Modifier).focusRestorer(),
                 contentPadding = rowPadding,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {

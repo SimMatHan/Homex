@@ -40,6 +40,7 @@ import androidx.tv.material3.Text
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.focusOnHover
+import dk.simon.plexhome.ui.components.ignoreHeldSelectKey
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import dk.simon.plexhome.ui.theme.Homex
 import kotlinx.coroutines.delay
@@ -70,6 +71,7 @@ fun ItemActionsDialog(item: MediaItem, actions: List<ItemAction>, onDismiss: () 
                 .width(480.dp)
                 .background(Homex.Surface, RoundedCornerShape(16.dp))
                 .padding(28.dp)
+                .ignoreHeldSelectKey()
                 .focusProperties { onExit = { cancelFocusChange() } }
                 .focusGroup(),
         ) {

@@ -170,7 +170,7 @@ private fun ChannelList(
                 Spacer(Modifier.width(14.dp))
                 LazyRow(
                     modifier = Modifier.focusRestorer(),
-                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
+                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item(key = "now") {

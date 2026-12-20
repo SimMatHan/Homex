@@ -69,6 +69,8 @@ import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.PosterCard
 import dk.simon.plexhome.ui.components.SkeletonCard
 import dk.simon.plexhome.ui.components.focusOnHover
+import dk.simon.plexhome.ui.components.RowBleed
+import dk.simon.plexhome.ui.components.bleedStart
 import dk.simon.plexhome.ui.components.rememberImagePrefetcher
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import dk.simon.plexhome.ui.home.ContentStart
@@ -382,9 +384,10 @@ private fun ResultsGrid(
             viewModel::clearFilters,
         )
         else -> LazyVerticalGrid(
+            modifier = Modifier.bleedStart(),
             state = gridState,
             columns = GridCells.Fixed(GridColumns),
-            contentPadding = PaddingValues(start = 4.dp, end = 48.dp, top = 16.dp, bottom = 48.dp),
+            contentPadding = PaddingValues(start = RowBleed + 4.dp, end = 48.dp, top = 16.dp, bottom = 48.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
@@ -407,8 +410,9 @@ private fun ResultsGrid(
 @Composable
 private fun SkeletonGrid() {
     LazyVerticalGrid(
+        modifier = Modifier.bleedStart(),
         columns = GridCells.Fixed(GridColumns),
-        contentPadding = PaddingValues(start = 4.dp, end = 48.dp, top = 16.dp),
+        contentPadding = PaddingValues(start = RowBleed + 4.dp, end = 48.dp, top = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
         userScrollEnabled = false,
