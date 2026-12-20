@@ -9,6 +9,7 @@ import dk.simon.plexhome.recommend.Recommendation
 import dk.simon.plexhome.recommend.ServiceShelf
 import dk.simon.plexhome.recommend.ratingText
 import dk.simon.plexhome.recommend.withMatch
+import dk.simon.plexhome.recommend.meetsScore
 import dk.simon.plexhome.recommend.RecommendationSource
 import dk.simon.plexhome.recommend.Recommender
 import dk.simon.plexhome.recommend.RuleBasedScorer
@@ -39,27 +40,28 @@ class PopularityRecommender(
 ) : Recommender {
 
     private val mutex = Mutex()
-    private var cached: Pair<Long, HomeRecommendations>? = null
+    /** Per minimum score, so changing the setting does not wipe the other result. */
+    private val cached = HashMap<Double?, Pair<Long, HomeRecommendations>>()
 
-    override suspend fun recommend(limit: Int): List<Recommendation> = home(limit).forYou.take(limit)
+    override suspend fun recommend(limit: Int, minScore: Double?): List<Recommendation> = home(limit, minScore).forYou.take(limit)
 
-    override suspend fun home(limit: Int): HomeRecommendations = mutex.withLock {
-        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
+    override suspend fun home(limit: Int, minScore: Double?): HomeRecommendations = mutex.withLock {
+        cached[minScore]?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
         val started = clock()
-        val result = compute(limit)
+        val result = compute(limit, minScore)
         PlexLog.i(
             "Popular recommendations: ${result.forYou.size} for you, ${result.shelves.size} service shelves, " +
                 "${result.because.size} because-rows in ${clock() - started} ms",
         )
-        cached = clock() to result
+        cached[minScore] = clock() to result
         result
     }
 
     fun invalidate() {
-        cached = null
+        cached.clear()
     }
 
-    private suspend fun compute(limit: Int): HomeRecommendations = coroutineScope {
+    private suspend fun compute(limit: Int, minScore: Double?): HomeRecommendations = coroutineScope {
         val popularAsync = lists.map { list -> async { runCatching { list.fetch() }.getOrDefault(emptyList()) } }
         val watchedAsync = async {
             history.libraries().flatMap { runCatching { history.watched(it) }.getOrDefault(emptyList()) }
@@ -77,15 +79,16 @@ class PopularityRecommender(
             inProgress.forEach { add(it.ratingKey); it.showRatingKey?.let(::add) }
         }
         val fresh = matched.filterNot { it.item.ratingKey in skip || it.item.alreadySeen() }
+            .filter { it.item.meetsScore(minScore) }
         val ranked = rank(fresh, profile, limit)
-        val becauseAsync = async { BecauseYouWatched.rows(history, profile, skip) }
+        val becauseAsync = async { BecauseYouWatched.rows(history, profile, skip, minScore) }
         val shelves = shelves(fresh, profile)
 
         val forYou = if (ranked.size >= limit || fallback == null) {
             ranked.take(limit)
         } else {
             val taken = ranked.map { it.item.ratingKey }.toSet()
-            val topUp = fallback.recommend(limit * 2).filterNot { it.item.ratingKey in taken }
+            val topUp = fallback.recommend(limit * 2, minScore).filterNot { it.item.ratingKey in taken }
             ranked + topUp.take(limit - ranked.size)
         }
         HomeRecommendations(forYou, shelves, becauseAsync.await())

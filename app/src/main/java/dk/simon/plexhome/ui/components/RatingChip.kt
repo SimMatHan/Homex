@@ -39,6 +39,8 @@ fun RatingChip(rating: ExternalRating, modifier: Modifier = Modifier, large: Boo
             color = if (imdb) Color.Black else Color.White,
             fontSize = if (large) 14.sp else 12.sp,
             fontWeight = FontWeight.Black,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
@@ -52,6 +54,6 @@ fun CriticChip(score: Int, modifier: Modifier = Modifier) {
             .padding(horizontal = 7.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("RT $score %", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Black)
+        Text("RT $score %", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Black, maxLines = 1, softWrap = false)
     }
 }

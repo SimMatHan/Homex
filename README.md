@@ -246,6 +246,13 @@ metadata (`/library/metadata/{id}`) and the `*.similar` related hub have the who
 service shelves and "Til dig"; "Fordi du så" gets it from the related hub. Elsewhere a show may
 show its TMDB score, labelled TMDB.
 
+**Minimum score** (*Indstillinger → Til dig på Hjem → Mindste score*, default *Over 7,0*):
+"Udvalgt til dig", the Top 10 rows, "Fordi du så" and the service shelves only show titles whose
+IMDb score (TMDB when the server has no IMDb score for it) is at least the minimum. Unrated
+titles are dropped as well, which removes most TV programmes (talk, reality, news). Choices:
+Alle, 6,0, 6,5, 7,0, 7,5, 8,0. The filter is applied before rows are cut to length, so rows stay
+full where possible; results are cached per minimum.
+
 ## Long press on "Fortsæt med at se"
 
 Holding OK on a card in "Fortsæt med at se" opens a menu: *Fortsæt afspilning*, *Fjern fra

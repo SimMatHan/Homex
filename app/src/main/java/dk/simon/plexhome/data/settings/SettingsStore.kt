@@ -47,8 +47,28 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[FOR_YOU_MODE] = mode.name }
     }
 
-    private companion object {
-        val PREFERRED_PLAYBACK = stringPreferencesKey("preferred_playback")
-        val FOR_YOU_MODE = stringPreferencesKey("for_you_mode")
+    /**
+     * Minimum IMDb (else TMDB) score for recommendations. Defaults to 7.0; [NO_MINIMUM] = show all.
+     * Stored as text so "no minimum" survives as its own value.
+     */
+    val minScore: Flow<Double?> = dataStore.data.map { prefs ->
+        when (val raw = prefs[MIN_SCORE]) {
+            null -> DEFAULT_MIN_SCORE
+            NO_MINIMUM -> null
+            else -> raw.toDoubleOrNull() ?: DEFAULT_MIN_SCORE
+        }
+    }
+
+    suspend fun setMinScore(score: Double?) {
+        dataStore.edit { it[MIN_SCORE] = score?.toString() ?: NO_MINIMUM }
+    }
+
+    companion object {
+        const val DEFAULT_MIN_SCORE = 7.0
+        private const val NO_MINIMUM = "none"
+        val MinScoreChoices: List<Double?> = listOf(null, 6.0, 6.5, 7.0, 7.5, 8.0)
+        private val MIN_SCORE = stringPreferencesKey("min_score")
+        private val PREFERRED_PLAYBACK = stringPreferencesKey("preferred_playback")
+        private val FOR_YOU_MODE = stringPreferencesKey("for_you_mode")
     }
 }

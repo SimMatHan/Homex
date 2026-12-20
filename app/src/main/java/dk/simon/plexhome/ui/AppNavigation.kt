@@ -61,6 +61,7 @@ import dk.simon.plexhome.ui.login.LoginScreen
 import dk.simon.plexhome.ui.login.LoginViewModel
 import dk.simon.plexhome.ui.settings.ManualSetupScreen
 import dk.simon.plexhome.ui.settings.ManualSetupViewModel
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 private object Routes {
@@ -158,6 +159,9 @@ fun AppNavigation(container: AppContainer) {
         composable(Routes.HOME) {
             val server = session?.server
             val forYouMode by container.settingsStore.forYouMode.collectAsStateWithLifecycle(initialValue = null)
+            // Wrapped so "no minimum" (null) can be told apart from "not loaded yet".
+            val minScore by remember(container) { container.settingsStore.minScore.map { MinScore(it) } }
+                .collectAsStateWithLifecycle(initialValue = null)
             val health = container.serverHealth
             val status by health.status.collectAsStateWithLifecycle()
             val checking by health.checking.collectAsStateWithLifecycle()
@@ -174,16 +178,18 @@ fun AppNavigation(container: AppContainer) {
                         when (tab) {
                             MainTab.HOME -> {
                                 val mode = forYouMode
-                                if (mode != null) {
-                                    // Keyed by address (Retrofit is bound to it) and by the "Til dig" setting.
+                                val min = minScore
+                                if (mode != null && min != null) {
+                                    // Keyed by address (Retrofit is bound to it) and by the recommendation settings.
                                     val vm: HomeViewModel = viewModel(
-                                        key = "home-${server.uri}-$mode",
+                                        key = "home-${server.uri}-$mode-${min.value}",
                                         factory = viewModelFactory {
                                             initializer {
                                                 HomeViewModel(
                                                     container.libraryRepository(),
                                                     container.recommenderFor(mode),
                                                     onContinueWatching = container::publishContinueWatching,
+                                                    minScore = min.value,
                                                 )
                                             }
                                         },
@@ -352,3 +358,6 @@ private fun ReloadOnReconnect(generation: Int, seen: Int, setSeen: (Int) -> Unit
         setSeen(generation)
     }
 }
+
+/** The "Mindste score" setting, wrapped so a null minimum differs from "not loaded yet". */
+private data class MinScore(val value: Double?)

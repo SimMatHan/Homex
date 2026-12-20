@@ -35,12 +35,13 @@ object BecauseYouWatched {
         source: RecommendationSource,
         profile: TasteProfile,
         exclude: Set<String>,
+        minScore: Double? = null,
     ): List<BecauseRow> {
         val anchors = anchors(profile)
         val used = HashSet<String>()
         return anchors.mapNotNull { anchor ->
             val similar = runCatching { source.related(anchor) }.getOrDefault(emptyList())
-            val entries = rank(anchor, similar, profile, exclude + used)
+            val entries = rank(anchor, similar.filter { it.meetsScore(minScore) }, profile, exclude + used)
             entries.forEach { used += it.item.ratingKey }
             entries.takeIf { it.size >= MIN_PER_ROW }?.let { BecauseRow(anchor, it) }
         }
@@ -102,3 +103,14 @@ fun withMatch(recs: List<Recommendation>, profile: TasteProfile): List<Recommend
 
 /** 8.4 → "8,4" (Danish decimal comma). */
 fun ratingText(rating: Double): String = String.format(java.util.Locale.forLanguageTag("da-DK"), "%.1f", rating)
+
+/**
+ * The "minimum score" setting: only titles whose IMDb score (TMDB when the server has no IMDb
+ * score for it) is at least [minScore]. Unrated titles are left out while a minimum is set; that
+ * also drops most TV programmes (talk, reality, news), which rarely have a score. null = all.
+ */
+fun MediaItem.meetsScore(minScore: Double?): Boolean {
+    if (minScore == null) return true
+    val score = externalRating?.value ?: return false
+    return score >= minScore - 1e-9
+}

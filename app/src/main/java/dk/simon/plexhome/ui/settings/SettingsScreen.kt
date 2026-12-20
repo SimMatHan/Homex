@@ -3,6 +3,8 @@ package dk.simon.plexhome.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -69,6 +71,7 @@ fun SettingsScreen(
 ) {
     val playback by settings.preferredPlayback.collectAsStateWithLifecycle(initialValue = null)
     val forYou by settings.forYouMode.collectAsStateWithLifecycle(initialValue = null)
+    val minScore by settings.minScore.collectAsStateWithLifecycle(initialValue = SettingsStore.DEFAULT_MIN_SCORE)
     val scope = rememberCoroutineScope()
 
     Surface(Modifier.fillMaxSize(), shape = RectangleShape) {
@@ -116,6 +119,26 @@ fun SettingsScreen(
                         subtitle = mode.description,
                         selected = mode == currentForYou,
                         onClick = { scope.launch { settings.setForYouMode(mode) } },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(18.dp))
+            Text("Mindste score", style = MaterialTheme.typography.titleMedium, color = Homex.TextPrimary)
+            Text(
+                "Anbefalinger, Top 10 og \"Fordi du så\" viser kun titler med mindst denne IMDb-score " +
+                    "(TMDB, hvis serveren ikke har IMDb). Titler uden score – fx talkshows og reality – skjules.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Homex.TextSecondary,
+                modifier = Modifier.fillMaxWidth(0.78f),
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SettingsStore.MinScoreChoices.forEach { choice ->
+                    ScoreChip(
+                        label = choice?.let { "Over " + String.format(Locale.forLanguageTag("da-DK"), "%.1f", it) } ?: "Alle",
+                        selected = choice == minScore,
+                        onClick = { scope.launch { settings.setMinScore(choice) } },
                     )
                 }
             }
@@ -242,4 +265,31 @@ internal fun formatBytes(bytes: Long): String = when {
     bytes >= 1024L * 1024 -> String.format(Locale.forLanguageTag("da-DK"), "%.0f MB", bytes / (1024.0 * 1024))
     bytes >= 1024 -> "${bytes / 1024} kB"
     else -> "$bytes B"
+}
+
+@Composable
+private fun ScoreChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(50)
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.height(44.dp).focusOnHover(),
+        shape = ClickableSurfaceDefaults.shape(shape),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = Color.Transparent,
+            contentColor = Homex.TextPrimary,
+            focusedContainerColor = Color.White,
+            focusedContentColor = Color.Black,
+        ),
+    ) {
+        Box(
+            Modifier
+                .fillMaxHeight()
+                .then(if (selected) Modifier.background(Homex.BrandGradient, shape) else Modifier.background(Color.White.copy(alpha = 0.08f), shape))
+                .padding(horizontal = 20.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(label, style = MaterialTheme.typography.titleSmall)
+        }
+    }
 }
