@@ -89,6 +89,10 @@ data class MetadataDto(
     val contentRating: String? = null,
     val studio: String? = null,
     val audienceRating: Double? = null,
+    /** Source of [audienceRating], e.g. `imdb://image.rating` or `themoviedb://image.rating`. */
+    val audienceRatingImage: String? = null,
+    /** All ratings (IMDb, Rotten Tomatoes, TMDB). Only on full metadata and related hubs. */
+    @SerialName("Rating") val ratings: List<RatingDto> = emptyList(),
     val thumb: String? = null,
     val art: String? = null,
     val duration: Long? = null,
@@ -189,3 +193,7 @@ object LenientStringSerializer : KSerializer<String> {
 
     override fun serialize(encoder: Encoder, value: String) = encoder.encodeString(value)
 }
+
+/** One entry of Plex's `Rating` list: `{"image": "imdb://image.rating", "value": 8.9, "type": "audience"}`. */
+@Serializable
+data class RatingDto(val image: String = "", val value: Double? = null, val type: String? = null)

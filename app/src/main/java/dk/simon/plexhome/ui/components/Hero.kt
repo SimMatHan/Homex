@@ -79,7 +79,7 @@ fun HeroText(item: MediaItem, imageUrls: ImageUrls, compact: Boolean, modifier: 
             }
         }
         Spacer(Modifier.height(10.dp))
-        HxMetaRow(metaParts(item) + listOfNotNull(formatRemaining(item)), rating = item.contentRating)
+        HxMetaRow(metaParts(item) + listOfNotNull(formatRemaining(item)), rating = item.contentRating, score = item.externalRating, criticScore = item.criticScore)
         item.summary?.let {
             Spacer(Modifier.height(10.dp))
             Text(

@@ -24,6 +24,7 @@
       "leafCount": 40,
       "viewedLeafCount": 0,
       "childCount": 4,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Franklin & Bash",
@@ -50,6 +51,28 @@
        },
        {
         "tag": "Kriminalitet"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 7.6,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 6.1,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.7,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 7.3,
+        "type": "audience"
        }
       ],
       "Role": [
@@ -80,6 +103,7 @@
       "leafCount": 20,
       "viewedLeafCount": 0,
       "childCount": 2,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Adventure Time: Fionna and Cake",
@@ -123,6 +147,28 @@
         "tag": "Sci-fi og Fantasy"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 8.6,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 10.0,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.1,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 8.7,
+        "type": "audience"
+       }
+      ],
       "Role": [
        {
         "tag": "Madeleine Martin"
@@ -151,6 +197,7 @@
       "leafCount": 8,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Welcome to Chippendales",
@@ -182,6 +229,28 @@
         "tag": "Komedie"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 7.3,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 7.0,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 6.7,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.5,
+        "type": "audience"
+       }
+      ],
       "Role": [
        {
         "tag": "Kumail Nanjiani"
@@ -210,6 +279,7 @@
       "leafCount": 39,
       "viewedLeafCount": 0,
       "childCount": 4,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Tulsa King",
@@ -241,6 +311,28 @@
         "tag": "Komedie"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 7.9,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 8.6,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 7.3,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 8.3,
+        "type": "audience"
+       }
+      ],
       "Role": [
        {
         "tag": "Sylvester Stallone"
@@ -269,6 +361,7 @@
       "leafCount": 8,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "The Boys Presents: Diabolical",
@@ -304,6 +397,28 @@
         "tag": "Sci-fi"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 6.8,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 9.7,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 6.9,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 7.1,
+        "type": "audience"
+       }
+      ],
       "Role": [
        {
         "tag": "Grey DeLisle"
@@ -332,6 +447,7 @@
       "leafCount": 54,
       "viewedLeafCount": 0,
       "childCount": 6,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Only Murders In The Building",
@@ -364,6 +480,28 @@
        },
        {
         "tag": "Thriller"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 8.0,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.ripe",
+        "value": 9.3,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.9,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 8.4,
+        "type": "audience"
        }
       ],
       "Role": [
@@ -402,6 +540,7 @@
       "leafCount": 8,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "4 Blocks Zero",
@@ -450,6 +589,7 @@
       "leafCount": 16,
       "viewedLeafCount": 0,
       "childCount": 2,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "30 Coins",
@@ -503,6 +643,7 @@
       "leafCount": 4,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Allen v. Farrow",
@@ -551,6 +692,7 @@
       "leafCount": 17,
       "viewedLeafCount": 0,
       "childCount": 2,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Avenue 5",
@@ -603,6 +745,7 @@
       "leafCount": 4,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Bad Behaviour",
@@ -656,6 +799,7 @@
       "leafCount": 2,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Billy Joel: And So It Goes",
@@ -717,6 +861,7 @@
       "leafCount": 314,
       "viewedLeafCount": 0,
       "childCount": 17,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Bob's Burgers",
@@ -770,6 +915,7 @@
       "leafCount": 53,
       "viewedLeafCount": 0,
       "childCount": 5,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Key & Peele",
@@ -828,6 +974,7 @@
       "leafCount": 95,
       "viewedLeafCount": 0,
       "childCount": 10,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Rick and Morty",
@@ -886,6 +1033,7 @@
       "leafCount": 63,
       "viewedLeafCount": 0,
       "childCount": 7,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "Solar Opposites",
@@ -939,6 +1087,7 @@
       "leafCount": 8,
       "viewedLeafCount": 0,
       "childCount": 1,
+      "audienceRatingImage": "themoviedb://image.rating",
       "Image": [
        {
         "alt": "This Giant Beast That is the Global Economy",

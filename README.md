@@ -232,6 +232,20 @@ A dry run against the server (Dec 2026) found 25–48 unwatched titles per servi
 is full. The best-rated lists are cached for a week, the popular-now lists for a day, matches
 for 30 days (misses 7 days).
 
+## Scores (IMDb / TMDB / Rotten Tomatoes)
+
+Recommendation posters, Top 10 cards and spotlight cards carry a small **IMDb 8,9** chip; the
+hero and the detail page also show it, plus Rotten Tomatoes critics (**RT 96 %**) when known.
+
+Verified with curl on the server: list endpoints (sections, search, guid lookup, continue
+watching) only have `audienceRating` with its source in `audienceRatingImage` – IMDb for the
+movie libraries, TMDB for the show libraries – and no `include…` parameter adds more. Full
+metadata (`/library/metadata/{id}`) and the `*.similar` related hub have the whole `Rating` list
+(IMDb, Rotten Tomatoes, TMDB). So the library matcher reads the full item once after a guid match
+(cached afterwards; cached hits were already re-read in full), which gives IMDb for shows in the
+service shelves and "Til dig"; "Fordi du så" gets it from the related hub. Elsewhere a show may
+show its TMDB score, labelled TMDB.
+
 ## Long press on "Fortsæt med at se"
 
 Holding OK on a card in "Fortsæt med at se" opens a menu: *Fortsæt afspilning*, *Fjern fra

@@ -74,13 +74,13 @@ object BecauseYouWatched {
         return withMatch(scored, profile)
     }
 
-    /** "Også med Zach Woods", "Også komedie", or the rating. */
+    /** "Også med Zach Woods", "Også komedie", or nothing (the score is on the poster). */
     internal fun caption(anchor: MediaItem, item: MediaItem): String {
         item.cast.take(4).firstOrNull { it in anchor.cast.take(6) }?.let { return "Også med $it" }
         item.directors.firstOrNull { it in anchor.directors }?.let { return "Samme instruktør" }
         val shared = Genres.canonical(item.genres).firstOrNull { it in Genres.canonical(anchor.genres) }
         if (shared != null) return "Også " + Genres.danishLabel(shared, shared).lowercase()
-        return item.audienceRating?.let { "★ " + ratingText(it) } ?: ""
+        return ""
     }
 
     private fun MediaItem.isSeen(): Boolean = viewCount > 0 || (viewedLeafCount ?: 0) > 0 || progress != null

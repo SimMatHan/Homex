@@ -90,7 +90,15 @@ fun HxBadge(text: String, modifier: Modifier = Modifier, highlight: Boolean = fa
 
 /** Metadata chips under a title: "2015 · 2 t 11 min · [11] · Action". Rating gets an outline box. */
 @Composable
-fun HxMetaRow(parts: List<String>, rating: String? = null, modifier: Modifier = Modifier) {
+fun HxMetaRow(
+    parts: List<String>,
+    rating: String? = null,
+    modifier: Modifier = Modifier,
+    /** IMDb/TMDB score, shown as a chip after the metadata. */
+    score: dk.simon.plexhome.domain.ExternalRating? = null,
+    /** Rotten Tomatoes critics %. */
+    criticScore: Int? = null,
+) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         parts.forEachIndexed { index, part ->
             if (index > 0) Text("•", color = Homex.TextTertiary, fontSize = 12.sp)
@@ -106,5 +114,7 @@ fun HxMetaRow(parts: List<String>, rating: String? = null, modifier: Modifier = 
                 Text(rating.removePrefix("dk/"), style = MaterialTheme.typography.labelMedium, color = Homex.TextPrimary)
             }
         }
+        score?.let { RatingChip(it, large = true) }
+        criticScore?.let { CriticChip(it) }
     }
 }

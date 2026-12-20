@@ -179,7 +179,7 @@ class PopularityRecommender(
             // Netflix has separate Top 10s for films and series, so "Nr. 5" needs to say which.
             best.source == PopularSource.NETFLIX_TOP10 ->
                 "Nr. ${best.rank} blandt " + if (best.type == PopularType.MOVIE) "film" else "serier"
-            best.kind == PopularKind.ALL_TIME -> item.audienceRating?.let { "Topbedømt · ★ ${ratingText(it)}" } ?: "Topbedømt"
+            best.kind == PopularKind.ALL_TIME -> "Topbedømt" // the score itself is on the poster
             else -> "Populær lige nu"
         }
 

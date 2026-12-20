@@ -159,6 +159,8 @@ fun PosterCard(
     modifier: Modifier = Modifier,
     badge: String? = null,
     badgeHighlight: Boolean = false,
+    /** Show the IMDb/TMDB score on the artwork (recommendation rows). */
+    showRating: Boolean = false,
 ) {
     MediaCard(
         width = PosterWidth,
@@ -172,6 +174,7 @@ fun PosterCard(
             Box(Modifier.fillMaxSize()) {
                 badge?.let { HxBadge(it, Modifier.align(Alignment.TopStart).padding(6.dp), highlight = badgeHighlight) }
                 if (item.isWatched) HxBadge("✓ SET", Modifier.align(Alignment.TopEnd).padding(6.dp))
+                if (showRating) item.externalRating?.let { RatingChip(it, Modifier.align(Alignment.BottomStart).padding(6.dp)) }
                 item.progress?.let { ProgressBar(it, Modifier.align(Alignment.BottomCenter)) }
             }
         },
@@ -194,6 +197,7 @@ fun RecommendationCard(
         PosterCard(
             item, imageUrl, onClick, onFocused, modifier,
             badge = badge, badgeHighlight = badge?.startsWith("TOP") == true,
+            showRating = true,
         )
         Spacer(Modifier.height(8.dp))
         match?.let { MatchText(it) }
@@ -230,7 +234,7 @@ fun Top10Card(
     Row(verticalAlignment = Alignment.Bottom) {
         Text(rank.toString(), style = number, modifier = Modifier.offset(y = 22.dp))
         Box(Modifier.offset(x = (-18).dp)) {
-            PosterCard(item, imageUrl, onClick, onFocused, modifier)
+            PosterCard(item, imageUrl, onClick, onFocused, modifier, showRating = true)
         }
     }
 }

@@ -76,8 +76,11 @@ class LibraryMatcher(
     private suspend fun byTmdbId(title: PopularTitle, api: PmsApi): MediaItem? {
         val plexGuid = provider.matches("tmdb://${title.tmdbId}", title.type.plexType)
             .mediaContainer.metadata.firstOrNull()?.guid ?: return null
-        return api.itemsByGuid(plexGuid).mediaContainer.metadata
-            .firstOrNull { it.type == typeName(title) }?.toMediaItem()
+        val found = api.itemsByGuid(plexGuid).mediaContainer.metadata
+            .firstOrNull { it.type == typeName(title) } ?: return null
+        // The guid lookup has no `Rating` list; the full item has IMDb (also for shows).
+        return safely { api.metadata(found.ratingKey).mediaContainer.metadata.firstOrNull()?.toMediaItem() }
+            ?: found.toMediaItem()
     }
 
     private suspend fun byTitle(title: PopularTitle, api: PmsApi): MediaItem? {
