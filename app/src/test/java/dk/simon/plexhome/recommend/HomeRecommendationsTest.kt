@@ -89,7 +89,7 @@ class HomeRecommendationsTest {
         assertEquals(PopularSource.NETFLIX, shelves.single().service)
         val first = shelves.single().entries.first()
         assertEquals("t1", first.item.ratingKey) // Top 10 nr. 1 leads
-        assertEquals("Nr. 1 lige nu", first.reason)
+        assertEquals("Nr. 1 blandt film", first.reason)
         assertEquals(1, first.top10Rank)
         assertEquals("Netflix", first.service)
     }
