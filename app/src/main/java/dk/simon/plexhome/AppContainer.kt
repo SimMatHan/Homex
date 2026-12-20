@@ -6,6 +6,9 @@ import dk.simon.plexhome.data.PlexClientInfo
 import dk.simon.plexhome.data.PlexHeadersInterceptor
 import dk.simon.plexhome.data.PlexTokenProvider
 import dk.simon.plexhome.data.sessionTokenFor
+import dk.simon.plexhome.tvguide.LiveLauncher
+import dk.simon.plexhome.tvguide.TvGuideRepository
+import dk.simon.plexhome.tvguide.TvTidApi
 import dk.simon.plexhome.data.AccountCheck
 import dk.simon.plexhome.data.ServerHealth
 import dk.simon.plexhome.data.ServerHealthInterceptor
@@ -51,6 +54,7 @@ import dk.simon.plexhome.recommend.PlexRecommendationSource
 import dk.simon.plexhome.recommend.RuleBasedRecommender
 import dk.simon.plexhome.recommend.popular.CachedPopularList
 import dk.simon.plexhome.recommend.popular.DanishService
+import dk.simon.plexhome.recommend.popular.PopularKind
 import dk.simon.plexhome.recommend.popular.PopularList
 import dk.simon.plexhome.recommend.popular.PopularType
 import dk.simon.plexhome.recommend.popular.TmdbApi
@@ -264,6 +268,15 @@ class AppContainer(context: Context) {
                                 delegate = TmdbServiceList(tmdb, service, type),
                             ),
                         )
+                        // Best rated in the service's Danish catalogue: changes slowly, cached a week.
+                        add(
+                            CachedPopularList(
+                                file = cacheDir.resolve("popular_tmdb_${service.name}_${type.name}_top.json".lowercase()),
+                                json = json,
+                                maxAgeMillis = 7L * 24 * 60 * 60 * 1000,
+                                delegate = TmdbServiceList(tmdb, service, type, size = 20, kind = PopularKind.ALL_TIME),
+                            ),
+                        )
                     }
                 }
             }
@@ -306,6 +319,18 @@ class AppContainer(context: Context) {
         recommender.invalidate()
         tasteRecommender.invalidate()
     }
+
+    // ---- TV-guide (TVTid) and "Se live" ----
+
+    private val tvTidApi: TvTidApi = Retrofit.Builder()
+        .baseUrl(TvTidApi.BASE_URL)
+        .client(okHttp) // no Plex token goes to other hosts (sessionTokenFor)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(TvTidApi::class.java)
+
+    val tvGuide = TvGuideRepository(tvTidApi)
+    val liveLauncher = LiveLauncher(context.applicationContext)
 
     // ---- Google TV "Continue watching" (phase 6) ----
 

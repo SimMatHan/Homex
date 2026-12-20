@@ -35,6 +35,8 @@ class ImageUrls(private val serverUri: String) {
             ?.toHttpUrl()?.newBuilder()?.addQueryParameter("X-Plex-Token", token)?.build()?.toString()
     fun landscape(path: String?) = transcode(path, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT)
     fun backdrop(path: String?) = transcode(path, BACKDROP_WIDTH, BACKDROP_HEIGHT)
+    /** Wide "Udvalgt til dig" cards (300 dp). */
+    fun spotlight(path: String?) = transcode(path, SPOTLIGHT_WIDTH, SPOTLIGHT_HEIGHT)
 
     /** Title logos keep their transparency (the transcoder returns PNG with alpha – verified). */
     fun logo(path: String?) = transcode(path, LOGO_WIDTH, LOGO_HEIGHT)
@@ -45,6 +47,8 @@ class ImageUrls(private val serverUri: String) {
         const val POSTER_HEIGHT = 300
         const val LANDSCAPE_WIDTH = 344
         const val LANDSCAPE_HEIGHT = 194
+        const val SPOTLIGHT_WIDTH = 600
+        const val SPOTLIGHT_HEIGHT = 338
         const val BACKDROP_WIDTH = 960
         const val BACKDROP_HEIGHT = 540
         const val LOGO_WIDTH = 640

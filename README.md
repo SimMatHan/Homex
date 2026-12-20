@@ -212,6 +212,60 @@ Rule-based, from the user's own history, no external services (`recommend/`):
   client so Plex headers/tokens never reach TMDB.
 - On the Chromecast: 153 popular titles from 13 lists, 110 found on the server, 8.4 s first run.
 
+## Recommendations v3 – service shelves, "Fordi du så", spotlight
+
+Hjem now has, after "Fortsæt med at se":
+
+1. **Udvalgt til dig** – wide spotlight cards (artwork, title logo, service tag or Top 10 rank,
+   "NN % match", reason). The match is relative to the row: the best fit for your taste is 98 %.
+2. The two Netflix Top 10 rows.
+3. **Fordi du så X** – Plex's own similar titles (`library/metadata/{id}/related`, only the
+   `*.similar` hubs) for your most important recent show and movie, re-ranked by taste, with
+   captions such as "Også med Zach Woods" or "Også komedie".
+4. **[SERVICE] Det bedste – klar hos dig** – one shelf per streaming service (Netflix, Prime Video,
+   HBO Max, Viaplay, TV 2 Play, DRTV) with what is popular there now *and* the service's best rated
+   titles of all time (TMDB `sort_by=vote_average.desc`, ≥ 1000 votes for films / 300 for shows,
+   verified with curl), limited to unwatched titles that the server has. Ordered by popularity
+   (65 %) and taste (35 %); shelves with fewer than 5 titles are hidden.
+
+A dry run against the server (Dec 2026) found 25–48 unwatched titles per service, so every shelf
+is full. The best-rated lists are cached for a week, the popular-now lists for a day, matches
+for 30 days (misses 7 days).
+
+## Long press on "Fortsæt med at se"
+
+Holding OK on a card in "Fortsæt med at se" opens a menu: *Fortsæt afspilning*, *Fjern fra
+Fortsæt med at se*, *Markér som set*, *Gå til serien / Mere info*, *Annuller*.
+
+- **Fjern** calls `PUT /actions/removeFromContinueWatching?ratingKey=…` (the path the Plex app
+  itself uses, found in its bundle; PUT as in Plex Web). Confirmed in use on 20 Dec 2026: titles
+  removed from the TV disappeared from the server's `hubs/continueWatching` (8 → 4). The card
+  disappears at once and comes back with a message if the server refuses; Plex keeps the progress.
+  Holding OK opens the menu; the still-held OK is ignored (`HeldSelectGuard`) so letting go does
+  not pick the first item.
+- **Markér som set** uses the verified `:/scrobble`; for an episode the next one then appears.
+- Google TV's own "Continue watching" row is updated as well.
+
+## TV-guide (Danish TV, "Se live")
+
+A menu item **TV-guide** shows the household's channels – DR1, DR2, DR Ramasjang, TV3+, TV3 Sport,
+TV3 Max and See (`LiveTargets`): what is on now with a progress bar and what comes next.
+"Hele dagen" opens the channel's timeline for today and the next six days; OK on a programme
+shows its description and picture.
+
+- **Data**: TV 2's TVTid (`https://tvtid-api.api.tv2.dk/api/tvtid/v1/`, the API behind
+  tvtid.tv2.dk, no login): `schedules/channels`, `epg/dayviews/{date}?ch=…` (one request for all
+  channels, cached 30 min) and `schedules/channels/{id}/programs/{id}`. Verified with curl,
+  fixtures `tvtid_*.json`. The Plex server has no tuner (`/media/providers` lists only the library),
+  so live pictures cannot come from Plex.
+- **Se live** opens the channel in its own app (links checked on the TV with
+  `adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d <url> <pkg>`):
+  DR channels via DRTV `https://www.dr.dk/drtv/kanal/{slug}`, which starts the channel directly
+  (tried on the TV). TV3+, TV3 Sport, TV3 Max and See via Norlys Play (`com.teracom.dk.boxerplay`),
+  which only has `norlysplay://tvguide` / `frontpage`, so its own TV guide opens and the channel
+  is picked there. If a link does not resolve, the app is started instead.
+- The guide keeps working when the Plex server is offline.
+
 ## Google TV "Continue watching" (phase 6, experimental)
 
 - In-progress titles (>1 min, <90 %) are published with the legacy Watch Next API

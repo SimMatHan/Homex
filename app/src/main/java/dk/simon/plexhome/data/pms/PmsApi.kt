@@ -4,6 +4,7 @@ import dk.simon.plexhome.data.model.MediaContainerResponse
 import okhttp3.ResponseBody
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.QueryMap
@@ -73,6 +74,10 @@ interface PmsApi {
     ): MediaContainerResponse
 
     /** Genres used in a library; keys are global tag ids and can be OR-combined: genre=606,1036913. */
+    /** Similar titles and "more with …" hubs (verified with curl, fixtures/pms_related_*.json). */
+    @GET("library/metadata/{ratingKey}/related")
+    suspend fun related(@Path("ratingKey") ratingKey: String, @Query("count") count: Int = 24): MediaContainerResponse
+
     @GET("library/sections/{sectionId}/genre")
     suspend fun sectionGenres(@Path("sectionId") sectionId: String): MediaContainerResponse
 
@@ -111,6 +116,14 @@ interface PmsApi {
         @Query("key") ratingKey: String,
         @Query("identifier") identifier: String = LIBRARY_IDENTIFIER,
     ): ResponseBody
+
+    /**
+     * Hides an item from "Fortsæt med at se" (Plex keeps the watch state). The path is the one the
+     * Plex app itself uses (found in its bundle); PUT as in Plex Web. Confirmed on the TV: removed
+     * titles disappear from hubs/continueWatching.
+     */
+    @PUT("actions/removeFromContinueWatching")
+    suspend fun removeFromContinueWatching(@Query("ratingKey") ratingKey: String): ResponseBody
 
     @GET("video/:/transcode/universal/stop")
     suspend fun stopTranscode(@Query("session") session: String): ResponseBody

@@ -54,12 +54,19 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import dk.simon.plexhome.data.pms.ImageUrls
 import dk.simon.plexhome.domain.MediaItem
+import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.ui.components.ArtworkBackdrop
 import dk.simon.plexhome.ui.components.HeroText
 import dk.simon.plexhome.ui.components.HxButton
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.LandscapeCard
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.RowBleed
+import dk.simon.plexhome.ui.components.bleedStart
+import dk.simon.plexhome.ui.components.ServiceTag
+import dk.simon.plexhome.ui.components.SpotlightCard
+import dk.simon.plexhome.ui.components.serviceColor
+import dk.simon.plexhome.ui.components.HxBadge
 import dk.simon.plexhome.ui.components.rememberImagePrefetcher
 import dk.simon.plexhome.ui.components.RecommendationCard
 import dk.simon.plexhome.ui.components.SkeletonCard
@@ -71,7 +78,7 @@ import dk.simon.plexhome.ui.theme.RowTitleStyle
 import kotlinx.coroutines.delay
 
 /** Left edge of content, right of the collapsed menu. */
-val ContentStart = RailCollapsedWidth + 36.dp
+val ContentStart = RailCollapsedWidth + 48.dp
 
 @Composable
 fun HomeScreen(
@@ -95,17 +102,55 @@ fun HomeScreen(
             HomeError(error, onRetry = viewModel::retry, onOpenSettings = onOpenSettings)
             return@Surface
         }
-        BrowseLayout(
-            rows = state.rows,
-            featured = state.featured,
-            imageUrls = imageUrls,
-            restoreTarget = viewModel.lastFocused,
-            onRememberFocus = { viewModel.lastFocused = it },
-            onOpenItem = onOpenItem,
-            onPlay = onPlay,
-        )
+        var actionsFor by remember { mutableStateOf<MediaItem?>(null) }
+        val continueRow = remember { FocusRequester() }
+        var refocusContinue by remember { mutableIntStateOf(0) }
+        // After the menu closes, focus goes back to the "Fortsæt med at se" row (the card that was
+        // removed is gone, so the row's focus restorer picks its neighbour).
+        LaunchedEffect(refocusContinue) {
+            if (refocusContinue == 0) return@LaunchedEffect
+            repeat(10) {
+                delay(32)
+                if (continueRow.tryRequestFocus()) return@LaunchedEffect
+            }
+        }
+        Box(Modifier.fillMaxSize()) {
+            BrowseLayout(
+                rows = state.rows,
+                featured = state.featured,
+                imageUrls = imageUrls,
+                restoreTarget = viewModel.lastFocused,
+                onRememberFocus = { viewModel.lastFocused = it },
+                onOpenItem = onOpenItem,
+                onPlay = onPlay,
+                continueActions = ContinueRowActions(onLongPress = { actionsFor = it }, rowRequester = continueRow),
+            )
+            NoticeToast(
+                state.notice,
+                onShown = viewModel::clearNotice,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 36.dp),
+            )
+            actionsFor?.let { item ->
+                ItemActionsDialog(
+                    item = item,
+                    actions = listOf(
+                        ItemAction("Fortsæt afspilning", HxIcons.Play) { onPlay(item) },
+                        ItemAction("Fjern fra Fortsæt med at se", HxIcons.Remove) { viewModel.removeFromContinueWatching(item) },
+                        ItemAction("Markér som set", HxIcons.Check) { viewModel.markWatched(item) },
+                        ItemAction(if (item.type == MediaType.EPISODE) "Gå til serien" else "Mere info", HxIcons.Info) { onOpenItem(item) },
+                    ),
+                    onDismiss = {
+                        actionsFor = null
+                        refocusContinue++
+                    },
+                )
+            }
+        }
     }
 }
+
+/** Long-press support for the "Fortsæt med at se" row. */
+class ContinueRowActions(val onLongPress: (MediaItem) -> Unit, val rowRequester: FocusRequester)
 
 /**
  * Netflix/Viaplay-style page: full-bleed artwork, a billboard with buttons on top, rows below.
@@ -121,6 +166,7 @@ fun BrowseLayout(
     onRememberFocus: (FocusTarget?) -> Unit,
     onOpenItem: (MediaItem) -> Unit,
     onPlay: (MediaItem) -> Unit,
+    continueActions: ContinueRowActions? = null,
 ) {
     var focusedCard by remember { mutableStateOf<MediaItem?>(null) }
     var focusedRowId by remember { mutableStateOf(restoreTarget?.rowId) }
@@ -194,6 +240,7 @@ fun BrowseLayout(
                     focusedRowId = null
                     onRememberFocus(null)
                 },
+                continueActions = continueActions,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -267,6 +314,7 @@ fun RowsList(
     onFocusItem: (rowId: String, item: MediaItem) -> Unit,
     onFocusLeftRows: () -> Unit,
     modifier: Modifier = Modifier,
+    continueActions: ContinueRowActions? = null,
 ) {
     // Coming back from a detail page: focus the card that had focus before.
     val requester = remember { FocusRequester() }
@@ -309,7 +357,7 @@ fun RowsList(
         ) {
             items(rows, key = { it.id }) { row ->
                 Column {
-                    Text(row.title, style = RowTitleStyle, modifier = Modifier.padding(top = 6.dp))
+                    RowHeader(row, Modifier.padding(top = 6.dp))
                     CompositionLocalProvider(LocalBringIntoViewSpec provides defaultSpec) {
                         RowBody(
                             row = row,
@@ -321,6 +369,7 @@ fun RowsList(
                             },
                             focusKey = restoreTarget?.takeIf { it.rowId == row.id }?.ratingKey,
                             requester = requester,
+                            continueActions = continueActions.takeIf { row.kind == RowKind.CONTINUE_WATCHING },
                         )
                     }
                 }
@@ -337,20 +386,21 @@ private fun RowBody(
     onFocusItem: (MediaItem) -> Unit,
     focusKey: String?,
     requester: FocusRequester,
+    continueActions: ContinueRowActions? = null,
 ) {
     val landscape = row.kind == RowKind.CONTINUE_WATCHING
     // Small left padding lets the first card zoom without being clipped.
-    val rowPadding = PaddingValues(start = 2.dp, end = 64.dp, top = 14.dp, bottom = 14.dp)
+    val rowPadding = PaddingValues(start = RowBleed + 2.dp, end = 64.dp, top = 14.dp, bottom = 14.dp)
     fun mod(key: String) = if (key == focusKey) Modifier.focusRequester(requester) else Modifier
 
     when (val content = row.content) {
-        RowContent.Loading -> LazyRow(contentPadding = rowPadding, horizontalArrangement = Arrangement.spacedBy(14.dp), userScrollEnabled = false) {
+        RowContent.Loading -> LazyRow(modifier = Modifier.bleedStart(), contentPadding = rowPadding, horizontalArrangement = Arrangement.spacedBy(14.dp), userScrollEnabled = false) {
             items(8) { SkeletonCard(landscape) }
         }
         RowContent.Failed -> RowMessage("Kunne ikke hente denne række.")
         is RowContent.Placeholder -> RowMessage(content.message)
         is RowContent.Ranked -> LazyRow(
-            modifier = Modifier.focusRestorer(),
+            modifier = Modifier.bleedStart().focusRestorer(),
             contentPadding = rowPadding,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -358,21 +408,41 @@ private fun RowBody(
                 Top10Card(rank, item, imageUrls.poster(item.posterPath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
             }
         }
-        is RowContent.Recommended -> LazyRow(
-            modifier = Modifier.focusRestorer(),
-            contentPadding = rowPadding,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            items(content.recommendations, key = { it.item.ratingKey }) { rec ->
-                RecommendationCard(
-                    item = rec.item,
-                    reason = rec.reason,
-                    badge = rec.badge,
-                    imageUrl = imageUrls.poster(rec.item.posterPath),
-                    onClick = { onOpenItem(rec.item) },
-                    onFocused = { onFocusItem(rec.item) },
-                    modifier = mod(rec.item.ratingKey),
-                )
+        is RowContent.Recommended -> if (row.kind == RowKind.FOR_YOU) {
+            LazyRow(
+                modifier = Modifier.bleedStart().focusRestorer(),
+                contentPadding = rowPadding,
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                items(content.recommendations, key = { it.item.ratingKey }) { rec ->
+                    SpotlightCard(
+                        rec = rec,
+                        imageUrls = imageUrls,
+                        onClick = { onOpenItem(rec.item) },
+                        onFocused = { onFocusItem(rec.item) },
+                        modifier = mod(rec.item.ratingKey),
+                    )
+                }
+            }
+        } else {
+            LazyRow(
+                modifier = Modifier.bleedStart().focusRestorer(),
+                contentPadding = rowPadding,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                items(content.recommendations, key = { it.item.ratingKey }) { rec ->
+                    RecommendationCard(
+                        item = rec.item,
+                        reason = rec.reason,
+                        // Service shelves carry the service in their heading; only Top 10 ranks on the poster.
+                        badge = if (row.kind == RowKind.SERVICE) rec.top10Rank?.let { "TOP $it" } else rec.badge,
+                        imageUrl = imageUrls.poster(rec.item.posterPath),
+                        onClick = { onOpenItem(rec.item) },
+                        onFocused = { onFocusItem(rec.item) },
+                        modifier = mod(rec.item.ratingKey),
+                        match = rec.match,
+                    )
+                }
             }
         }
         is RowContent.Loaded -> if (content.items.isEmpty()) {
@@ -381,13 +451,16 @@ private fun RowBody(
             val startIndex = focusKey?.let { key -> content.items.indexOfFirst { it.ratingKey == key } }?.coerceAtLeast(0) ?: 0
             LazyRow(
                 state = rememberLazyListState(initialFirstVisibleItemIndex = startIndex),
-                modifier = Modifier.focusRestorer(),
+                modifier = Modifier.bleedStart().then(continueActions?.let { Modifier.focusRequester(it.rowRequester) } ?: Modifier).focusRestorer(),
                 contentPadding = rowPadding,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 itemsIndexed(content.items, key = { _, it -> it.ratingKey }) { _, item ->
                     if (landscape) {
-                        LandscapeCard(item, imageUrls.landscape(item.landscapePath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
+                        LandscapeCard(
+                            item, imageUrls.landscape(item.landscapePath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey),
+                            onLongClick = continueActions?.let { actions -> { actions.onLongPress(item) } },
+                        )
                     } else {
                         PosterCard(item, imageUrls.poster(item.posterPath), { onOpenItem(item) }, { onFocusItem(item) }, mod(item.ratingKey))
                     }
@@ -436,6 +509,40 @@ internal fun HomeRow.items(): List<MediaItem> = when (val c = content) {
 }
 
 /** The card artwork URLs of a row, in order (same URLs the cards request). */
-internal fun HomeRow.cardImageUrls(imageUrls: ImageUrls): List<String?> =
-    if (kind == RowKind.CONTINUE_WATCHING) items().map { imageUrls.landscape(it.landscapePath) }
-    else items().map { imageUrls.poster(it.posterPath) }
+internal fun HomeRow.cardImageUrls(imageUrls: ImageUrls): List<String?> = when (kind) {
+    RowKind.CONTINUE_WATCHING -> items().map { imageUrls.landscape(it.landscapePath) }
+    RowKind.FOR_YOU -> items().flatMap { listOf(imageUrls.spotlight(it.backdropPath ?: it.landscapePath), imageUrls.logo(it.logoPath)) }
+    else -> items().map { imageUrls.poster(it.posterPath) }
+}
+
+/**
+ * Row heading. Service shelves get the service's coloured tag in front ("[HBO MAX] Det bedste –
+ * klar hos dig"); "Udvalgt til dig" gets the brand gradient tag. Same height as a plain title,
+ * which the focused-row scrolling relies on.
+ */
+@Composable
+private fun RowHeader(row: HomeRow, modifier: Modifier = Modifier) {
+    when {
+        row.kind == RowKind.SERVICE && row.service != null -> Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            ServiceTag(row.service.label, serviceColor(row.service), large = true)
+            Spacer(Modifier.width(12.dp))
+            Text("Det bedste – klar hos dig", style = RowTitleStyle)
+        }
+        row.kind == RowKind.FOR_YOU -> Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            Text(row.title, style = RowTitleStyle)
+            Spacer(Modifier.width(12.dp))
+            HxBadge("PERSONLIGT", highlight = true)
+        }
+        row.kind == RowKind.CONTINUE_WATCHING -> Row(modifier, verticalAlignment = Alignment.Bottom) {
+            Text(row.title, style = RowTitleStyle)
+            Spacer(Modifier.width(14.dp))
+            Text(
+                "Hold OK nede for flere valg",
+                style = MaterialTheme.typography.labelMedium,
+                color = Homex.TextTertiary,
+                modifier = Modifier.padding(bottom = 3.dp),
+            )
+        }
+        else -> Text(row.title, style = RowTitleStyle, modifier = modifier)
+    }
+}

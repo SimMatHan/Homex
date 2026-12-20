@@ -64,13 +64,15 @@ class TmdbServiceList(
     private val type: PopularType,
     private val today: () -> LocalDate = LocalDate::now,
     private val size: Int = 15,
+    /** NOW = popular recent releases; ALL_TIME = best rated in the service's Danish catalogue. */
+    private val kind: PopularKind = PopularKind.NOW,
 ) : PopularList {
 
     override suspend fun fetch(): List<PopularTitle> =
         api.discover(if (type == PopularType.MOVIE) "movie" else "tv", filters())
             .results.take(size)
             .mapIndexed { index, result ->
-                PopularTitle(result.displayTitle, type, service.source, index + 1, result.id, result.year)
+                PopularTitle(result.displayTitle, type, service.source, index + 1, result.id, result.year, kind)
             }
 
     internal fun filters(): Map<String, String> = buildMap {
@@ -79,6 +81,13 @@ class TmdbServiceList(
         put("with_watch_monetization_types", "flatrate")
         put("sort_by", "popularity.desc")
         put("language", "da-DK")
+        if (kind == PopularKind.ALL_TIME) {
+            // Verified with curl: HBO Max DK → The Dark Knight, Chernobyl, The Wire, …
+            put("sort_by", "vote_average.desc")
+            put("vote_count.gte", if (type == PopularType.MOVIE) "1000" else "300")
+            if (type == PopularType.SHOW) put("without_genres", "10762,10763,10766")
+            return@buildMap
+        }
         if (type == PopularType.MOVIE) {
             put("primary_release_date.gte", today().minusMonths(18).toString())
             put("vote_count.gte", "30")

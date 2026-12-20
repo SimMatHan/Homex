@@ -1,0 +1,173 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+   "genre_ids": [
+    28,
+    53,
+    80
+   ],
+   "id": 155,
+   "title": "The Dark Knight",
+   "original_language": "en",
+   "original_title": "The Dark Knight",
+   "overview": "Batman sætter sig for at udslette organiseret kriminalitet i Gotham med hjælp fra kriminalbetjenten Jim Gorden og den offentlige anklager Harvey Dent. Men de tre bliver hurtigt bytte for den kriminelle bagmand Jokeren, som kaster Gotham ud i det rene anarki og tvinger Batman tættere på at overtræde den hårfine grænse mellem at være helt og blot selvtægtsudøver.",
+   "popularity": 55.8476,
+   "poster_path": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+   "release_date": "2008-07-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.542,
+   "vote_count": 37718
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg",
+   "genre_ids": [
+    12,
+    14,
+    28
+   ],
+   "id": 122,
+   "title": "Ringenes herre - Kongen vender tilbage",
+   "original_language": "en",
+   "original_title": "The Lord of the Rings: The Return of the King",
+   "overview": "Mordors mørke har spredt sig ud i de fleste af Gondors afkroge, og det sidste store slag om Midgård nærmer sig. Gandalf drager mod Minas Tirith for endnu en gang at stå side om side med menneskene i den forestående krig. Aragorn må se sin sande identitet som tronarving i øjnene og drage ud på en farefuld færd med de trofaste følgesvende Gimli og Legolas for at konfrontere De Dødes Hær, der for mange år siden svor kongen troskab. I mellemtiden kæmper trioen bestående af Frodo, Sam og Gollum stadig med at nå frem til Mordor i tide, så de kan tilintetgøre Ringen en gang for alle. Men Ringen har sin egen vilje og vil gøre alt for at nå tilbage til sin herre, Sauron.",
+   "popularity": 38.6364,
+   "poster_path": "/wolCSVCCwaH8vAP7efFgKLETq6V.jpg",
+   "release_date": "2003-12-17",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.51,
+   "vote_count": 28104
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+   "genre_ids": [
+    12,
+    18,
+    878
+   ],
+   "id": 157336,
+   "title": "Interstellar",
+   "original_language": "en",
+   "original_title": "Interstellar",
+   "overview": "I en nær fremtid er Jordens ressourcer udpinte, og menneskehedens dage er talte. Men så opdager videnskaben et ormehul, som muliggør rejser gennem tid og rum. Ingeniøren og enkemanden Cooper melder sig til at drage ud i det ukendte for at finde et frugtbart levested for menneskeracen i en anden galakse - også selv om det betyder, at han må forlade sine teenagebørn i et uvist antal år.",
+   "popularity": 73.3646,
+   "poster_path": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+   "release_date": "2014-11-04",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.495,
+   "vote_count": 42327
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+   "genre_ids": [
+    12,
+    14,
+    28
+   ],
+   "id": 120,
+   "title": "Ringenes herre - Eventyret om ringen",
+   "original_language": "en",
+   "original_title": "The Lord of the Rings: The Fellowship of the Ring",
+   "overview": "I en stille del af Midgaard lever hobbitterne, der er glade for mad og fester. I mens opruster mørkets fyrste Lord Sauron, og horder af orker hærger landet mod øst. Sauron mangler kun én ting for at lægge verden for sine fødder: en magisk ring med enorme kræfter. Skæbnen vil at hobbitten Frodo får til opgave at skaffe den af vejen, før Sauron får fingre i den",
+   "popularity": 46.1274,
+   "poster_path": "/d0uzXaMl7idrwSPTxaIjpCvrVxI.jpg",
+   "release_date": "2001-12-18",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.5,
+   "vote_count": 29156
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/6G73mNyooWAEQTpckPSnFxFoNmc.jpg",
+   "genre_ids": [
+    12,
+    14,
+    28
+   ],
+   "id": 121,
+   "title": "Ringenes herre - De to tårne",
+   "original_language": "en",
+   "original_title": "The Lord of the Rings: The Two Towers",
+   "overview": "De to vildfarne hobitter, Frodo og Sam, har begivet sig ud på den farefulde færd mod Mordor for at tilintetgøre ringen. De opdager dog snart, at den mystiske Gollum følger i deres fodspor. Da de fanger ham, viser det sig, at han selv lider af ringens eftervirkninger og han lover, at han vil vise dem vejen til Mordors sorte port, hvis de til gengæld vil sætte ham fri. Men det er ikke alle, der har lige stor tiltro til den nye rejsefælle. Imens ankommer Aragorn, Legolas og Gimli til Rohans rige, hvor den engang så mægtige Théoden er faldet i kløerne på den hvide troldmand Saruman.",
+   "popularity": 28.2182,
+   "poster_path": "/woYol3M7mKaaHouVxsh6sCgZ7yk.jpg",
+   "release_date": "2002-12-18",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.435,
+   "vote_count": 25236
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/5En0fmDagt3Pk8d7P3uTwfeQceg.jpg",
+   "genre_ids": [
+    18,
+    35,
+    36
+   ],
+   "id": 490132,
+   "title": "Green Book",
+   "original_language": "en",
+   "original_title": "Green Book",
+   "overview": "I 60'ernes USA hyres den italiensk-amerikanske udsmider Tony Lip som chauffør for den sorte klavervirtuos Don Shirley. Don skal på koncertturné, og det umage par må gøre brug af en rejseguide til, hvilke restauranter og hoteller der tager imod afroamerikanere for at sikre, at han ikke nægtes servering. Undervejs bliver Tony og Don konfronteret med deres egne fordomme, og de får øjnene op for alt det, de har til fælles.",
+   "popularity": 16.8831,
+   "poster_path": "/kYW3qfYK3r4UhyJ6R7djh4wrZJX.jpg",
+   "release_date": "2018-11-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.223,
+   "vote_count": 13642
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+   "genre_ids": [
+    27,
+    878
+   ],
+   "id": 348,
+   "title": "Alien - den 8. passager",
+   "original_language": "en",
+   "original_title": "Alien",
+   "overview": "Rumskibet Nostromo fungerer som slæbebåd i rummet og er netop nu ved at fragte et kæmpe raffinaderi. De modtager et nødsignal der kunne tyde på intelligent liv, og da de undersøger sagen finder de en mængde pupper. Op af en af pupperne springer en fremmed livsform. Og da det senere bliver klart at den har lagt æg inde i kroppen på et af besætningsmedlemmer kan alle tiders mareridt begynde.",
+   "popularity": 24.4868,
+   "poster_path": "/9MNrHxn484HZl948Tx1bjwhMUDO.jpg",
+   "release_date": "1979-05-25",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.177,
+   "vote_count": 17340
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+   "genre_ids": [
+    878,
+    12
+   ],
+   "id": 693134,
+   "title": "Dune: Part Two",
+   "original_language": "en",
+   "original_title": "Dune: Part Two",
+   "overview": "Følg Paul Atreides mytiske rejse, mens han forenes med Chani og Fremen, mens han er på hævnens vej mod de sammensvorne, der ødelagde hans familie. Over for et valg mellem sit livs kærlighed og skæbnen for det kendte univers, bestræber Paul sig på at forhindre en frygtelig fremtid, som kun han kan forudse.",
+   "popularity": 116.3978,
+   "poster_path": "/eAiKuHifVXObxAmjcuq15l2O6SN.jpg",
+   "release_date": "2024-02-27",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.143,
+   "vote_count": 9347
+  }
+ ],
+ "total_pages": 11,
+ "total_results": 209
+}

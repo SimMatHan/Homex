@@ -51,6 +51,8 @@ import dk.simon.plexhome.data.pms.toMediaItem
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.ui.components.HxIcons
 import dk.simon.plexhome.ui.components.PosterCard
+import dk.simon.plexhome.ui.components.RowBleed
+import dk.simon.plexhome.ui.components.bleedStart
 import dk.simon.plexhome.ui.components.tryRequestFocus
 import dk.simon.plexhome.ui.home.ContentStart
 import dk.simon.plexhome.ui.theme.Homex
@@ -127,8 +129,9 @@ fun SearchScreen(viewModel: SearchViewModel, imageUrls: ImageUrls, onOpenItem: (
                 state.searching && state.results.isEmpty() -> Text("Søger …", color = Homex.TextTertiary)
                 state.results.isEmpty() -> Text("Intet fundet for \"${state.query}\".", color = Homex.TextTertiary)
                 else -> LazyVerticalGrid(
+                    modifier = Modifier.bleedStart(),
                     columns = GridCells.Adaptive(124.dp),
-                    contentPadding = PaddingValues(vertical = 12.dp, horizontal = 4.dp),
+                    contentPadding = PaddingValues(top = 12.dp, bottom = 12.dp, start = RowBleed + 4.dp, end = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {

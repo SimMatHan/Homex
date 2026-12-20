@@ -1,0 +1,755 @@
+{
+ "MediaContainer": {
+  "size": 2,
+  "Hub": [
+   {
+    "hubIdentifier": "movie.similar",
+    "title": "Related Movies",
+    "type": "movie",
+    "size": 6,
+    "Metadata": [
+     {
+      "ratingKey": "253769",
+      "key": "/library/metadata/253769",
+      "type": "movie",
+      "title": "How to Rob a Bank",
+      "contentRating": "R",
+      "summary": "Filmen handler om Ryan og hans bande, der begår spektakulære bankrøverier og liv",
+      "audienceRating": 6.3,
+      "year": 2026,
+      "thumb": "/library/metadata/253769/thumb/1797386743",
+      "art": "/library/metadata/253769/art/1797386743",
+      "duration": 7547157,
+      "originallyAvailableAt": "2026-11-11",
+      "Image": [
+       {
+        "alt": "How to Rob a Bank",
+        "type": "coverPoster",
+        "url": "/library/metadata/253769/thumb/1797386743"
+       },
+       {
+        "alt": "How to Rob a Bank",
+        "type": "background",
+        "url": "/library/metadata/253769/art/1797386743"
+       },
+       {
+        "alt": "How to Rob a Bank",
+        "type": "clearLogo",
+        "url": "/library/metadata/253769/clearLogo/1797386743"
+       },
+       {
+        "alt": "How to Rob a Bank",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/253769/squareArt/1797386743"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Kriminalitet"
+       },
+       {
+        "tag": "Thriller"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Drama"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "David Leitch"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Nicholas Hoult"
+       },
+       {
+        "tag": "Zoë Kravitz"
+       },
+       {
+        "tag": "Pete Davidson"
+       }
+      ]
+     },
+     {
+      "ratingKey": "154455",
+      "key": "/library/metadata/154455",
+      "type": "movie",
+      "title": "A Minecraft Movie",
+      "contentRating": "dk/11",
+      "summary": "Garrett, Henry, Natalie og Dawn føres uventet ind i det digitale Minecraft-unive",
+      "audienceRating": 5.6,
+      "year": 2025,
+      "thumb": "/library/metadata/154455/thumb/1781317314",
+      "art": "/library/metadata/154455/art/1781317314",
+      "duration": 6054840,
+      "originallyAvailableAt": "2025-04-02",
+      "Image": [
+       {
+        "alt": "A Minecraft Movie",
+        "type": "coverPoster",
+        "url": "/library/metadata/154455/thumb/1781317314"
+       },
+       {
+        "alt": "A Minecraft Movie",
+        "type": "background",
+        "url": "/library/metadata/154455/art/1781317314"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Adventure"
+       },
+       {
+        "tag": "Fantasy"
+       },
+       {
+        "tag": "Familie"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Jared Hess"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jason Momoa"
+       },
+       {
+        "tag": "Jack Black"
+       },
+       {
+        "tag": "Sebastian Eugene Hansen"
+       }
+      ]
+     },
+     {
+      "ratingKey": "185009",
+      "key": "/library/metadata/185009",
+      "type": "movie",
+      "title": "A Minecraft Movie",
+      "contentRating": "dk/11",
+      "summary": "Garrett, Henry, Natalie og Dawn føres uventet ind i det digitale Minecraft-unive",
+      "audienceRating": 5.5,
+      "year": 2025,
+      "thumb": "/library/metadata/185009/thumb/1792979936",
+      "art": "/library/metadata/185009/art/1792979936",
+      "duration": 6052693,
+      "originallyAvailableAt": "2025-04-02",
+      "Image": [
+       {
+        "alt": "A Minecraft Movie",
+        "type": "coverPoster",
+        "url": "/library/metadata/185009/thumb/1792979936"
+       },
+       {
+        "alt": "A Minecraft Movie",
+        "type": "background",
+        "url": "/library/metadata/185009/art/1792979936"
+       },
+       {
+        "alt": "A Minecraft Movie",
+        "type": "clearLogo",
+        "url": "/library/metadata/185009/clearLogo/1792979936"
+       },
+       {
+        "alt": "A Minecraft Movie",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/185009/squareArt/1792979936"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Familie"
+       },
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Adventure"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Fantasy"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Jared Hess"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jason Momoa"
+       },
+       {
+        "tag": "Jack Black"
+       },
+       {
+        "tag": "Sebastian Eugene Hansen"
+       }
+      ]
+     },
+     {
+      "ratingKey": "140233",
+      "key": "/library/metadata/140233",
+      "type": "movie",
+      "title": "Back in Action",
+      "contentRating": "PG-13",
+      "summary": "Femten år efter de forlod CIA for at starte en familie, vender elitespionerne Ma",
+      "audienceRating": 5.9,
+      "year": 2025,
+      "thumb": "/library/metadata/140233/thumb/1791160205",
+      "art": "/library/metadata/140233/art/1791160205",
+      "duration": 6862417,
+      "originallyAvailableAt": "2025-01-17",
+      "Image": [
+       {
+        "alt": "Back in Action",
+        "type": "coverPoster",
+        "url": "/library/metadata/140233/thumb/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "background",
+        "url": "/library/metadata/140233/art/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "clearLogo",
+        "url": "/library/metadata/140233/clearLogo/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/140233/squareArt/1791160205"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Drama"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Seth Gordon"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jamie Foxx"
+       },
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "McKenna Roberts"
+       }
+      ]
+     },
+     {
+      "ratingKey": "3088",
+      "key": "/library/metadata/3088",
+      "type": "movie",
+      "title": "The School for Good and Evil",
+      "contentRating": "PG-13",
+      "summary": "Vi følger de to bedste venner Sophie og Agatha. Sophie, en gyldenhåret syerske, ",
+      "audienceRating": 5.9,
+      "year": 2022,
+      "thumb": "/library/metadata/3088/thumb/1781313891",
+      "art": "/library/metadata/3088/art/1781313891",
+      "duration": 8941077,
+      "originallyAvailableAt": "2022-10-19",
+      "Image": [
+       {
+        "alt": "The School for Good and Evil",
+        "type": "coverPoster",
+        "url": "/library/metadata/3088/thumb/1781313891"
+       },
+       {
+        "alt": "The School for Good and Evil",
+        "type": "background",
+        "url": "/library/metadata/3088/art/1781313891"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Fantasy"
+       },
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Adventure"
+       },
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Paul Feig"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Sofia Wylie"
+       },
+       {
+        "tag": "Sophia Anne Caruso"
+       },
+       {
+        "tag": "Kerry Washington"
+       }
+      ]
+     },
+     {
+      "ratingKey": "2691",
+      "key": "/library/metadata/2691",
+      "type": "movie",
+      "title": "Knight and Day",
+      "contentRating": "dk/15",
+      "summary": "June Havens er en helt almindelig ung kvinde på vej til sin søsters bryllup. Roy",
+      "audienceRating": 6.3,
+      "year": 2010,
+      "thumb": "/library/metadata/2691/thumb/1781315138",
+      "art": "/library/metadata/2691/art/1781315138",
+      "duration": 6300032,
+      "originallyAvailableAt": "2010-06-23",
+      "Image": [
+       {
+        "alt": "Knight and Day",
+        "type": "coverPoster",
+        "url": "/library/metadata/2691/thumb/1781315138"
+       },
+       {
+        "alt": "Knight and Day",
+        "type": "background",
+        "url": "/library/metadata/2691/art/1781315138"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Adventure"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "James Mangold"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Tom Cruise"
+       },
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "Peter Sarsgaard"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hubIdentifier": "movie.same.actor.0",
+    "title": "More with Cameron Diaz",
+    "type": "movie",
+    "size": 6,
+    "Metadata": [
+     {
+      "ratingKey": "115977",
+      "key": "/library/metadata/115977",
+      "type": "movie",
+      "title": "Annie",
+      "contentRating": "dk/7",
+      "summary": "Filmen 'Annie' handler om den forældreløse Annie, der bor hos sin onde plejemor.",
+      "audienceRating": 5.4,
+      "year": 2014,
+      "thumb": "/library/metadata/115977/thumb/1789521919",
+      "art": "/library/metadata/115977/art/1789521919",
+      "duration": 7103104,
+      "originallyAvailableAt": "2014-12-17",
+      "Image": [
+       {
+        "alt": "Annie",
+        "type": "coverPoster",
+        "url": "/library/metadata/115977/thumb/1789521919"
+       },
+       {
+        "alt": "Annie",
+        "type": "background",
+        "url": "/library/metadata/115977/art/1789521919"
+       },
+       {
+        "alt": "Annie",
+        "type": "clearLogo",
+        "url": "/library/metadata/115977/clearLogo/1789521919"
+       },
+       {
+        "alt": "Annie",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/115977/squareArt/1789521919"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Familie"
+       },
+       {
+        "tag": "Musical"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Will Gluck"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Quvenzhané Wallis"
+       },
+       {
+        "tag": "Jamie Foxx"
+       },
+       {
+        "tag": "Rose Byrne"
+       }
+      ]
+     },
+     {
+      "ratingKey": "115979",
+      "key": "/library/metadata/115979",
+      "type": "movie",
+      "title": "Any Given Sunday",
+      "contentRating": "dk/15",
+      "summary": "Det spiller ingen rolle hvem du er, eller hvad du laver: Der findes altid nogen,",
+      "audienceRating": 6.9,
+      "year": 1999,
+      "thumb": "/library/metadata/115979/thumb/1789521922",
+      "art": "/library/metadata/115979/art/1789521922",
+      "duration": 9432874,
+      "originallyAvailableAt": "1999-12-22",
+      "Image": [
+       {
+        "alt": "Any Given Sunday",
+        "type": "coverPoster",
+        "url": "/library/metadata/115979/thumb/1789521922"
+       },
+       {
+        "alt": "Any Given Sunday",
+        "type": "background",
+        "url": "/library/metadata/115979/art/1789521922"
+       },
+       {
+        "alt": "Any Given Sunday",
+        "type": "clearLogo",
+        "url": "/library/metadata/115979/clearLogo/1789521922"
+       },
+       {
+        "alt": "Any Given Sunday",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/115979/squareArt/1789521922"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Drama"
+       },
+       {
+        "tag": "Sport"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Oliver Stone"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Al Pacino"
+       },
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "Dennis Quaid"
+       }
+      ]
+     },
+     {
+      "ratingKey": "140233",
+      "key": "/library/metadata/140233",
+      "type": "movie",
+      "title": "Back in Action",
+      "contentRating": "PG-13",
+      "summary": "Femten år efter de forlod CIA for at starte en familie, vender elitespionerne Ma",
+      "audienceRating": 5.9,
+      "year": 2025,
+      "thumb": "/library/metadata/140233/thumb/1791160205",
+      "art": "/library/metadata/140233/art/1791160205",
+      "duration": 6862417,
+      "originallyAvailableAt": "2025-01-17",
+      "Image": [
+       {
+        "alt": "Back in Action",
+        "type": "coverPoster",
+        "url": "/library/metadata/140233/thumb/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "background",
+        "url": "/library/metadata/140233/art/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "clearLogo",
+        "url": "/library/metadata/140233/clearLogo/1791160205"
+       },
+       {
+        "alt": "Back in Action",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/140233/squareArt/1791160205"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Komedie"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Seth Gordon"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Jamie Foxx"
+       },
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "McKenna Roberts"
+       }
+      ]
+     },
+     {
+      "ratingKey": "8159",
+      "key": "/library/metadata/8159",
+      "type": "movie",
+      "title": "Bad Teacher",
+      "contentRating": "dk/A",
+      "summary": "Alt var på plads: rig kæreste, lækker bil, bryllup. Men så bliver Elizabeth drop",
+      "audienceRating": 5.7,
+      "year": 2011,
+      "thumb": "/library/metadata/8159/thumb/1781404552",
+      "art": "/library/metadata/8159/art/1781404552",
+      "duration": 5857852,
+      "originallyAvailableAt": "2011-06-17",
+      "Image": [
+       {
+        "alt": "Bad Teacher",
+        "type": "coverPoster",
+        "url": "/library/metadata/8159/thumb/1781404552"
+       },
+       {
+        "alt": "Bad Teacher",
+        "type": "background",
+        "url": "/library/metadata/8159/art/1781404552"
+       },
+       {
+        "alt": "Bad Teacher",
+        "type": "clearLogo",
+        "url": "/library/metadata/8159/clearLogo/1781404552"
+       },
+       {
+        "alt": "Bad Teacher",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/8159/squareArt/1781404552"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Komedie"
+       },
+       {
+        "tag": "Romantik"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Jake Kasdan"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "Justin Timberlake"
+       },
+       {
+        "tag": "Jason Segel"
+       }
+      ]
+     },
+     {
+      "ratingKey": "215293",
+      "key": "/library/metadata/215293",
+      "type": "movie",
+      "title": "The Box",
+      "contentRating": "PG-13",
+      "summary": "USA, 1976. Norma og Arthur stilles overfor et moralsk dilemma, da en mystisk kas",
+      "audienceRating": 5.6,
+      "year": 2009,
+      "thumb": "/library/metadata/215293/thumb/1795578386",
+      "art": "/library/metadata/215293/art/1795578386",
+      "duration": 6923903,
+      "originallyAvailableAt": "2009-10-29",
+      "Image": [
+       {
+        "alt": "The Box",
+        "type": "coverPoster",
+        "url": "/library/metadata/215293/thumb/1795578386"
+       },
+       {
+        "alt": "The Box",
+        "type": "background",
+        "url": "/library/metadata/215293/art/1795578386"
+       },
+       {
+        "alt": "The Box",
+        "type": "clearLogo",
+        "url": "/library/metadata/215293/clearLogo/1795578386"
+       },
+       {
+        "alt": "The Box",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/215293/squareArt/1795578386"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Mysterium"
+       },
+       {
+        "tag": "Sci-fi"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "Richard Kelly"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "James Marsden"
+       },
+       {
+        "tag": "Frank Langella"
+       }
+      ]
+     },
+     {
+      "ratingKey": "126043",
+      "key": "/library/metadata/126043",
+      "type": "movie",
+      "title": "Charlie's Angels",
+      "contentRating": "dk/11",
+      "summary": "Eric Knox, grundlæggeren af firmaet Knox Technologies, har opfundet et software ",
+      "audienceRating": 5.7,
+      "year": 2000,
+      "thumb": "/library/metadata/126043/thumb/1790563957",
+      "art": "/library/metadata/126043/art/1790563957",
+      "duration": 5903893,
+      "originallyAvailableAt": "2000-11-03",
+      "Image": [
+       {
+        "alt": "Charlie's Angels",
+        "type": "coverPoster",
+        "url": "/library/metadata/126043/thumb/1790563957"
+       },
+       {
+        "alt": "Charlie's Angels",
+        "type": "background",
+        "url": "/library/metadata/126043/art/1790563957"
+       },
+       {
+        "alt": "Charlie's Angels",
+        "type": "clearLogo",
+        "url": "/library/metadata/126043/clearLogo/1790563957"
+       },
+       {
+        "alt": "Charlie's Angels",
+        "type": "backgroundSquare",
+        "url": "/library/metadata/126043/squareArt/1790563957"
+       }
+      ],
+      "Genre": [
+       {
+        "tag": "Action"
+       },
+       {
+        "tag": "Adventure"
+       }
+      ],
+      "Director": [
+       {
+        "tag": "McG"
+       }
+      ],
+      "Role": [
+       {
+        "tag": "Cameron Diaz"
+       },
+       {
+        "tag": "Drew Barrymore"
+       },
+       {
+        "tag": "Lucy Liu"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

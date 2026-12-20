@@ -1,0 +1,561 @@
+[
+ {
+  "id": "1",
+  "programs": [
+   {
+    "stop": 1797660000,
+    "start": 1797656400,
+    "categories": [
+     "Fritid",
+     "Programmer"
+    ],
+    "id": "52NvgZaxV",
+    "title": "Hotel Romantik Sverige",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797663600,
+    "start": 1797660000,
+    "categories": [
+     "Fritid",
+     "Programmer"
+    ],
+    "id": "52NvgZt5m",
+    "title": "Hotel Romantik Sverige",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797664200,
+    "start": 1797663600,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52NvhjTCt",
+    "title": "TV AVISEN",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797666000,
+    "start": 1797664200,
+    "categories": [
+     "Kultur",
+     "Programmer"
+    ],
+    "id": "VEnAbrpw",
+    "title": "Hjem til...",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797669000,
+    "start": 1797666000,
+    "categories": [
+     "Serier",
+     "Programmer"
+    ],
+    "id": "52Nvgs4Wn",
+    "title": "Folk og fæ",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797672600,
+    "start": 1797669000,
+    "categories": [
+     "Serier",
+     "Programmer"
+    ],
+    "id": "52NvgZzgt",
+    "title": "Folk og fæ",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797678000,
+    "start": 1797672600,
+    "categories": [
+     "Serier",
+     "Programmer"
+    ],
+    "id": "52NvgZFVD",
+    "title": "Vera",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797678900,
+    "start": 1797678000,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52NvhjTCu",
+    "title": "TV AVISEN",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797680700,
+    "start": 1797678900,
+    "categories": [
+     "Serier",
+     "Programmer"
+    ],
+    "id": "52NvhjUEJ",
+    "title": "Den store julefortælling",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797682200,
+    "start": 1797680700,
+    "categories": [
+     "Fakta",
+     "Programmer"
+    ],
+    "id": "52NvhjTCr",
+    "title": "De skjulte talenter",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797685200,
+    "start": 1797682200,
+    "categories": [
+     "Fritid",
+     "Programmer"
+    ],
+    "id": "VEnAYK8z",
+    "title": "Spise med Price",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797688500,
+    "start": 1797685200,
+    "categories": [
+     "Fakta",
+     "Programmer"
+    ],
+    "id": "VEnAh1Pp",
+    "title": "Berømte måltider",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "programs": [
+   {
+    "stop": 1797663600,
+    "start": 1797660000,
+    "categories": [],
+    "id": "JPVSZEYUn8iv",
+    "title": "Nyhederne og Vejret",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797678000,
+    "start": 1797663600,
+    "categories": [],
+    "id": "JPVSZEYUn8fX",
+    "title": "Go' morgen Danmark",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797680400,
+    "start": 1797678000,
+    "categories": [],
+    "id": "JPVSZEYUn8jJ",
+    "title": "12 News",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797687000,
+    "start": 1797680400,
+    "categories": [
+     "Film",
+     "Film",
+     "Drama & Fiktion",
+     "Voksne"
+    ],
+    "id": "1CcHW7zOhV1",
+    "title": "Nyhavns glade gutter",
+    "availableAsVod": true,
+    "programPartIndex": 0,
+    "rerun": true,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797689100,
+    "start": 1797687000,
+    "categories": [
+     "Børn",
+     "Serie",
+     "Drama & Fiktion",
+     "Familie"
+    ],
+    "id": "JPVSY0IvEd2O",
+    "title": "Ludvig og Julemanden (19)",
+    "availableAsVod": true,
+    "programPartIndex": 0,
+    "rerun": true,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797690900,
+    "start": 1797689100,
+    "categories": [
+     "Drama",
+     "Serie",
+     "Drama & Fiktion",
+     "Familie"
+    ],
+    "id": "JPVSZ6V9gGVr",
+    "title": "I nissernes tjeneste",
+    "availableAsVod": true,
+    "programPartIndex": 0,
+    "rerun": true,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797692100,
+    "start": 1797690900,
+    "categories": [
+     "Sport",
+     "Programmer",
+     "Sport",
+     "Familie"
+    ],
+    "id": "JPVSZEXyVN2A",
+    "title": "Ligahåndbold: Studiet",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797694800,
+    "start": 1797692100,
+    "categories": [
+     "Sport",
+     "Programmer",
+     "Sport",
+     "Familie"
+    ],
+    "id": "JPVSZEXf1NFA",
+    "title": "Herreligaen: Skjern-GOG",
+    "availableAsVod": true,
+    "programPartIndex": 1,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797699600,
+    "start": 1797694800,
+    "categories": [
+     "Sport",
+     "Programmer",
+     "Sport",
+     "Familie"
+    ],
+    "id": "JPVSZEXf1NFA",
+    "title": "Herreligaen: Skjern-GOG",
+    "availableAsVod": true,
+    "programPartIndex": 2,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797699960,
+    "start": 1797699600,
+    "categories": [],
+    "id": "JPVSZEYUn8gZ",
+    "title": "18 News",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797700500,
+    "start": 1797699960,
+    "categories": [
+     "Regionalprogram",
+     "Programmer",
+     "Aktualitet & Debat",
+     "Familie"
+    ],
+    "id": "JPVSZEYUn8ip",
+    "title": "Regionale nyheder",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797703200,
+    "start": 1797700500,
+    "categories": [
+     "Sport",
+     "Programmer",
+     "Sport",
+     "Familie"
+    ],
+    "id": "JPVSZEYPqCAo",
+    "title": "EM håndbold: Studiet",
+    "availableAsVod": true,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "programs": [
+   {
+    "stop": 1797660000,
+    "start": 1797656400,
+    "categories": [
+     "Film",
+     "Programmer"
+    ],
+    "id": "52Nvhietx",
+    "title": "Gemt under sandet",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797663000,
+    "start": 1797660000,
+    "categories": [
+     "Fakta",
+     "Programmer"
+    ],
+    "id": "52Nvhgz9D",
+    "title": "Nøglerne til slottet",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797663600,
+    "start": 1797663000,
+    "categories": [
+     "Fakta",
+     "Programmer"
+    ],
+    "id": "52NvgpNAr",
+    "title": "Tænkepauser",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797663900,
+    "start": 1797663600,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52NvhjTDw",
+    "title": "P2 Radioavisen",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797665400,
+    "start": 1797663900,
+    "categories": [
+     "Serier",
+     "Programmer"
+    ],
+    "id": "52NvhjTDx",
+    "title": "Morgenandagten",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797678000,
+    "start": 1797665400,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52NvhjTE2",
+    "title": "Seneste nyt fra TVA",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797685200,
+    "start": 1797678000,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52NvhjTE0",
+    "title": "Seneste nyt fra TVA",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": true
+   },
+   {
+    "stop": 1797687000,
+    "start": 1797685200,
+    "categories": [
+     "Nyheder",
+     "Programmer"
+    ],
+    "id": "52Nvhlu8q",
+    "title": "Tegnsprogsmagasinet Udsyn",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797689400,
+    "start": 1797687000,
+    "categories": [
+     "Film",
+     "Programmer"
+    ],
+    "id": "52NvgXhif",
+    "title": "Julestue",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797692400,
+    "start": 1797689400,
+    "categories": [
+     "Film",
+     "Programmer"
+    ],
+    "id": "52Nvhj7KO",
+    "title": "Verden er så stor, så stor",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797694200,
+    "start": 1797692400,
+    "categories": [
+     "Film",
+     "Programmer"
+    ],
+    "id": "52NvgXSjK",
+    "title": "Morten Grunwald - meget mere end gule sokker",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   },
+   {
+    "stop": 1797696600,
+    "start": 1797694200,
+    "categories": [
+     "Underholdning",
+     "Programmer"
+    ],
+    "id": "52NvhjTDu",
+    "title": "Hvornår var det nu det var",
+    "availableAsVod": false,
+    "programPartIndex": 0,
+    "rerun": false,
+    "premiere": false,
+    "live": false
+   }
+  ]
+ }
+]

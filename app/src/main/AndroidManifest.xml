@@ -9,6 +9,9 @@
     <!-- Android 11+ package visibility: needed to resolve/launch the official Plex app. -->
     <queries>
         <package android:name="com.plexapp.android" />
+        <!-- TV-guide "Se live": the channels' own apps. -->
+        <package android:name="dk.dr.tvplayer" />
+        <package android:name="com.teracom.dk.boxerplay" />
     </queries>
 
     <uses-feature

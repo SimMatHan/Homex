@@ -45,6 +45,27 @@ object HxIcons {
         moveTo(6f, 9f); lineTo(12f, 15f); lineTo(18f, 9f)
     }
 
+    /** Broadcast waves around a dot: TV-guide / live. */
+    val Live = icon("live") {
+        moveTo(12f, 10.5f); arcTo(1.5f, 1.5f, 0f, true, true, 11.99f, 10.5f)
+        moveTo(8.5f, 8.5f); arcTo(5f, 5f, 0f, false, false, 8.5f, 15.5f)
+        moveTo(15.5f, 8.5f); arcTo(5f, 5f, 0f, false, true, 15.5f, 15.5f)
+        moveTo(5.6f, 5.6f); arcTo(9f, 9f, 0f, false, false, 5.6f, 18.4f)
+        moveTo(18.4f, 5.6f); arcTo(9f, 9f, 0f, false, true, 18.4f, 18.4f)
+    }
+
+    val Close = icon("close") {
+        moveTo(6f, 6f); lineTo(18f, 18f)
+        moveTo(18f, 6f); lineTo(6f, 18f)
+    }
+
+    /** Circle with a minus: "Fjern fra …". */
+    val Remove = icon("remove") {
+        moveTo(12f, 3f)
+        arcTo(9f, 9f, 0f, true, true, 11.99f, 3f)
+        moveTo(8f, 12f); lineTo(16f, 12f)
+    }
+
     val Check = icon("check") {
         moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 7f)
     }

@@ -72,6 +72,22 @@ class LibraryRepository(private val api: PmsApi) {
         api.filteredSectionItems(libraryId, filters, size = size).mediaContainer.metadata.map { it.toMediaItem() }
 
     /** Full metadata; shows include the next episode to watch as [MediaItem.onDeck]. */
+    suspend fun removeFromContinueWatching(ratingKey: String) {
+        api.removeFromContinueWatching(ratingKey).close()
+    }
+
+    /** Marks a movie or episode as watched (the next episode then shows up in "Fortsæt med at se"). */
+    suspend fun markWatched(ratingKey: String) {
+        api.scrobble(ratingKey).close()
+    }
+
+    /** Plex's similar titles ("Related Movies/Shows" hubs only, not "More with actor"). */
+    suspend fun related(ratingKey: String, count: Int = 24): List<MediaItem> =
+        api.related(ratingKey, count).mediaContainer.hubs
+            .filter { it.hubIdentifier?.endsWith(".similar") == true }
+            .flatMap { it.metadata }
+            .map { it.toMediaItem() }
+
     suspend fun item(ratingKey: String): MediaItem? =
         // includeOnDeck is ignored for non-shows (verified: identical movie response).
         api.metadata(ratingKey, includeOnDeck = 1).mediaContainer.metadata.firstOrNull()?.toMediaItem()

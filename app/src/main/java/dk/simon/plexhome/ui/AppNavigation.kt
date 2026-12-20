@@ -35,6 +35,13 @@ import dk.simon.plexhome.ui.debug.DebugViewModel
 import dk.simon.plexhome.ui.debug.HandoffTestScreen
 import dk.simon.plexhome.ui.debug.HandoffTestViewModel
 import dk.simon.plexhome.ui.settings.SettingsActions
+import dk.simon.plexhome.ui.guide.ChannelDayScreen
+import dk.simon.plexhome.ui.guide.ChannelDayViewModel
+import dk.simon.plexhome.ui.guide.GuideScreen
+import dk.simon.plexhome.ui.guide.GuideViewModel
+import dk.simon.plexhome.tvguide.LiveLauncher
+import dk.simon.plexhome.tvguide.TvChannel
+import android.widget.Toast
 import dk.simon.plexhome.ui.settings.SettingsScreen
 import dk.simon.plexhome.ui.shell.OfflineScreen
 import dk.simon.plexhome.data.ServerStatus
@@ -64,6 +71,8 @@ private object Routes {
     const val HANDOFF_TEST = "handoff-test"
     const val PLAYER = "player/{ratingKey}?start={start}"
     fun player(ratingKey: String, startMillis: Long) = "player/$ratingKey?start=$startMillis"
+    const val CHANNEL = "channel/{channelId}"
+    fun channel(id: String) = "channel/$id"
     const val DETAIL = "detail/{ratingKey}?season={season}"
     fun detail(ratingKey: String, season: Int?) = "detail/$ratingKey" + (season?.let { "?season=$it" } ?: "")
     val loggedOutRoutes = setOf(LOGIN, MANUAL_SETUP)
@@ -89,6 +98,13 @@ fun AppNavigation(container: AppContainer) {
     val context = LocalContext.current
     val uiScope = rememberCoroutineScope()
     val playback = remember(container) { PlaybackController(container, uiScope, context) }
+    // TV-guide "Se live": hand the channel to its own app (DRTV, TV 2 Play, Viaplay, HBO Max).
+    val watchLive: (TvChannel) -> Unit = remember(container) {
+        { channel ->
+            val result = container.liveLauncher.open(channel)
+            if (result is LiveLauncher.Result.Failed) Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
+        }
+    }
 
     // The internal player launcher asks for the player screen through this flow.
     LaunchedEffect(container) {
@@ -151,7 +167,8 @@ fun AppNavigation(container: AppContainer) {
                 val openItem: (MediaItem) -> Unit = { item -> nav.navigate(detailRouteFor(item)) }
                 val play: (MediaItem) -> Unit = { item -> playback.play(item, fromStart = false) }
                 MainScaffold { tab, selectTab ->
-                    if (status == ServerStatus.UNREACHABLE && tab != MainTab.SETTINGS) {
+                    // The TV guide does not need the Plex server.
+                    if (status == ServerStatus.UNREACHABLE && tab != MainTab.SETTINGS && tab != MainTab.GUIDE) {
                         OfflineScreen(server.name, checking, onRetry = health::retryNow, onOpenSettings = { selectTab(MainTab.SETTINGS) })
                     } else {
                         when (tab) {
@@ -185,6 +202,13 @@ fun AppNavigation(container: AppContainer) {
                                 )
                                 ReloadOnReconnect(generation, vm.seenGeneration, { vm.seenGeneration = it }, vm::retry)
                                 BrowseScreen(vm, imageUrls, openItem)
+                            }
+                            MainTab.GUIDE -> {
+                                val vm: GuideViewModel = viewModel(
+                                    key = "guide",
+                                    factory = viewModelFactory { initializer { GuideViewModel(container.tvGuide) } },
+                                )
+                                GuideScreen(vm, onWatchLive = watchLive, onOpenChannel = { nav.navigate(Routes.channel(it.id)) })
                             }
                             MainTab.SEARCH -> {
                                 val vm: SearchViewModel = viewModel(
@@ -240,6 +264,13 @@ fun AppNavigation(container: AppContainer) {
                     onBack = { nav.popBackStack() },
                 )
             }
+        }
+        composable(Routes.CHANNEL, arguments = listOf(navArgument("channelId") { type = NavType.StringType })) { entry ->
+            val channelId = entry.arguments?.getString("channelId").orEmpty()
+            val vm: ChannelDayViewModel = viewModel(
+                factory = viewModelFactory { initializer { ChannelDayViewModel(container.tvGuide, channelId) } },
+            )
+            ChannelDayScreen(vm, onWatchLive = watchLive, onBack = { nav.popBackStack() })
         }
         composable(Routes.DEBUG) {
             val vm: DebugViewModel = viewModel(
