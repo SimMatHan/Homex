@@ -247,21 +247,22 @@ Fortsæt med at se*, *Markér som set*, *Gå til serien / Mere info*, *Annuller*
 
 ## TV-guide (Danish TV, "Se live")
 
-A menu item **TV-guide** shows 18 Danish channels (DR1, TV 2, TV3, DR2, TV 2 News, Kanal 5, 6'eren,
-TV 2 Charlie, TV3+, Kanal 4, TV 2 Fri, TV 2 Echo, TV3 Puls, TV 2 Sport (X), TV3 Sport, DR Ramasjang,
-Canal 9): what is on now with a progress bar and what comes next. "Hele dagen" opens the channel's
-timeline for today and the next six days; OK on a programme shows its description and picture.
+A menu item **TV-guide** shows the household's channels – DR1, DR2, DR Ramasjang, TV3+, TV3 Sport,
+TV3 Max and See (`LiveTargets`): what is on now with a progress bar and what comes next.
+"Hele dagen" opens the channel's timeline for today and the next six days; OK on a programme
+shows its description and picture.
 
 - **Data**: TV 2's TVTid (`https://tvtid-api.api.tv2.dk/api/tvtid/v1/`, the API behind
   tvtid.tv2.dk, no login): `schedules/channels`, `epg/dayviews/{date}?ch=…` (one request for all
   channels, cached 30 min) and `schedules/channels/{id}/programs/{id}`. Verified with curl,
   fixtures `tvtid_*.json`. The Plex server has no tuner (`/media/providers` lists only the library),
   so live pictures cannot come from Plex.
-- **Se live** opens the channel in its own app (read from the installed apps' intent filters):
-  DRTV `https://www.dr.dk/drtv/kanal/{slug}` starts the channel directly (tried on the TV);
-  Viaplay `https://viaplay.dk/kanaler` resolves (the app asks for a profile first); TV 2 Play and
-  HBO Max (Kanal 4/5, 6'eren, Canal 9) have no channel links, so the app is opened. Links were
-  checked with `adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d <url> <pkg>`.
+- **Se live** opens the channel in its own app (links checked on the TV with
+  `adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d <url> <pkg>`):
+  DR channels via DRTV `https://www.dr.dk/drtv/kanal/{slug}`, which starts the channel directly
+  (tried on the TV). TV3+, TV3 Sport, TV3 Max and See via Norlys Play (`com.teracom.dk.boxerplay`),
+  which only has `norlysplay://tvguide` / `frontpage`, so its own TV guide opens and the channel
+  is picked there. If a link does not resolve, the app is started instead.
 - The guide keeps working when the Plex server is offline.
 
 ## Google TV "Continue watching" (phase 6, experimental)

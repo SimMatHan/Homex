@@ -54,14 +54,15 @@ class TvGuideTest {
     private fun repo() = TvGuideRepository(api, clock = { now })
 
     @Test
-    fun `channels follow the curated order and carry their live app`() = runTest {
+    fun `channels follow the household's own list and carry their live app`() = runTest {
         val channels = repo().channels()
-        assertEquals(listOf("DR1", "TV 2 Danmark", "TV3", "DR2"), channels.take(4).map { it.name })
+        // TV3 Max (12948) and See (695) are not in the 25-channel fixture, so they are skipped.
+        assertEquals(listOf("DR1", "DR2", "DR Ramasjang", "TV3+", "TV3 Sport"), channels.map { it.name })
         assertEquals("DRTV", channels.first().live?.appName)
         assertEquals("https://www.dr.dk/drtv/kanal/dr1_20875", channels.first().live?.uri)
         assertTrue(channels.first().logoUrl!!.endsWith("/logo/1.png"))
-        assertEquals("TV 2 Play", channels.single { it.id == "133" }.live?.appName) // "TV 2 News  " trimmed
-        assertEquals("TV 2 News", channels.single { it.id == "133" }.name)
+        assertEquals("Norlys Play", channels.single { it.id == "6" }.live?.appName)
+        assertEquals("norlysplay://tvguide", channels.single { it.id == "156" }.live?.uri)
     }
 
     @Test
@@ -110,12 +111,12 @@ class TvGuideTest {
     }
 
     @Test
-    fun `every curated channel has an app, DR channels link straight to the channel`() {
+    fun `every channel has an app, DR channels link straight to the channel`() {
         assertEquals(LiveTargets.channels.size, LiveTargets.channels.map { it.first }.distinct().size)
         LiveTargets.channels.filter { it.second.appName == "DRTV" }.forEach { (_, target) ->
             assertTrue(target.uri!!.startsWith("https://www.dr.dk/drtv/kanal/"))
         }
-        assertNull(LiveTargets.forChannel("7")!!.uri) // Kanal 5: HBO Max is just opened
-        assertEquals(listOf("com.hbo.hbonow"), LiveTargets.forChannel("7")!!.altPackages)
+        assertEquals(listOf("1", "2", "10153", "6", "156", "12948", "695"), LiveTargets.channels.map { it.first })
+        assertEquals("com.teracom.dk.boxerplay", LiveTargets.forChannel("695")!!.packageName)
     }
 }
