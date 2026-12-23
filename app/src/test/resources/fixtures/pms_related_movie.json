@@ -21,6 +21,7 @@
       "art": "/library/metadata/253769/art/1797386743",
       "duration": 7547157,
       "originallyAvailableAt": "2026-11-11",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "How to Rob a Bank",
@@ -60,6 +61,28 @@
         "tag": "Drama"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 6.3,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 4.2,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.0,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.7,
+        "type": "audience"
+       }
+      ],
       "Director": [
        {
         "tag": "David Leitch"
@@ -90,6 +113,7 @@
       "art": "/library/metadata/154455/art/1781317314",
       "duration": 6054840,
       "originallyAvailableAt": "2025-04-02",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "A Minecraft Movie",
@@ -117,6 +141,28 @@
        },
        {
         "tag": "Komedie"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 5.6,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 4.8,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.5,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.3,
+        "type": "audience"
        }
       ],
       "Director": [
@@ -149,6 +195,7 @@
       "art": "/library/metadata/185009/art/1792979936",
       "duration": 6052693,
       "originallyAvailableAt": "2025-04-02",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "A Minecraft Movie",
@@ -188,6 +235,28 @@
         "tag": "Fantasy"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 5.5,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 4.7,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 8.4,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.2,
+        "type": "audience"
+       }
+      ],
       "Director": [
        {
         "tag": "Jared Hess"
@@ -218,6 +287,7 @@
       "art": "/library/metadata/140233/art/1791160205",
       "duration": 6862417,
       "originallyAvailableAt": "2025-01-17",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Back in Action",
@@ -251,6 +321,28 @@
         "tag": "Drama"
        }
       ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 5.9,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 3.1,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.spilled",
+        "value": 5.9,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.4,
+        "type": "audience"
+       }
+      ],
       "Director": [
        {
         "tag": "Seth Gordon"
@@ -281,6 +373,7 @@
       "art": "/library/metadata/3088/art/1781313891",
       "duration": 8941077,
       "originallyAvailableAt": "2022-10-19",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "The School for Good and Evil",
@@ -308,6 +401,28 @@
        },
        {
         "tag": "Komedie"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 5.9,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 3.7,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.upright",
+        "value": 6.6,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 7.1,
+        "type": "audience"
        }
       ],
       "Director": [
@@ -340,6 +455,7 @@
       "art": "/library/metadata/2691/art/1781315138",
       "duration": 6300032,
       "originallyAvailableAt": "2010-06-23",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Knight and Day",
@@ -361,6 +477,28 @@
        },
        {
         "tag": "Komedie"
+       }
+      ],
+      "Rating": [
+       {
+        "image": "imdb://image.rating",
+        "value": 6.3,
+        "type": "audience"
+       },
+       {
+        "image": "rottentomatoes://image.rating.rotten",
+        "value": 5.2,
+        "type": "critic"
+       },
+       {
+        "image": "rottentomatoes://image.rating.spilled",
+        "value": 4.9,
+        "type": "audience"
+       },
+       {
+        "image": "themoviedb://image.rating",
+        "value": 6.2,
+        "type": "audience"
        }
       ],
       "Director": [
@@ -401,6 +539,7 @@
       "art": "/library/metadata/115977/art/1789521919",
       "duration": 7103104,
       "originallyAvailableAt": "2014-12-17",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Annie",
@@ -461,6 +600,7 @@
       "art": "/library/metadata/115979/art/1789521922",
       "duration": 9432874,
       "originallyAvailableAt": "1999-12-22",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Any Given Sunday",
@@ -521,6 +661,7 @@
       "art": "/library/metadata/140233/art/1791160205",
       "duration": 6862417,
       "originallyAvailableAt": "2025-01-17",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Back in Action",
@@ -581,6 +722,7 @@
       "art": "/library/metadata/8159/art/1781404552",
       "duration": 5857852,
       "originallyAvailableAt": "2011-06-17",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Bad Teacher",
@@ -641,6 +783,7 @@
       "art": "/library/metadata/215293/art/1795578386",
       "duration": 6923903,
       "originallyAvailableAt": "2009-10-29",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "The Box",
@@ -701,6 +844,7 @@
       "art": "/library/metadata/126043/art/1790563957",
       "duration": 5903893,
       "originallyAvailableAt": "2000-11-03",
+      "audienceRatingImage": "imdb://image.rating",
       "Image": [
        {
         "alt": "Charlie's Angels",

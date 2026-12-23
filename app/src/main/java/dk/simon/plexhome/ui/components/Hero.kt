@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -79,7 +80,15 @@ fun HeroText(item: MediaItem, imageUrls: ImageUrls, compact: Boolean, modifier: 
             }
         }
         Spacer(Modifier.height(10.dp))
-        HxMetaRow(metaParts(item) + listOfNotNull(formatRemaining(item)), rating = item.contentRating)
+        HxMetaRow(
+            metaParts(item) + listOfNotNull(formatRemaining(item)),
+            rating = item.contentRating,
+            score = item.externalRating,
+            criticScore = item.criticScore,
+            // The text column is half the screen; the metadata line may run on over the artwork
+            // instead of squeezing the score chips onto several lines.
+            modifier = Modifier.wrapContentWidth(align = Alignment.Start, unbounded = true),
+        )
         item.summary?.let {
             Spacer(Modifier.height(10.dp))
             Text(

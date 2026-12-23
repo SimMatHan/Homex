@@ -7,6 +7,9 @@ import dk.simon.plexhome.domain.LibraryType
 import dk.simon.plexhome.domain.MediaItem
 import dk.simon.plexhome.domain.MediaType
 import dk.simon.plexhome.domain.Season
+import dk.simon.plexhome.domain.ExternalRating
+import dk.simon.plexhome.domain.RatingSource
+import kotlin.math.roundToInt
 
 internal fun DirectoryDto.toLibrary(): Library = Library(
     id = key,
@@ -43,6 +46,10 @@ internal fun MetadataDto.toMediaItem(): MediaItem {
         tagline = tagline,
         contentRating = contentRating,
         audienceRating = audienceRating,
+        externalRating = externalRating(),
+        criticScore = ratings
+            .firstOrNull { it.image.startsWith("rottentomatoes://") && it.type == "critic" }
+            ?.value?.let { (it * 10).roundToInt().coerceIn(0, 100) },
         genres = genres.map { it.tag },
         directors = directors.map { it.tag },
         cast = roles.take(3).map { it.tag },
@@ -95,3 +102,20 @@ internal fun MetadataDto.toSeason(): Season = Season(
     watchedCount = viewedLeafCount ?: 0,
     posterPath = thumb ?: parentThumb,
 )
+
+/**
+ * IMDb from the full `Rating` list (shows have IMDb there even when their library agent's own
+ * score is TMDB), else the list score with its source (`audienceRatingImage`): verified on the
+ * server, movies carry IMDb and shows TMDB.
+ */
+internal fun MetadataDto.externalRating(): ExternalRating? {
+    ratings.firstOrNull { it.image.startsWith("imdb://") && it.value != null }
+        ?.let { return ExternalRating(RatingSource.IMDB, it.value!!) }
+    val value = audienceRating?.takeIf { it > 0.0 } ?: return null
+    return when {
+        audienceRatingImage?.startsWith("imdb://") == true -> ExternalRating(RatingSource.IMDB, value)
+        audienceRatingImage?.startsWith("themoviedb://") == true -> ExternalRating(RatingSource.TMDB, value)
+        else -> ratings.firstOrNull { it.image.startsWith("themoviedb://") && it.value != null }
+            ?.let { ExternalRating(RatingSource.TMDB, it.value!!) }
+    }
+}

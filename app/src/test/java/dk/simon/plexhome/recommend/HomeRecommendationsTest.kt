@@ -95,13 +95,13 @@ class HomeRecommendationsTest {
     }
 
     @Test
-    fun `best rated titles get a rating caption and rank after popular-now titles`() {
+    fun `best rated titles are captioned and rank after popular-now titles`() {
         val now = (1..4).map { matched(item("now$it"), PopularSource.VIAPLAY, it) }
         val classic = matched(item("classic", rating = 8.6), PopularSource.VIAPLAY, 1, PopularKind.ALL_TIME)
 
         val shelf = PopularityRecommender.shelves(now + classic, TasteProfile.build(emptyList(), 0)).single()
 
-        assertEquals("Topbedømt · ★ 8,6", shelf.entries.single { it.item.ratingKey == "classic" }.reason)
+        assertEquals("Topbedømt", shelf.entries.single { it.item.ratingKey == "classic" }.reason)
         assertEquals("now1", shelf.entries.first().item.ratingKey)
     }
 

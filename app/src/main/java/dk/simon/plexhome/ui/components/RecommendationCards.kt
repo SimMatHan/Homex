@@ -157,6 +157,10 @@ fun SpotlightCard(
                 MatchText(it)
                 Spacer(Modifier.width(10.dp))
             }
+            item.externalRating?.let {
+                RatingChip(it)
+                Spacer(Modifier.width(10.dp))
+            }
             Text(
                 listOfNotNull(item.year?.toString(), item.genres.firstOrNull()?.trim()).joinToString(" · "),
                 style = MaterialTheme.typography.labelLarge,

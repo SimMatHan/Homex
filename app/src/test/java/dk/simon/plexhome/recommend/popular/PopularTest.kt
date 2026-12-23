@@ -82,6 +82,8 @@ class PopularTest {
                             """{"MediaContainer":{"size":0}}"""
                         }
                     "/hubs/search" -> Fixtures.read("pms_hubs_search_holiday.json")
+                    // Full item after a guid match (same recorded item as the guid lookup).
+                    "/library/metadata/5969" -> Fixtures.read("pms_library_all_by_guid.json")
                     else -> Fixtures.read("pms_metadata_movie.json")
                 }
                 return MockResponse.Builder().body(body).build()
@@ -100,13 +102,14 @@ class PopularTest {
     fun tearDown() = server.close()
 
     @Test
-    fun `tmdb id goes through the plex guid to the server item`() = runTest {
+    fun `tmdb id goes through the plex guid to the full server item`() = runTest {
         val popular = PopularTitle("The 'Burbs", PopularType.MOVIE, PopularSource.NETFLIX, rank = 3, tmdbId = 11974)
 
         val matched = matcher.match(listOf(popular)).single()
 
         assertEquals("5969", matched.item.ratingKey)
-        assertEquals(listOf("/library/metadata/matches", "/library/all"), paths)
+        // The guid lookup has no Rating list, so the full item is read once (IMDb for shows).
+        assertEquals(listOf("/library/metadata/matches", "/library/all", "/library/metadata/5969"), paths)
     }
 
     @Test

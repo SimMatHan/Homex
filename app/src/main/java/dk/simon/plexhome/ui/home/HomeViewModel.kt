@@ -79,6 +79,8 @@ class HomeViewModel(
     private val clock: () -> Long = System::currentTimeMillis,
     /** Called with fresh "continue watching" items (used to update Google TV's Watch Next row). */
     private val onContinueWatching: (List<MediaItem>) -> Unit = {},
+    /** Settings → "Mindste score": recommendations below it are left out; null = all. */
+    private val minScore: Double? = null,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
@@ -215,7 +217,7 @@ class HomeViewModel(
 
     private suspend fun loadRecommendations() {
         val recommender = recommender ?: return
-        val home = runCatchingNonCancel { recommender.home(RECOMMENDATIONS) }
+        val home = runCatchingNonCancel { recommender.home(RECOMMENDATIONS, minScore) }
         val recs = home?.forYou
         val content = when {
             recs == null -> RowContent.Failed

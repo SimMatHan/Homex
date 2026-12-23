@@ -193,7 +193,7 @@ private fun Header(
             Text(it, style = MaterialTheme.typography.titleMedium, color = Homex.TextSecondary)
         }
         Spacer(Modifier.height(14.dp))
-        HxMetaRow(metaParts(item), rating = item.contentRating)
+        HxMetaRow(metaParts(item), rating = item.contentRating, score = item.externalRating, criticScore = item.criticScore)
         item.summary?.let {
             Spacer(Modifier.height(14.dp))
             Text(it, style = MaterialTheme.typography.bodyLarge, color = Homex.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)

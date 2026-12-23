@@ -144,4 +144,19 @@ class HomeViewModelTest {
         assertEquals(before, after)
         assertTrue(vm.state.value.notice!!.startsWith("Kunne ikke"))
     }
+
+    @Test
+    fun `the minimum score from settings reaches the recommender`() = runTest(dispatcher) {
+        var asked: Double? = -1.0
+        val recommender = object : dk.simon.plexhome.recommend.Recommender {
+            override suspend fun recommend(limit: Int, minScore: Double?) = emptyList<dk.simon.plexhome.recommend.Recommendation>()
+            override suspend fun home(limit: Int, minScore: Double?): dk.simon.plexhome.recommend.HomeRecommendations {
+                asked = minScore
+                return dk.simon.plexhome.recommend.HomeRecommendations(emptyList())
+            }
+        }
+        HomeViewModel(LibraryRepository(FakeApi(this@HomeViewModelTest)), recommender, minScore = 7.0)
+        advanceUntilIdle()
+        assertEquals(7.0, asked)
+    }
 }

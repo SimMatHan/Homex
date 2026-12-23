@@ -26,6 +26,10 @@ data class MediaItem(
     val tagline: String? = null,
     val contentRating: String? = null,
     val audienceRating: Double? = null,
+    /** The score shown to the user: IMDb when the server has it, otherwise TMDB. */
+    val externalRating: ExternalRating? = null,
+    /** Rotten Tomatoes critics, 0–100 %, when known. */
+    val criticScore: Int? = null,
     val genres: List<String> = emptyList(),
     val directors: List<String> = emptyList(),
     val cast: List<String> = emptyList(),
@@ -88,3 +92,8 @@ data class Season(
     val watchedCount: Int,
     val posterPath: String?,
 )
+
+enum class RatingSource(val label: String) { IMDB("IMDb"), TMDB("TMDB") }
+
+/** A public score out of 10, e.g. IMDb 8.9. */
+data class ExternalRating(val source: RatingSource, val value: Double)

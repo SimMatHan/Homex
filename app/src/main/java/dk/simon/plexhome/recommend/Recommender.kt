@@ -16,10 +16,12 @@ import kotlinx.coroutines.sync.withPermit
 
 /** "Til dig". Implementations: [RuleBasedRecommender] now, a Claude-based one later (phase 5b). */
 interface Recommender {
-    suspend fun recommend(limit: Int = 20): List<Recommendation>
+    /** [minScore]: only titles with at least this IMDb/TMDB score (see [meetsScore]); null = all. */
+    suspend fun recommend(limit: Int = 20, minScore: Double? = null): List<Recommendation>
 
     /** "Til dig" plus the extra rows (service shelves, "Fordi du så X"). */
-    suspend fun home(limit: Int = 20): HomeRecommendations = HomeRecommendations(recommend(limit))
+    suspend fun home(limit: Int = 20, minScore: Double? = null): HomeRecommendations =
+        HomeRecommendations(recommend(limit, minScore))
 }
 
 /** History and candidate titles, fetched per library. Split out so the recommender can be tested. */
@@ -77,21 +79,22 @@ class RuleBasedRecommender(
 ) : Recommender {
 
     private val mutex = Mutex()
-    private var cached: Pair<Long, HomeRecommendations>? = null
+    /** Per minimum score, so changing the setting does not wipe the other result. */
+    private val cached = HashMap<Double?, Pair<Long, HomeRecommendations>>()
     private val requests = Semaphore(4) // be gentle with the (remote) server
 
-    override suspend fun recommend(limit: Int): List<Recommendation> = home(limit).forYou.take(limit)
+    override suspend fun recommend(limit: Int, minScore: Double?): List<Recommendation> = home(limit, minScore).forYou.take(limit)
 
-    override suspend fun home(limit: Int): HomeRecommendations = mutex.withLock {
-        cached?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
+    override suspend fun home(limit: Int, minScore: Double?): HomeRecommendations = mutex.withLock {
+        cached[minScore]?.let { (at, recs) -> if (clock() - at < cacheMillis) return recs }
         val started = clock()
-        val result = compute(limit)
-        PlexLog.i("Recommendations: ${result.forYou.size} (+${result.because.size} because-rows) in ${clock() - started} ms")
-        cached = clock() to result
+        val result = compute(limit, minScore)
+        PlexLog.i("Recommendations (min $minScore): ${result.forYou.size} (+${result.because.size} because-rows) in ${clock() - started} ms")
+        cached[minScore] = clock() to result
         result
     }
 
-    private suspend fun compute(limit: Int): HomeRecommendations = coroutineScope {
+    private suspend fun compute(limit: Int, minScore: Double?): HomeRecommendations = coroutineScope {
         val libraries = source.libraries()
         val inProgress = async { runCatching { source.inProgress() }.getOrDefault(emptyList()) }
         val perLibrary = libraries.map { library ->
@@ -114,14 +117,14 @@ class RuleBasedRecommender(
             watched.forEach { add(it.ratingKey) }
             progress.forEach { add(it.ratingKey); it.showRatingKey?.let(::add) }
         }
-        val candidates = perLibrary.flatMap { it.second }.filterNot { it.ratingKey in exclude }
+        val candidates = perLibrary.flatMap { it.second }.filterNot { it.ratingKey in exclude }.filter { it.meetsScore(minScore) }
         PlexLog.i("Recommendations: profile from ${profile.sources.size} titles, ${candidates.size} candidates")
         val forYou = withMatch(RuleBasedScorer.rank(candidates, profile, limit), profile)
-        val because = BecauseYouWatched.rows(source, profile, exclude + forYou.map { it.item.ratingKey })
+        val because = BecauseYouWatched.rows(source, profile, exclude + forYou.map { it.item.ratingKey }, minScore)
         HomeRecommendations(forYou, because = because)
     }
 
     fun invalidate() {
-        cached = null
+        cached.clear()
     }
 }
